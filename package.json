@@ -13,6 +13,7 @@
         "analyze": "ANALYZE=true next build --webpack",
         "lhci": "npm run build && npx lhci autorun --config .lighthouserc.js",
         "a11y": "playwright test --project=accessibility",
+        "a11y:pa11y": "node scripts/run-pa11y.cjs",
         "test": "node --test tests/*.test.cjs",
         "typecheck": "tsc --noEmit",
         "check": "npm run prettier:check && npm run lint && npm run typecheck && npm test"
@@ -32,7 +33,7 @@
         "@vercel/functions": "^1.4.2",
         "@vercel/speed-insights": "^1.2.0",
         "framer-motion": "^12.35.1",
-        "next": "16.4.0",
+        "next": "16.4.6",
         "next-seo": "^6.6.0",
         "nodemailer": "^10.1.0",
         "posthog-js": "^1.356.1",
@@ -42,21 +43,21 @@
         "react-dom": "^19.3.0",
         "react-icons": "5.3.0",
         "tone": "^15.1.22",
-        "zod": "^3.25.76"
+        "zod": "^4.6.7"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.11.1",
         "@lhci/cli": "^0.15.1",
-        "@next/bundle-analyzer": "16.4.0",
+        "@next/bundle-analyzer": "16.4.6",
         "@playwright/test": "^1.64.0",
         "@types/node": "^24.0.0",
         "@types/prismjs": "^1.26.5",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "eslint": "^10.12.0",
-        "eslint-config-next": "16.4.0",
+        "eslint-config-next": "16.4.6",
         "eslint-config-prettier": "^10.1.5",
-        "pa11y-ci": "^5.0.0",
+        "pa11y": "^10.0.0",
         "prettier": "^3.9.10",
         "typescript": "^5.6.3"
     },
@@ -64,6 +65,7 @@
         "postcss": "^8.5.23",
         "qs": "^6.16.0",
         "tmp": "^0.2.7",
+        "semver@^6": "^6.3.2",
         "@lhci/cli": {
             "lighthouse": "13.5.0",
             "uuid": "11.1.1",
@@ -76,7 +78,7 @@
             "argparse": "2.0.1"
         },
         "get-uri": {
-            "basic-ftp": "6.2.3"
+            "basic-ftp": "6.2.6"
         },
         "@next/eslint-plugin-next": {
             "fast-glob": "npm:tinyglobby@0.2.17"

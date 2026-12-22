@@ -62,7 +62,7 @@ NOTION_PREVIEW_MODE=true npm run build
 NOTION_PREVIEW_MODE=true npm run start
 # In another terminal:
 PLAYWRIGHT_BASE_URL=http://localhost:3000 npm run a11y -- --workers=2
-npx pa11y-ci --config .pa11yci.js
+npm run a11y:pa11y
 VERCEL_ENV=preview npx --no-install lhci autorun --config=.lighthouserc.js --collect.numberOfRuns=1
 # Use an HTTPS production preview for Safari, or stop this server and test development:
 npx playwright test --project='Desktop Chrome' --project='Mobile Chrome' --project='Mobile Safari'
