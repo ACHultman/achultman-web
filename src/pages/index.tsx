@@ -7,7 +7,7 @@ import { featuredWriting } from '../data/writing';
 import { ContactClose, TextLink } from '@components/Editorial';
 import { editorialFont } from '../styles/editorialFont';
 import ProjectList from '@components/ProjectList';
-import SortingDemo from '@components/Home/SortingDemo';
+import AgentTraceDemo from '@components/Home/AgentTraceDemo';
 
 export default function Index() {
     return (
@@ -71,7 +71,7 @@ export default function Index() {
                     </div>
                 </div>
             </section>
-            <SortingDemo />
+            <AgentTraceDemo />
             <section className="perspective-panel">
                 <div className="page-container perspective-inner">
                     <p className="eyebrow">Independent work</p>
