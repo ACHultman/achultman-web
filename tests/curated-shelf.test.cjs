@@ -41,3 +41,18 @@ test('shelf topics count items once, and empty search preserves input order', ()
         ['first', 'second', 'third']
     );
 });
+
+test('bookmark search matches hostnames with and without www', () => {
+    const { bookmarkHost } = load(
+        'src/components/BookmarksList/BookmarkCard.tsx',
+        {
+            '../../lib/analytics': {},
+            '../CuratedShelf/Shelf.module.css': {},
+        }
+    );
+    const host = bookmarkHost('https://www.a11yproject.com/checklist/');
+    const entries = [shelfEntry('checklist', [host], [])];
+    for (const query of ['www.a11yproject.com', 'a11yproject.com']) {
+        assert.equal(filterShelf(entries, query, '')[0]?.item, 'checklist');
+    }
+});
