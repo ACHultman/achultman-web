@@ -120,6 +120,36 @@ test('active home product previews remain accessible with reduced motion', async
 });
 
 for (const mode of ['light', 'dark']) {
+    for (const route of ['books', 'bookmarks']) {
+        test(`${mode}: ${route} search and reset remain accessible`, async ({
+            page,
+        }) => {
+            await page.addInitScript(
+                (value) => localStorage.setItem('chakra-ui-color-mode', value),
+                mode
+            );
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(`/${route}`);
+            const search = page.getByRole('searchbox', {
+                name: `Search ${route}`,
+            });
+            await search.focus();
+            await page.keyboard.type('n0-matching-shelf-title');
+            await expect(page.getByRole('status')).toHaveText(
+                `0 ${route} found`
+            );
+            const results = await new AxeBuilder({ page })
+                .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+                .analyze();
+            expect(results.violations).toEqual([]);
+            await page
+                .getByRole('button', { name: 'Clear filters' })
+                .press('Enter');
+            await expect(search).toHaveValue('');
+        });
+    }
+
     for (const route of ['compression', 'regex-tester', 'step-sequencer']) {
         test(`${mode}: interactive ${route} states remain accessible`, async ({
             page,
