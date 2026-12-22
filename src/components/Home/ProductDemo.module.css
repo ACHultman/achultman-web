@@ -150,6 +150,7 @@
 .frame {
     display: grid;
     place-items: center;
+    width: 100%;
     aspect-ratio: 5 / 2;
     min-height: 5rem;
     overflow: hidden;
