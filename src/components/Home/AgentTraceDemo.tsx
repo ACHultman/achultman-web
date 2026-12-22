@@ -91,7 +91,7 @@ function allowsMotion() {
 }
 
 export default function AgentTraceDemo() {
-    const panel = useRef<HTMLDivElement>(null);
+    const output = useRef<HTMLPreElement>(null);
     const [inView, setInView] = useState(false);
     const [index, setIndex] = useState(0);
     const [playRequested, setPlayRequested] = useState(true);
@@ -105,12 +105,12 @@ export default function AgentTraceDemo() {
     const playing = motionAllowed && playRequested && !complete;
 
     useEffect(() => {
-        if (!panel.current) return;
+        if (!output.current) return;
         const observer = new IntersectionObserver(
-            ([entry]) => setInView((entry?.intersectionRatio ?? 0) >= 0.25),
-            { threshold: 0.25 }
+            ([entry]) => setInView((entry?.intersectionRatio ?? 0) >= 0.5),
+            { threshold: 0.5 }
         );
-        observer.observe(panel.current);
+        observer.observe(output.current);
         return () => observer.disconnect();
     }, []);
 
@@ -140,7 +140,7 @@ export default function AgentTraceDemo() {
                     <TextLink href="/tools">Explore all six tools</TextLink>
                 </div>
             </div>
-            <div className={styles.demo} ref={panel}>
+            <div className={styles.demo}>
                 <div className={styles.topline}>
                     <h3>Coding agent trace</h3>
                     <span>Simulated run</span>
@@ -170,7 +170,7 @@ export default function AgentTraceDemo() {
                     <p>{step.summary}</p>
                     <div className={styles.console}>
                         <p>{step.action}</p>
-                        <pre>
+                        <pre ref={output}>
                             <code>
                                 {step.output.map((line, position) => (
                                     <Fragment key={line}>

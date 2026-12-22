@@ -88,6 +88,56 @@ test('reduced motion keeps the trace manual from failing test to human review', 
     );
 });
 
+for (const width of [320, 390]) {
+    test(`autoplay waits for the trace output to enter view at ${width}px`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 720 });
+        await page.clock.install();
+        await page.goto('/');
+        const demo = page.getByRole('region', {
+            name: 'How an AI patch earns trust.',
+        });
+        const output = demo.locator('pre');
+        const hideOutputBelowViewport = () =>
+            output.evaluate((node) => {
+                window.scrollTo({
+                    top:
+                        window.scrollY +
+                        node.getBoundingClientRect().top -
+                        window.innerHeight -
+                        12,
+                    behavior: 'instant',
+                });
+            });
+
+        await expect(demo.getByRole('button', { name: 'Pause' })).toBeVisible();
+        await hideOutputBelowViewport();
+        await expect(
+            demo.getByRole('heading', { name: 'Coding agent trace' })
+        ).toBeInViewport();
+        await expect(output).not.toBeInViewport();
+        await page.clock.runFor(3500);
+        await expect(
+            demo.getByText('Step 1 of 5', { exact: true })
+        ).toBeVisible();
+
+        await output.scrollIntoViewIfNeeded();
+        await expect(output).toBeInViewport({ ratio: 0.5 });
+        await page.clock.runFor(3500);
+        await expect(
+            demo.getByText('Step 2 of 5', { exact: true })
+        ).toBeVisible();
+
+        await hideOutputBelowViewport();
+        await expect(output).not.toBeInViewport();
+        await page.clock.runFor(3500);
+        await expect(
+            demo.getByText('Step 2 of 5', { exact: true })
+        ).toBeVisible();
+    });
+}
+
 test('all three trace controls stay on one row throughout playback at 320px', async ({
     page,
 }) => {
