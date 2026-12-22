@@ -3,9 +3,7 @@ import type { Bookmark } from '../../types/notion';
 import styles from '../CuratedShelf/Shelf.module.css';
 
 export function bookmarkHost(link: string) {
-    return URL.canParse(link)
-        ? new URL(link).hostname.replace(/^www\./, '')
-        : '';
+    return URL.canParse(link) ? new URL(link).hostname : '';
 }
 
 export default function BookmarkCard({
@@ -15,7 +13,7 @@ export default function BookmarkCard({
     bookmark: Bookmark;
     featured: boolean;
 }) {
-    const host = bookmarkHost(bookmark.link);
+    const host = bookmarkHost(bookmark.link).replace(/^www\./, '');
     return (
         <article
             className={`${styles.card} ${styles.bookmark} ${styles.cardCopy} ${featured ? styles.featured : ''}`}
