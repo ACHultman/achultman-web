@@ -16,6 +16,12 @@ test('the tools index links to the six maintained tools', async ({ page }) => {
         'Interactive tools.'
     );
     await expect(page.locator('.tool-list article')).toHaveCount(6);
+    const previews = page.locator('.tool-list article > svg');
+    await expect(previews).toHaveCount(6);
+    for (const preview of await previews.all()) {
+        await expect(preview).toBeVisible();
+    }
+    expect(new Set(await previews.allTextContents()).size).toBe(6);
     for (const tool of Object.values(toolPages)) {
         await expect(
             page.getByRole('link', { name: tool.title, exact: true })

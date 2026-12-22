@@ -1,4 +1,5 @@
 import { PageIntro, PageSeo, TextLink } from '@components/Editorial';
+import ToolPreview from '@components/tools/ToolPreview';
 import { toolPages } from '../../data/toolPages';
 
 export default function Tools() {
@@ -15,17 +16,23 @@ export default function Tools() {
                     Computation and the text you enter stay in your browser.
                 </PageIntro>
                 <div className="tool-list">
-                    {Object.values(toolPages).map((tool) => (
-                        <article key={tool.path}>
-                            <p className="eyebrow">{tool.category}</p>
-                            <h2>
-                                <TextLink href={tool.path} prefetch={false}>
-                                    {tool.title}
-                                </TextLink>
-                            </h2>
-                            <p>{tool.description}</p>
-                        </article>
-                    ))}
+                    {(Object.keys(toolPages) as (keyof typeof toolPages)[]).map(
+                        (slug) => {
+                            const tool = toolPages[slug];
+                            return (
+                                <article key={tool.path}>
+                                    <ToolPreview slug={slug} />
+                                    <p className="eyebrow">{tool.category}</p>
+                                    <h2>
+                                        <TextLink href={tool.path}>
+                                            {tool.title}
+                                        </TextLink>
+                                    </h2>
+                                    <p>{tool.description}</p>
+                                </article>
+                            );
+                        }
+                    )}
                 </div>
             </div>
         </>

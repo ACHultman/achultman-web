@@ -1,5 +1,19 @@
 import { test, expect } from '@playwright/test';
 
+test('Tools opens the catalog from the mobile menu', async ({ page }) => {
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Open menu' });
+    const tools = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Tools', exact: true });
+    await menu.tap();
+    await tools.tap();
+    await expect(page).toHaveURL('/tools');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.tap();
+    await expect(tools).toHaveAttribute('aria-current', 'page');
+});
+
 test('should navigate to the writing page', async ({ page }) => {
     await page.goto('/');
 
