@@ -154,4 +154,40 @@ test.describe('320px mobile with reduced motion', () => {
             ).toEqual({ width: 320, scale: 1 });
         });
     }
+
+    test('merge status stays inside the trace panel at 200% text size', async ({
+        page,
+    }) => {
+        await page.goto('/');
+        await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+        await expect(page.locator('html')).toHaveCSS('font-size', '32px');
+        const demo = page.getByRole('region', {
+            name: 'How an AI patch earns trust.',
+        });
+        const telemetry = demo.getByLabel('Simulated run telemetry');
+        const assertStatusFits = async (label: string) => {
+            const status = telemetry.getByText(label, { exact: true });
+            await expect(status).toBeVisible();
+            const { panelRight, textRight } = await status.evaluate((node) => {
+                const panel = node.closest('dl')!.parentElement!;
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                return {
+                    panelRight: panel.getBoundingClientRect().right,
+                    textRight: Math.max(
+                        ...Array.from(
+                            range.getClientRects(),
+                            (rect) => rect.right
+                        )
+                    ),
+                };
+            });
+            expect(textRight).toBeLessThanOrEqual(panelRight);
+        };
+
+        await assertStatusFits('Locked · checks pending');
+        const next = demo.getByRole('button', { name: 'Next step' });
+        for (let step = 1; step < 5; step++) await next.click();
+        await assertStatusFits('Awaiting human review');
+    });
 });
