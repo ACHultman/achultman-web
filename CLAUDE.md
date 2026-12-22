@@ -21,7 +21,7 @@ npm run build
 
 Playwright starts the local development server when needed. Install Chromium and WebKit with `npx playwright install chromium webkit`. `PLAYWRIGHT_BASE_URL` selects an existing server. For production-mode checks without Notion, explicitly set `NOTION_PREVIEW_MODE=true` for both build and start. Never enable preview fixtures on the live site.
 
-Run lint and accessibility checks before committing UI changes. The accessibility project discovers all maintained tools and covers public pages in light and dark modes, keyboard interactions, result panels, and mobile layouts. The supplementary `npx pa11y-ci --config .pa11yci.js` requires a running site and checks 10 routes. Automated checks do not replace keyboard, screen-reader, zoom, or content review.
+Run lint and accessibility checks before committing UI changes. The accessibility project discovers all maintained tools and covers public pages in light and dark modes, keyboard interactions, result panels, and mobile layouts. The supplementary `npm run a11y:pa11y` requires a running site and checks 10 routes. Automated checks do not replace keyboard, screen-reader, zoom, or content review.
 
 Use `accessible.gray`, `accessible.green`, and the other semantic foreground tokens instead of fixed pale colors for text. Preserve visible focus indicators, semantic controls, accessible names, reduced motion, and a single primary heading.
 

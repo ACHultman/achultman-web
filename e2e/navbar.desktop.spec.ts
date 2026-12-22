@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test';
 
+test('Tools opens the catalog from the main navigation', async ({ page }) => {
+    await page.goto('/');
+    const tools = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Tools', exact: true });
+    await tools.click();
+    await expect(page).toHaveURL('/tools');
+    await expect(tools).toHaveAttribute('aria-current', 'page');
+});
+
 test('should navigate to the writing page', async ({ page }) => {
     await page.goto('/');
 
