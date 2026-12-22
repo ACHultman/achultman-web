@@ -178,3 +178,28 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+@media (max-width: 400px) {
+    .step {
+        min-height: 21rem;
+    }
+
+    .telemetry {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+    }
+
+    .telemetry > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .controls {
+        gap: 6px;
+    }
+
+    .controls button {
+        gap: 4px;
+        padding-inline: 6px;
+        font-size: 0.8125rem;
+    }
+}

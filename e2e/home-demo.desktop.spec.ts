@@ -87,3 +87,71 @@ test('reduced motion keeps the trace manual from failing test to human review', 
         'step'
     );
 });
+
+test('all three trace controls stay on one row throughout playback at 320px', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto('/');
+    const demo = page.getByRole('region', {
+        name: 'How an AI patch earns trust.',
+    });
+    await demo.getByRole('button', { name: 'Pause' }).click();
+    await demo.getByRole('button', { name: 'Reset' }).click();
+    const next = demo.getByRole('button', { name: 'Next step' });
+
+    const controlsTop = () =>
+        demo.evaluate((section) => {
+            const { top } = section.getBoundingClientRect();
+            return Array.from(section.querySelectorAll('button'), (button) =>
+                Math.round(button.getBoundingClientRect().top - top)
+            );
+        });
+    const [rowTop] = await controlsTop();
+    for (const step of [1, 2, 3, 4, 5]) {
+        await expect(
+            demo.getByText(`Step ${step} of 5`, { exact: true })
+        ).toBeVisible();
+        expect(await controlsTop()).toEqual([rowTop, rowTop, rowTop]);
+        if (step < 5) await next.click();
+    }
+});
+
+test.describe('320px mobile with reduced motion', () => {
+    test.use({
+        viewport: { width: 320, height: 720 },
+        isMobile: true,
+        hasTouch: true,
+        reducedMotion: 'reduce',
+    });
+
+    for (const mode of ['light', 'dark']) {
+        test(`the initial trace does not overflow in ${mode} mode`, async ({
+            page,
+        }) => {
+            await page.addInitScript(
+                (value) => localStorage.setItem('chakra-ui-color-mode', value),
+                mode
+            );
+            await page.goto('/');
+            await expect(page.locator('body')).toHaveClass(
+                new RegExp(`chakra-ui-${mode}`)
+            );
+            const demo = page.getByRole('region', {
+                name: 'How an AI patch earns trust.',
+            });
+            await expect(
+                demo.getByText('Step 1 of 5', { exact: true })
+            ).toBeVisible();
+            await page.evaluate(async () => {
+                await document.fonts.ready;
+            });
+            expect(
+                await page.evaluate(() => ({
+                    width: document.documentElement.scrollWidth,
+                    scale: window.visualViewport?.scale,
+                }))
+            ).toEqual({ width: 320, scale: 1 });
+        });
+    }
+});
