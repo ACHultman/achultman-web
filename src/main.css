@@ -80,7 +80,7 @@ img {
 }
 
 body {
-    min-width: 320px;
+    min-width: min(320px, 100%);
 }
 
 .site-shell {
