@@ -1,4 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { tryProductPreviews } from './product-preview-journey';
+
+test('visitors can try all three home product previews with the keyboard', async ({
+    page,
+}) => {
+    await tryProductPreviews(page);
+});
 
 test('primary navigation and work anchors lead to complete pages', async ({
     page,

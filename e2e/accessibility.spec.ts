@@ -82,6 +82,43 @@ test('tool controls and bookmark filters work from the keyboard', async ({
     ).toContainText('1 custom points');
 });
 
+test('active home product previews remain accessible with reduced motion', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const tenurel = page.getByRole('group', { name: 'Tenurel preview' });
+    await tenurel
+        .getByText('Read source evidence', { exact: true })
+        .press('Enter');
+    await expect(
+        tenurel.getByText('Strata council minutes, item 4')
+    ).toBeVisible();
+    const parallax = page.getByRole('group', {
+        name: 'Parallax Studio preview',
+    });
+    await parallax
+        .getByRole('button', { name: 'Render sample' })
+        .press('Space');
+    const clip = parallax.getByRole('img', {
+        name: 'Illustrated coast at dusk',
+    });
+    await expect(clip).toBeVisible();
+    await expect(clip.locator('g')).toHaveCSS('animation-name', 'none');
+    await expect(
+        parallax.getByRole('button', { name: 'Play motion' })
+    ).toBeHidden();
+    const slider = page.getByRole('slider', { name: 'Sample gain' });
+    await slider.press('ArrowRight');
+    await expect(slider).toHaveAttribute('aria-valuetext', '-9 dB');
+    const results = await new AxeBuilder({ page })
+        .include('.perspective-panel')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+    expect(results.violations).toEqual([]);
+});
+
 for (const mode of ['light', 'dark']) {
     for (const route of ['compression', 'regex-tester', 'step-sequencer']) {
         test(`${mode}: interactive ${route} states remain accessible`, async ({
