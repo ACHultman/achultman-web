@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { createElement } = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
 const load = require('./helpers/load.cjs');
 
 const { filterShelf, shelfEntry, shelfFacets } = load(
@@ -55,4 +57,27 @@ test('bookmark search matches hostnames with and without www', () => {
     for (const query of ['www.a11yproject.com', 'a11yproject.com']) {
         assert.equal(filterShelf(entries, query, '')[0]?.item, 'checklist');
     }
+});
+
+test('shelf options submit the exact facet even if the label whitespace collapses', () => {
+    const { default: ShelfBrowser } = load(
+        'src/components/CuratedShelf/ShelfBrowser.tsx',
+        { './Shelf.module.css': {} }
+    );
+    const author = 'Jean  Dupont';
+    const book = { id: 'systems' };
+    const entries = [shelfEntry(book, ['Distributed Systems'], [author])];
+    const markup = renderToStaticMarkup(
+        createElement(ShelfBrowser, {
+            kind: 'books',
+            entries,
+            facets: [author],
+            renderCard: (item) => item.id,
+        })
+    );
+    const optionValue = markup.match(
+        /<option value="([^"]+)">Jean  Dupont</
+    )?.[1];
+    assert.equal(optionValue, author);
+    assert.equal(filterShelf(entries, '', optionValue)[0]?.item, book);
 });

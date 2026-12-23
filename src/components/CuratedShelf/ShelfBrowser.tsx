@@ -74,7 +74,9 @@ export default function ShelfBrowser<T extends { id: string }>({
                                     {books ? 'All authors' : 'All topics'}
                                 </option>
                                 {facets.map((value) => (
-                                    <option key={value}>{value}</option>
+                                    <option key={value} value={value}>
+                                        {value}
+                                    </option>
                                 ))}
                             </select>
                         </label>
