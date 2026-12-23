@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { PageIntro, PageSeo, TextLink } from '@components/Editorial';
 import BreadcrumbJsonLd from '@components/BreadcrumbJsonLd';
+import ConsultingEngagements from '@components/ConsultingEngagements';
 import { getBaseUrl } from '../utils/baseUrl';
 
 const baseUrl = getBaseUrl();
@@ -12,16 +13,16 @@ const services = [
     {
         id: 'ai-integration',
         title: 'AI integration',
-        intro: 'Put AI to work inside your existing software.',
-        detail: 'I build AI-assisted features for drafting, summarizing, and organizing information. That includes the application integrations and review controls needed to make them part of your team’s daily work.',
-        scope: 'I test output quality, build in failure handling, and account for response time and model costs before release.',
+        intro: 'Take an AI feature from prototype to a release your team can measure and operate.',
+        detail: 'I build retrieval-augmented generation (RAG) over approved sources and agent workflows with explicit permissions, human approval for consequential actions, and a fallback when the model cannot complete the task.',
+        scope: 'Before rollout, I establish an LLM evaluation set from representative cases. We use it to catch regressions in answer quality and task success, then benchmark p95 latency and cost per successful task. Changes like tighter retrieval or model routing only ship if they improve performance without sacrificing quality.',
     },
     {
         id: 'internal-tools',
         title: 'Internal tools and workflow automation',
         intro: 'Cut the manual work between your systems.',
         detail: 'I build internal tools and integrations for operations, reporting, and approvals. That can mean automating document generation, connecting data across existing tools, or replacing a spreadsheet workflow with an application built for the job.',
-        scope: 'I work across the interface, API, and database, following the workflow from the source data to the people who need the result.',
+        scope: 'We baseline handling time and exception rates, then measure what changes in the pilot. Time spent reviewing and correcting automated outputs counts against the savings.',
     },
     {
         id: 'custom-software',
@@ -77,19 +78,19 @@ export default function Consulting() {
                     label="Independent consulting / Vancouver, BC"
                     title="AI and software consulting in Vancouver."
                 >
-                    I’m Adam Hultman. I help businesses automate manual work,
-                    put AI into production, and build custom web applications. I
-                    bring experience delivering software for Canadian media
-                    teams and the trades, with hands-on engineering from the
-                    first technical decisions through release.
+                    I’m Adam Hultman, an independent software engineer. I help
+                    teams put AI into production, reduce manual work, and build
+                    software they can maintain after launch. Work directly with
+                    me from the first technical decision through release.
                 </PageIntro>
                 <div className="inline-actions consulting-actions">
                     <TextLink href="/contact" className="button-primary">
                         Discuss a project
                     </TextLink>
-                    <TextLink href="/work">See my engineering work</TextLink>
+                    <TextLink href="#scope-planner">Plan your scope</TextLink>
                 </div>
                 <nav className="section-nav" aria-label="Consulting services">
+                    <a href="#engagements">Engagements</a>
                     {services.map((service) => (
                         <a key={service.id} href={`#${service.id}`}>
                             {service.id === 'internal-tools'
@@ -98,6 +99,7 @@ export default function Consulting() {
                         </a>
                     ))}
                 </nav>
+                <ConsultingEngagements />
                 {services.map((service) => (
                     <section
                         key={service.id}
@@ -174,11 +176,6 @@ export default function Consulting() {
                                 AI integrations also get checks for output
                                 quality and failure handling.
                             </p>
-                            <div className="inline-actions">
-                                <TextLink href="/workflow-automation-roi-calculator">
-                                    Estimate workflow automation ROI
-                                </TextLink>
-                            </div>
                         </div>
                     </div>
                 </section>
