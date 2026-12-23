@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { FiArrowRight } from 'react-icons/fi';
 import {
     LedgerIndex,
     PageIntro,
@@ -93,7 +94,10 @@ export default function Consulting() {
                     <TextLink href="/contact" className="button-primary">
                         Discuss a project
                     </TextLink>
-                    <TextLink href="#scope-planner">Plan your scope</TextLink>
+                    <a href="#scope-planner" className="text-link">
+                        <span>Plan your scope</span>
+                        <FiArrowRight aria-hidden="true" />
+                    </a>
                 </div>
                 <nav className="section-nav" aria-label="Consulting services">
                     <a href="#engagements">Engagements</a>
