@@ -28,7 +28,13 @@ test('CMS URLs reject executable schemes, credentials, whitespace tricks and rel
     assert.equal(safeUrl('mailto:hello@example.com'), undefined);
 });
 
-const { default: RenderBlocks } = load('src/components/RenderBlocks/index.tsx');
+const { default: RenderBlocks } = load(
+    'src/components/RenderBlocks/index.tsx',
+    {
+        '../Writing.module.css': {},
+        './Writing.module.css': {},
+    }
+);
 const rich = (plain_text, href = null) => ({
     type: 'text',
     plain_text,

@@ -1,7 +1,13 @@
+import { useState } from 'react';
+import Link from 'next/link';
+import { FiArrowRight, FiSearch } from 'react-icons/fi';
 import { PageIntro, PageSeo } from '@components/Editorial';
 import ArticleList from '@components/ArticleList';
+import WritingTags from '@components/WritingTags';
+import styles from '@components/Writing.module.css';
 import { fetchBlogPostsWithReadingTime } from '../../services/notion';
 import { BlogPost } from '../../types/notion';
+import { formatNotionDate } from '../../utils/date';
 
 const topics = [
     {
@@ -35,13 +41,55 @@ function topicFor(post: BlogPost) {
     return 'performance-and-systems';
 }
 
+function FeaturedArticle({ post }: { post: BlogPost }) {
+    return (
+        <section className={styles.featured} aria-labelledby="featured-title">
+            <p className={styles.eyebrow}>Featured</p>
+            <h2 id="featured-title">{post.title}</h2>
+            {post.description && (
+                <p className={styles.featuredDescription}>{post.description}</p>
+            )}
+            <div className={styles.featuredMeta}>
+                {post.publishedDate && (
+                    <time dateTime={post.publishedDate}>
+                        {formatNotionDate(post.publishedDate, {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                        })}
+                    </time>
+                )}
+                {post.readingTime && <span>{post.readingTime} min read</span>}
+                <WritingTags tags={post.tags} />
+            </div>
+            <Link
+                className={styles.featuredLink}
+                href={`/blog/${post.slug}`}
+                prefetch={false}
+            >
+                Read article <FiArrowRight aria-hidden="true" />
+            </Link>
+        </section>
+    );
+}
+
 export default function BlogPage({ posts }: { posts: BlogPost[] }) {
+    const [query, setQuery] = useState('');
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const featured = posts[0];
     const sections = topics
         .map((topic) => ({
             ...topic,
-            posts: posts.filter((post) => topicFor(post) === topic.id),
+            posts: posts.filter((post) => {
+                if (topicFor(post) !== topic.id) return false;
+                const text = [post.title, topic.title, ...post.tags]
+                    .join(' ')
+                    .toLowerCase();
+                return words.every((word) => text.includes(word));
+            }),
         }))
         .filter((topic) => topic.posts.length > 0);
+    const total = sections.reduce((sum, topic) => sum + topic.posts.length, 0);
 
     return (
         <>
@@ -50,7 +98,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                 path="/blog"
                 description="Adam Hultman’s articles on software engineering, React, Next.js, performance, and AI-assisted development."
             />
-            <div className="page-container">
+            <div className={`page-container ${styles.hub}`}>
                 <PageIntro label="Writing" title="Working notes.">
                     Notes on React and Next.js, AI-assisted development,
                     performance, and software architecture. I write about the
@@ -61,18 +109,55 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                         Subscribe via RSS ↗
                     </a>
                 </PageIntro>
-                {posts.length > 0 ? (
+                {featured ? (
                     <>
-                        <nav
-                            className="section-nav"
-                            aria-label="Writing topics"
+                        <FeaturedArticle post={featured} />
+                        <div
+                            className={styles.filter}
+                            role="search"
+                            aria-label="Writing archive"
                         >
-                            {sections.map((topic) => (
-                                <a key={topic.id} href={`#${topic.id}`}>
-                                    {topic.title}
-                                </a>
-                            ))}
-                        </nav>
+                            <label htmlFor="writing-filter">
+                                Filter the archive
+                            </label>
+                            <div className={styles.filterField}>
+                                <FiSearch aria-hidden="true" />
+                                <input
+                                    id="writing-filter"
+                                    type="search"
+                                    placeholder="Filter articles by title, topic, or tag..."
+                                    value={query}
+                                    onChange={(event) =>
+                                        setQuery(event.target.value)
+                                    }
+                                />
+                            </div>
+                            <p className={styles.filterStatus} role="status">
+                                {words.length > 0 &&
+                                    (total === 0
+                                        ? 'No articles match your filter.'
+                                        : `${total} matching ${total === 1 ? 'article' : 'articles'}`)}
+                            </p>
+                        </div>
+                        {sections.length > 0 && (
+                            <nav
+                                className="section-nav"
+                                aria-label="Writing topics"
+                            >
+                                {sections.map((topic) => (
+                                    <a
+                                        key={topic.id}
+                                        className={styles.topicLink}
+                                        href={`#${topic.id}`}
+                                    >
+                                        {topic.title}
+                                        <span className={styles.topicCount}>
+                                            {topic.posts.length}
+                                        </span>
+                                    </a>
+                                ))}
+                            </nav>
+                        )}
                         {sections.map((topic) => (
                             <section
                                 key={topic.id}
@@ -89,6 +174,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                                 <ArticleList
                                     posts={topic.posts}
                                     headingLevel={3}
+                                    showMeta
                                 />
                             </section>
                         ))}

@@ -226,6 +226,11 @@ test('article ISR keeps failures distinct from genuine 404s and legacy redirects
         '../../components/BlogPostingJsonLd': {},
         '../../components/BreadcrumbJsonLd': {},
         '../../components/ArticleList': {},
+        '../../components/ArticleReadingProgress': {},
+        '../../components/ArticleToc': {},
+        '../../components/WritingCopyButton': {},
+        '../../components/WritingTags': {},
+        '../../components/Writing.module.css': {},
         '../../services/notion': {
             fetchNotions: async () => {
                 if (mode === 'listing-outage')
@@ -248,6 +253,7 @@ test('article ISR keeps failures distinct from genuine 404s and legacy redirects
         '../../utils/date': {},
         '../../utils/slug': { isNotionId },
         '../../utils/relatedPosts': { getRelatedPosts: () => [] },
+        '../../utils/articleToc': {},
     };
     const logs = [];
     const { getStaticProps } = load('src/pages/blog/[slug].tsx', dependencies, {
