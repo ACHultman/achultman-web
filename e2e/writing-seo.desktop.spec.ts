@@ -15,7 +15,7 @@ test('writing topics preserve every published article and link from the personal
         page
             .getByRole('navigation', { name: 'Main navigation' })
             .getByRole('link', { name: 'Consulting', exact: true })
-    ).toHaveCount(0);
+    ).toHaveAttribute('href', '/consulting');
     await expect(page.locator('.consulting-preview')).toHaveCount(0);
     await expect(
         page.getByRole('link', {

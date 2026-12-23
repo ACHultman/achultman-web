@@ -10,6 +10,18 @@ test('Tools opens the catalog from the main navigation', async ({ page }) => {
     await expect(tools).toHaveAttribute('aria-current', 'page');
 });
 
+test('Consulting opens the services page from the main navigation', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const consulting = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Consulting', exact: true });
+    await consulting.click();
+    await expect(page).toHaveURL('/consulting');
+    await expect(consulting).toHaveAttribute('aria-current', 'page');
+});
+
 test('should navigate to the writing page', async ({ page }) => {
     await page.goto('/');
 

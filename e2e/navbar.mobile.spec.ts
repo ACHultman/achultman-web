@@ -14,6 +14,22 @@ test('Tools opens the catalog from the mobile menu', async ({ page }) => {
     await expect(tools).toHaveAttribute('aria-current', 'page');
 });
 
+test('Consulting opens the services page from the mobile menu', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Open menu' });
+    const consulting = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Consulting', exact: true });
+    await menu.tap();
+    await consulting.tap();
+    await expect(page).toHaveURL('/consulting');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.tap();
+    await expect(consulting).toHaveAttribute('aria-current', 'page');
+});
+
 test('should navigate to the writing page', async ({ page }) => {
     await page.goto('/');
 
