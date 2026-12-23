@@ -13,13 +13,17 @@ test('navigation stays reachable without moving the page and closes on outside t
     await menu.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     await menu.tap();
-    await expect(page.locator('#mobile-navigation')).toBeVisible();
+    const navigation = page.locator('#mobile-navigation');
+    await expect(navigation).toBeVisible();
     // WebKit rounds the visual viewport scroll position by up to two pixels.
     expect(
         Math.abs((await page.evaluate(() => window.scrollY)) - before)
     ).toBeLessThanOrEqual(2);
-    await page.touchscreen.tap(12, 520);
-    await expect(page.locator('#mobile-navigation')).toHaveCount(0);
+    const bounds = (await navigation.boundingBox())!;
+    const outsideY = Math.ceil(bounds.y + bounds.height) + 8;
+    expect(outsideY).toBeLessThan(page.viewportSize()!.height);
+    await page.touchscreen.tap(12, outsideY);
+    await expect(navigation).toHaveCount(0);
     await menu.tap();
     await page
         .locator('#mobile-navigation')
