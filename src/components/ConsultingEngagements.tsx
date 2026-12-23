@@ -111,6 +111,7 @@ export default function ConsultingEngagements() {
                 id="scope-planner"
                 aria-labelledby="scope-heading"
                 className={styles.section}
+                tabIndex={-1}
             >
                 <header className={styles.heading}>
                     <p className="eyebrow">Scope planner</p>

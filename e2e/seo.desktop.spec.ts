@@ -119,11 +119,12 @@ test('consulting scope planner explains its recommendations and connects to ROI'
     page,
 }) => {
     await page.goto('/consulting');
-    await page.getByRole('link', { name: 'Plan your scope' }).click();
+    await page.getByRole('link', { name: 'Plan your scope' }).press('Enter');
     await expect(page).toHaveURL('/consulting#scope-planner');
     const planner = page.getByRole('region', {
         name: 'Find your starting point',
     });
+    await expect(planner).toBeFocused();
     const result = planner.getByRole('status');
     const outcome = planner.getByRole('combobox', {
         name: 'How defined is the outcome?',
@@ -138,7 +139,8 @@ test('consulting scope planner explains its recommendations and connects to ROI'
     await expect(result).toContainText('Advisory');
     await expect(result).toContainText('Define a measurable outcome');
 
-    await outcome.focus();
+    await page.keyboard.press('Tab');
+    await expect(outcome).toBeFocused();
     await page.keyboard.press('ArrowDown');
     await expect(result).toContainText('Build sprint');
     await expect(result).toContainText('2–6 weeks');
