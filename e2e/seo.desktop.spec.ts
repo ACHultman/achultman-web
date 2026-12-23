@@ -120,3 +120,50 @@ test('consulting reflows on phones and tablets', async ({ page }) => {
         ).toBe(true);
     }
 });
+
+test('consulting scope planner explains its recommendations and connects to ROI', async ({
+    page,
+}) => {
+    await page.goto('/consulting');
+    await page.getByRole('link', { name: 'Plan your scope' }).click();
+    await expect(page).toHaveURL('/consulting#scope-planner');
+    const planner = page.getByRole('region', {
+        name: 'Find your starting point',
+    });
+    const result = planner.getByRole('status');
+    const outcome = planner.getByRole('combobox', {
+        name: 'How defined is the outcome?',
+    });
+    const scope = planner.getByRole('combobox', {
+        name: 'What needs to change?',
+    });
+    const ownership = planner.getByRole('combobox', {
+        name: 'What happens after the build?',
+    });
+
+    await expect(result).toContainText('Advisory');
+    await expect(result).toContainText('Define a measurable outcome');
+
+    await outcome.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(result).toContainText('Build sprint');
+    await expect(result).toContainText('2–6 weeks');
+    await expect(result).toContainText('acceptance threshold');
+
+    await scope.selectOption('multiple');
+    await expect(result).toContainText('Advisory');
+    await expect(result).toContainText('Map the integration boundaries');
+
+    await ownership.selectOption('rollout');
+    await expect(result).toContainText('Embedded engineering');
+    await expect(result).toContainText('6–12+ weeks');
+    await expect(result).toContainText('quality, latency, and cost limits');
+    await expect(
+        planner.getByRole('link', { name: 'Discuss this scope' })
+    ).toHaveAttribute('href', '/contact');
+
+    await planner
+        .getByRole('link', { name: 'Estimate workflow automation ROI' })
+        .click();
+    await expect(page).toHaveURL('/workflow-automation-roi-calculator');
+});

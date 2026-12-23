@@ -6,6 +6,7 @@ import {
     TextLink,
 } from '@components/Editorial';
 import BreadcrumbJsonLd from '@components/BreadcrumbJsonLd';
+import ConsultingEngagements from '@components/ConsultingEngagements';
 import { getBaseUrl } from '../utils/baseUrl';
 
 const baseUrl = getBaseUrl();
@@ -18,15 +19,15 @@ const services = [
         id: 'ai-integration',
         title: 'AI integration',
         intro: 'Put AI where it saves someone time.',
-        detail: 'I can add drafting, summarizing, or sorting to the software your team already uses. I make sure someone can check and correct the result before it goes anywhere.',
-        scope: 'Before we ship, I check what it gets right, what happens when it gets things wrong, how long people have to wait, and what it costs to run.',
+        detail: 'I add drafting, summarizing, or sorting to the software your team already uses. That can mean retrieval-augmented generation (RAG) over approved sources or agents with limited permissions, human approval for important actions, and a fallback when the model gets stuck.',
+        scope: 'Before we ship, I build an evaluation set from representative cases to check answer quality and task success. I measure slow responses (p95 latency) and cost per successful task, then tune retrieval or model routing if it helps without lowering quality.',
     },
     {
         id: 'internal-tools',
         title: 'Internal tools and workflow automation',
         intro: 'Start with the work someone does by hand every week.',
         detail: 'Maybe someone copies the same numbers into two tools, makes the same document from scratch, or chases approvals in a spreadsheet. I build software to take care of those steps.',
-        scope: 'I follow the work from where the information comes in to whoever needs it at the other end.',
+        scope: 'I follow the work from where the information comes in to whoever needs it at the other end. In the pilot, we compare handling time and exception rates with the manual process, counting time spent reviewing and correcting automated results.',
     },
     {
         id: 'custom-software',
@@ -92,9 +93,10 @@ export default function Consulting() {
                     <TextLink href="/contact" className="button-primary">
                         Discuss a project
                     </TextLink>
-                    <TextLink href="/work">See my engineering work</TextLink>
+                    <TextLink href="#scope-planner">Plan your scope</TextLink>
                 </div>
                 <nav className="section-nav" aria-label="Consulting services">
+                    <a href="#engagements">Engagements</a>
                     {services.map((service) => (
                         <a key={service.id} href={`#${service.id}`}>
                             {service.id === 'internal-tools'
@@ -103,6 +105,7 @@ export default function Consulting() {
                         </a>
                     ))}
                 </nav>
+                <ConsultingEngagements />
                 {services.map((service, index) => (
                     <section
                         key={service.id}
@@ -179,11 +182,6 @@ export default function Consulting() {
                                 also check what it does when it gets things
                                 wrong.
                             </p>
-                            <div className="inline-actions">
-                                <TextLink href="/workflow-automation-roi-calculator">
-                                    Estimate workflow automation ROI
-                                </TextLink>
-                            </div>
                         </div>
                     </div>
                 </section>
