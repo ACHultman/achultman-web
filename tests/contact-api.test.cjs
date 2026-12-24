@@ -227,3 +227,36 @@ test('limiter rejection, timeout, and unsupported media types never reach SMTP',
         assert.equal(s.mail.length, 0);
     }
 });
+
+// The route's message goes through the installed Nodemailer here, with its
+// JSON transport: real address parsing and envelope building, no network.
+test('the installed Nodemailer addresses the message to the owner only and keeps the visitor as Reply-To', async () => {
+    const nodemailer = require('nodemailer');
+    const s = setup();
+    await s.handler({ method: 'POST', body: valid }, s.response);
+    assert.equal(s.response.code, 200);
+
+    const transport = nodemailer.createTransport({
+        jsonTransport: true,
+        disableFileAccess: true,
+        disableUrlAccess: true,
+    });
+    const sent = await transport.sendMail(s.mail[0]);
+    const message = JSON.parse(sent.message);
+
+    assert.deepEqual(sent.envelope, {
+        from: 'owner@example.com',
+        to: ['owner@example.com'],
+    });
+    assert.deepEqual(message.from, {
+        address: 'owner@example.com',
+        name: 'hultman.dev contact',
+    });
+    assert.deepEqual(message.replyTo, [{ address: valid.email, name: '' }]);
+    assert.equal(
+        message.subject,
+        'Website message from Taylor <script> Injected'
+    );
+    assert.equal(message.cc, undefined);
+    assert.equal(message.bcc, undefined);
+});
