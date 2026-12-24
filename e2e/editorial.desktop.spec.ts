@@ -74,14 +74,17 @@ test('the work page lists public repositories with links to their source', async
         section.getByRole('heading', { name: 'Open source', exact: true })
     ).toBeVisible();
     for (const name of [
-        'wanderlust',
-        'pr-qa-copilot',
         'mcp-pedant',
+        'mcp-stickler',
+        'careful-mcp-server',
         'receipts-mcp',
         'Blame',
         'too-loud',
         'make-the-ferry',
+        'wanderlust',
+        'pr-qa-copilot',
         'earbud',
+        'claude-plugins',
     ]) {
         await expect(
             section.getByRole('link', { name, exact: true })
@@ -93,7 +96,12 @@ test('the work page lists public repositories with links to their source', async
         'href',
         'https://github.com/ACHultman/achultman-web/pull/131'
     );
-    await expect(section.locator('li')).toHaveCount(8);
+    await expect(
+        section.getByRole('link', { name: 'Try it in your browser' })
+    ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
+    await expect(section.locator('li')).toHaveCount(11);
+    // The MCP tooling leads the list.
+    await expect(section.locator('li h3').first()).toHaveText('mcp-pedant');
 });
 
 test('appearance choice persists across navigation and reload', async ({
