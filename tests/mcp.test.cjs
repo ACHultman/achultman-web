@@ -770,6 +770,29 @@ test('the Next.js route adapter serves real HTTP: CORS, preflight, browser redir
         preflight.headers.get('access-control-allow-credentials'),
         null
     );
+    // The preflight, successes, and errors all carry one set of CORS headers.
+    const cors = Object.entries(api.MCP_CORS_HEADERS);
+    assert.deepEqual(Object.keys(api.MCP_CORS_HEADERS).sort(), [
+        'Access-Control-Allow-Headers',
+        'Access-Control-Allow-Methods',
+        'Access-Control-Allow-Origin',
+        'Access-Control-Expose-Headers',
+        'Access-Control-Max-Age',
+    ]);
+    const exposed = api.MCP_CORS_HEADERS['Access-Control-Expose-Headers']
+        .split(', ')
+        .sort();
+    assert.deepEqual(exposed, [
+        'Retry-After',
+        'X-RateLimit-Limit',
+        'X-RateLimit-Remaining',
+        'X-RateLimit-Reset',
+    ]);
+    const carriesCors = (response, label) => {
+        for (const [name, value] of cors)
+            assert.equal(response.headers.get(name), value, `${label} ${name}`);
+    };
+    carriesCors(preflight, 'preflight');
 
     const browser = await fetch(url, {
         headers: { accept: 'text/html,*/*' },
@@ -783,6 +806,7 @@ test('the Next.js route adapter serves real HTTP: CORS, preflight, browser redir
     });
     assert.equal(stream.status, 405);
     assert.match(stream.headers.get('allow'), /POST/);
+    carriesCors(stream, '405');
 
     const big = await fetch(url, {
         method: 'POST',
@@ -798,6 +822,17 @@ test('the Next.js route adapter serves real HTTP: CORS, preflight, browser redir
         }),
     });
     assert.equal(big.status, 413);
+    carriesCors(big, '413');
+    const malformed = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'content-type': 'application/json',
+            accept: 'application/json, text/event-stream',
+        },
+        body: '{"jsonrpc":',
+    });
+    assert.equal(malformed.status, 400);
+    carriesCors(malformed, '400');
 
     for (const modern of [true, false]) {
         const responses = [];
@@ -822,10 +857,7 @@ test('the Next.js route adapter serves real HTTP: CORS, preflight, browser redir
         const posts = responses.filter(({ status }) => status === 200);
         assert.ok(posts.length >= 2);
         for (const response of posts) {
-            assert.equal(
-                response.headers.get('access-control-allow-origin'),
-                '*'
-            );
+            carriesCors(response, '200');
             assert.equal(response.headers.get('x-robots-tag'), 'noindex');
             assert.match(
                 response.headers.get('cache-control'),
@@ -867,7 +899,10 @@ test('the proxy gives the MCP endpoint its own fail-closed rate-limit bucket', a
         },
         { process: { env: { VERCEL: '1' } } }
     );
-    const request = (pathname) => ({ nextUrl: { pathname } });
+    const request = (pathname, method = 'POST') => ({
+        method,
+        nextUrl: { pathname },
+    });
     assert.equal((await proxy(request('/api/mcp'))).status, 200);
     assert.equal((await proxy(request('/api/mcp/'))).status, 200);
     assert.equal((await proxy(request('/api/v1/blog'))).status, 200);
@@ -929,7 +964,7 @@ test('the proxy gives the MCP endpoint its own fail-closed rate-limit bucket', a
     await checkRateLimit('ip');
     await checkRateLimit('ip', true);
     assert.deepEqual(prefixes, [
-        ['hultman:mcp', { tokens: 60, window: '1 m' }],
+        ['hultman:mcp', { tokens: 240, window: '1 m' }],
         ['hultman:read', { tokens: 5, window: '10 s' }],
         ['hultman:contact', { tokens: 5, window: '10 m' }],
     ]);
@@ -943,6 +978,100 @@ test('the proxy gives the MCP endpoint its own fail-closed rate-limit bucket', a
         { process: { env: { NODE_ENV: 'production' } } }
     );
     assert.equal((await unconfigured('ip', 'mcp')).status, 503);
+});
+
+function loadProxy(limiter) {
+    const response = (status, body) => ({ status, body, headers: new Map() });
+    return load(
+        'src/proxy.ts',
+        {
+            'next/server': {
+                NextResponse: {
+                    next: () => response(200),
+                    json: (body, init) => {
+                        const made = response(init.status, body);
+                        for (const [name, value] of Object.entries(
+                            init.headers ?? {}
+                        ))
+                            made.headers.set(name, value);
+                        return made;
+                    },
+                },
+            },
+            '@vercel/functions': { ipAddress: () => '203.0.113.9' },
+            './lib/rate-limit': { checkRateLimit: limiter },
+        },
+        { process: { env: { VERCEL: '1' } } }
+    ).default;
+}
+
+test('a rate-limited or unavailable MCP response carries the same CORS headers as a success and exposes Retry-After', async () => {
+    const { MCP_CORS_HEADERS } = load('src/lib/mcp/cors.ts');
+    let limited = { status: 200, headers: {} };
+    const proxy = loadProxy(async () => limited);
+    const post = (pathname) => proxy({ method: 'POST', nextUrl: { pathname } });
+
+    for (const [status, headers] of [
+        [
+            429,
+            {
+                'X-RateLimit-Limit': '240',
+                'X-RateLimit-Remaining': '0',
+                'X-RateLimit-Reset': '1700000000000',
+                'Retry-After': '7',
+            },
+        ],
+        [503, { 'Retry-After': '30' }],
+    ]) {
+        limited = { status, headers };
+        for (const pathname of ['/api/mcp', '/api/mcp/']) {
+            const blocked = await post(pathname);
+            assert.equal(blocked.status, status);
+            for (const [name, value] of Object.entries(MCP_CORS_HEADERS))
+                assert.equal(
+                    blocked.headers.get(name),
+                    value,
+                    `${status} ${name}`
+                );
+            assert.equal(blocked.headers.get('Cache-Control'), 'no-store');
+            // Everything the limiter sent is readable by a cross-origin script.
+            const exposed = blocked.headers
+                .get('Access-Control-Expose-Headers')
+                .split(', ');
+            for (const name of Object.keys(headers)) {
+                assert.equal(blocked.headers.get(name), headers[name]);
+                assert.ok(exposed.includes(name), name);
+            }
+        }
+        // The other APIs are same-origin only and stay that way.
+        const other = await post('/api/v1/blog');
+        assert.equal(other.status, status);
+        for (const name of Object.keys(MCP_CORS_HEADERS))
+            assert.equal(other.headers.get(name), undefined, name);
+    }
+    assert.equal(MCP_CORS_HEADERS['Access-Control-Allow-Origin'], '*');
+    assert.equal(
+        MCP_CORS_HEADERS['Access-Control-Allow-Credentials'],
+        undefined
+    );
+});
+
+test('a CORS preflight to the MCP endpoint is not counted against the rate limit', async () => {
+    const calls = [];
+    const proxy = loadProxy(async (ip, bucket) => {
+        calls.push(bucket);
+        // Even with the bucket empty, the preflight must reach the handler.
+        return { status: 429, headers: { 'Retry-After': '7' } };
+    });
+    const send = (method, pathname) => proxy({ method, nextUrl: { pathname } });
+    assert.equal((await send('OPTIONS', '/api/mcp')).status, 200);
+    assert.equal((await send('OPTIONS', '/api/mcp/')).status, 200);
+    assert.deepEqual(calls, []);
+    // Only the preflight is exempt, and only here.
+    for (const method of ['POST', 'GET', 'HEAD', 'DELETE'])
+        assert.equal((await send(method, '/api/mcp')).status, 429, method);
+    assert.equal((await send('OPTIONS', '/api/v1/blog')).status, 429);
+    assert.deepEqual(calls, ['mcp', 'mcp', 'mcp', 'mcp', 'read']);
 });
 
 test('the résumé the endpoint serves is the résumé the page renders', () => {

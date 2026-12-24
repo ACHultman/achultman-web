@@ -6,20 +6,12 @@ import {
 } from '@modelcontextprotocol/server';
 import { getBaseUrl } from '../../utils/baseUrl';
 import { MCP_PATH } from './catalog';
+import { MCP_CORS_HEADERS } from './cors';
 import { createSiteMcpServer } from './server';
 import type { Writing } from './writing';
 
 // Tool arguments are a slug or a short query. Anything larger is not a client.
 export const MAX_MCP_BODY_BYTES = 64 * 1024;
-
-// The endpoint reads no cookies or credentials and serves only public data,
-// so any origin may call it. Browser-based MCP clients need these headers.
-const CORS_HEADERS = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': '*',
-    'Access-Control-Max-Age': '86400',
-};
 
 export function createSiteMcpHandler(writing: Writing): McpHttpHandler {
     return createMcpHandler(() => createSiteMcpServer(writing), {
@@ -42,7 +34,7 @@ export async function serveMcp(
 ): Promise<void> {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
-    for (const [name, value] of Object.entries(CORS_HEADERS))
+    for (const [name, value] of Object.entries(MCP_CORS_HEADERS))
         res.setHeader(name, value);
 
     const method = req.method ?? 'GET';

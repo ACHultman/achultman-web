@@ -33,10 +33,12 @@ function getLimits() {
             prefix: 'hultman:contact',
             timeout: 3000,
         }),
-        // One MCP connection is several requests before the first tool call.
+        // One MCP connection is several requests before the first tool call,
+        // and a conformance audit from a browser is a couple of dozen. This
+        // allows several of those in a row from one address.
         mcp: new Ratelimit({
             redis,
-            limiter: Ratelimit.slidingWindow(60, '1 m'),
+            limiter: Ratelimit.slidingWindow(240, '1 m'),
             prefix: 'hultman:mcp',
             timeout: 3000,
         }),
