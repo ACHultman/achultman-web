@@ -128,3 +128,17 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+@media print {
+    .hero {
+        min-height: 0;
+    }
+
+    .landscape {
+        display: none;
+    }
+
+    .intro {
+        padding-bottom: 0;
+    }
+}

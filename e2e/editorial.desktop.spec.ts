@@ -172,8 +172,20 @@ test('printing a dark-mode resume uses legible paper colors', async ({
 test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
     page,
 }) => {
+    const policyViolations: string[] = [];
+    page.on('console', (message) => {
+        if (
+            message.type() === 'error' &&
+            message.text().includes('Content Security Policy')
+        ) {
+            policyViolations.push(message.text());
+        }
+    });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    const response = await page.goto('/');
+    expect(response?.headers()['content-security-policy']).toContain(
+        "frame-src 'none'"
+    );
     const canvas = page.locator('main canvas');
     await expect(canvas).toHaveAttribute('aria-hidden', 'true');
     const paint = () =>
@@ -192,4 +204,7 @@ test('the home painting is decorative, still for reduced motion, and follows app
         .getByRole('button', { name: 'Switch to dark appearance' })
         .click();
     await expect.poll(paint).not.toBe(light);
+    await page.emulateMedia({ media: 'print' });
+    await expect(canvas).toBeHidden();
+    expect(policyViolations).toEqual([]);
 });

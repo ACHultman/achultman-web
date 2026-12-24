@@ -38,7 +38,7 @@ export default function Index() {
                 className={`page-container ${styles.section} ${styles.index}`}
             >
                 <h2 className="eyebrow">Professional work</h2>
-                <ul>
+                <ul role="list">
                     <li>
                         <Link href="/work#kopperfield" prefetch={false}>
                             Kopperfield
@@ -53,7 +53,7 @@ export default function Index() {
                 className={`page-container ${styles.section} ${styles.index}`}
             >
                 <h2 className="eyebrow">Perspective Labs Inc.</h2>
-                <ul>
+                <ul role="list">
                     {projects.map(({ slug, name, discipline }) => (
                         <li key={slug}>
                             <Link
