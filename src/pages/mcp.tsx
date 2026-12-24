@@ -1,7 +1,13 @@
 import { PageIntro, PageSeo, TextLink } from '@components/Editorial';
 import BlockCode from '@components/RenderBlocks/BlockCode';
 import Link from 'next/link';
-import { MCP_PATH, MCP_SERVER_NAME, MCP_TOOLS } from '../lib/mcp/catalog';
+import {
+    MCP_PATH,
+    MCP_PROMPTS,
+    MCP_RESOURCES,
+    MCP_SERVER_NAME,
+    MCP_TOOLS,
+} from '../lib/mcp/catalog';
 import { getBaseUrl } from '../utils/baseUrl';
 
 export default function Mcp() {
@@ -17,8 +23,8 @@ export default function Mcp() {
                 <PageIntro label="MCP" title="Ask an agent about me.">
                     This site has a Model Context Protocol endpoint. Connect
                     Claude, Cursor, or another MCP client and it can read my
-                    projects, résumé, and writing directly instead of scraping
-                    the HTML.
+                    projects, open-source work, résumé, and writing directly
+                    instead of scraping the HTML.
                 </PageIntro>
                 <div className="article-body guide-body">
                     <section aria-labelledby="mcp-what">
@@ -83,6 +89,26 @@ export default function Mcp() {
                                     <code>{name}</code>: {tool.description}
                                 </li>
                             ))}
+                        </ul>
+                        <p>
+                            There is also one resource and one prompt, for
+                            clients that show those:
+                        </p>
+                        <ul>
+                            {Object.values(MCP_RESOURCES).map((resource) => (
+                                <li key={resource.uri}>
+                                    <code>{resource.uri}</code>:{' '}
+                                    {resource.description}
+                                </li>
+                            ))}
+                            {Object.entries(MCP_PROMPTS).map(
+                                ([name, prompt]) => (
+                                    <li key={name}>
+                                        <code>{name}</code>:{' '}
+                                        {prompt.description}
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </section>
                     <section aria-labelledby="mcp-built">

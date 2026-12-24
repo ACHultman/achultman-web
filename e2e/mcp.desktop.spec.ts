@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { MCP_TOOLS } from '../src/lib/mcp/catalog';
+import { MCP_PROMPTS, MCP_RESOURCES, MCP_TOOLS } from '../src/lib/mcp/catalog';
 
 test('the MCP page shows the endpoint, copyable configs, and every tool', async ({
     page,
@@ -16,6 +16,14 @@ test('the MCP page shows the endpoint, copyable configs, and every tool', async 
     await expect(page.getByText('"type": "http"')).toBeVisible();
     for (const name of Object.keys(MCP_TOOLS))
         await expect(page.getByText(name, { exact: true })).toBeVisible();
+    // The resource and the prompt come from the same catalog as the tools.
+    for (const name of [
+        ...Object.values(MCP_RESOURCES).map(({ uri }) => uri),
+        ...Object.keys(MCP_PROMPTS),
+    ])
+        await expect(page.getByText(name, { exact: true })).toBeVisible();
+    await expect(page.getByText('hultman://resume')).toBeVisible();
+    await expect(page.getByText('evaluate_fit', { exact: true })).toBeVisible();
     await expect(
         page.getByRole('link', { name: 'mcp-pedant’s playground' })
     ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
@@ -30,6 +38,15 @@ test('the MCP page shows the endpoint, copyable configs, and every tool', async 
             () => document.documentElement.scrollWidth <= window.innerWidth
         )
     ).toBe(true);
+});
+
+test('the MCP page is reachable from the footer', async ({ page }) => {
+    await page.goto('/');
+    await page
+        .getByRole('navigation', { name: 'More on this site' })
+        .getByRole('link', { name: 'MCP', exact: true })
+        .click();
+    await expect(page).toHaveURL('/mcp');
 });
 
 test('the MCP endpoint answers JSON-RPC, or fails closed without its rate limiter', async ({

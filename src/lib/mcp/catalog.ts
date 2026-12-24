@@ -1,6 +1,7 @@
-// Names and descriptions for the MCP endpoint. The server registers its tools
-// from this list and /mcp renders it, so the page cannot describe a tool the
-// endpoint does not have. Keep this module free of server-only imports.
+// Names and descriptions for the MCP endpoint. The server registers its tools,
+// its resource, and its prompt from these lists and /mcp renders them, so the
+// page cannot describe something the endpoint does not have, or leave out
+// something it does. Keep this module free of server-only imports.
 export const MCP_PATH = '/api/mcp';
 export const MCP_SERVER_NAME = 'hultman-dev';
 export const MCP_SERVER_VERSION = '1.0.0';
@@ -9,7 +10,7 @@ export const MCP_TOOLS = {
     list_projects: {
         title: 'List projects',
         description:
-            'List Adam Hultman’s independent projects with status, discipline, a short description, and technologies. Statuses are literal: “In development” and “Prototype” mean unreleased. Call get_project with a slug for the full write-up.',
+            'List Adam Hultman’s independent projects with status, discipline, a short description, and technologies, then his open-source repositories by group, each with its GitHub link and what it does and does not do. Statuses are literal: “In development” and “Prototype” mean unreleased. Call get_project with a slug for the full write-up of an independent project. The open-source repositories have no slug: their README on GitHub is the write-up.',
     },
     get_project: {
         title: 'Get a project',
@@ -39,6 +40,24 @@ export const MCP_TOOLS = {
 } as const;
 
 export type McpToolName = keyof typeof MCP_TOOLS;
+
+export const MCP_RESOURCES = {
+    resume: {
+        uri: 'hultman://resume',
+        title: 'Adam Hultman’s résumé',
+        description:
+            'The résumé from hultman.dev/resume as Markdown, for attaching as context.',
+        mimeType: 'text/markdown',
+    },
+} as const;
+
+export const MCP_PROMPTS = {
+    evaluate_fit: {
+        title: 'Evaluate Adam for a role',
+        description:
+            'Compare a role description against Adam Hultman’s published résumé, projects, and writing, with the gaps included.',
+    },
+} as const;
 
 // Sent to every connecting client as the server's instructions.
 export const MCP_INSTRUCTIONS = [

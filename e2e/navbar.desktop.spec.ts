@@ -44,6 +44,7 @@ test('About exposes reading collections and the footer separates site links from
         'Consulting',
         'Résumé',
         'Tools',
+        'MCP',
         'Contact',
         'Privacy',
     ]);

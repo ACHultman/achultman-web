@@ -1800,21 +1800,42 @@ a {
     line-height: 1.35;
 }
 
+.work-section-content .open-source-group > h3 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--site-ink);
+    color: var(--site-muted);
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 400;
+}
+.open-source-group + .open-source-group {
+    margin-top: 56px;
+}
+.open-source-group + .text-link {
+    margin-top: 40px;
+}
+.open-source-list li {
+    padding-top: 28px;
+    scroll-margin-top: 96px;
+}
 .open-source-list li + li {
     margin-top: 28px;
-    padding-top: 28px;
     border-top: 1px solid var(--site-rule);
 }
-.open-source-list h3 {
-    margin-top: 0;
+.open-source-list h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
 }
-.open-source-list h3 a {
+.open-source-list h4 a {
     color: var(--site-ink);
     text-decoration: underline;
     text-decoration-color: var(--site-rule);
     text-underline-offset: 4px;
 }
-.open-source-list h3 a:hover {
+.open-source-list h4 a:hover {
     color: var(--site-accent);
     text-decoration-color: currentColor;
 }

@@ -6,7 +6,10 @@ import {
     TextLink,
 } from '@components/Editorial';
 import { professionalWork } from '../data/work';
-import { visibleOpenSourceProjects } from '../data/openSource';
+import {
+    groupedOpenSourceProjects,
+    openSourceAnchor,
+} from '../data/openSource';
 import AgentTraceDemo from '@components/Home/AgentTraceDemo';
 import ProjectList from '@components/ProjectList';
 import {
@@ -144,30 +147,57 @@ export default function Work() {
                         </p>
                     </div>
                     <div className="work-section-content">
-                        <ul className="open-source-list" role="list">
-                            {visibleOpenSourceProjects.map((project) => (
-                                <li key={project.name}>
-                                    <h3>
-                                        <a
-                                            href={project.href}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                        >
-                                            {project.name}
-                                        </a>
-                                    </h3>
-                                    <p className="project-status">
-                                        {project.meta}
-                                    </p>
-                                    <p>{project.description}</p>
-                                    {project.evidence ? (
-                                        <TextLink href={project.evidence.href}>
-                                            {project.evidence.label}
-                                        </TextLink>
-                                    ) : null}
-                                </li>
-                            ))}
-                        </ul>
+                        {groupedOpenSourceProjects.map(
+                            ({ title, projects }) => (
+                                <section
+                                    key={title}
+                                    className="open-source-group"
+                                    aria-label={title}
+                                >
+                                    <h3>{title}</h3>
+                                    <ul
+                                        className="open-source-list"
+                                        role="list"
+                                    >
+                                        {projects.map((project) => (
+                                            <li
+                                                key={project.name}
+                                                id={openSourceAnchor(
+                                                    project.name
+                                                )}
+                                            >
+                                                <h4>
+                                                    <a
+                                                        href={project.href}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                    >
+                                                        {project.name}
+                                                    </a>
+                                                </h4>
+                                                <p className="project-status">
+                                                    {project.meta}
+                                                </p>
+                                                <p>{project.description}</p>
+                                                {[
+                                                    project.evidence,
+                                                    project.site,
+                                                ].map((link) =>
+                                                    link ? (
+                                                        <TextLink
+                                                            key={link.href}
+                                                            href={link.href}
+                                                        >
+                                                            {link.label}
+                                                        </TextLink>
+                                                    ) : null
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )
+                        )}
                         <TextLink href="https://github.com/ACHultman">
                             Everything else on GitHub
                         </TextLink>

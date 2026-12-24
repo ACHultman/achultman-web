@@ -1,10 +1,16 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import {
+    groupedOpenSourceProjects,
+    openSourceAnchor,
+} from '../../data/openSource';
 import { projects } from '../../data/projects';
 import { resume } from '../../data/resume';
 import { getBaseUrl } from '../../utils/baseUrl';
 import {
     MCP_INSTRUCTIONS,
+    MCP_PROMPTS,
+    MCP_RESOURCES,
     MCP_SERVER_NAME,
     MCP_SERVER_VERSION,
     MCP_TOOLS,
@@ -37,6 +43,19 @@ const projectSummarySchema = z.object({
     technologies: z.array(z.string()),
     url: z.string(),
 });
+const openSourceSchema = z.object({
+    name: z.string(),
+    group: z.string().describe('The heading it sits under on hultman.dev/work'),
+    meta: z
+        .string()
+        .describe('Year the work dates from, and what it is built with'),
+    description: z.string(),
+    repository: z.string(),
+    links: z
+        .array(z.object({ label: z.string(), url: z.string() }))
+        .describe('Where it can be tried, or what backs a claim'),
+    url: z.string().describe('Its entry on hultman.dev/work'),
+});
 const labelled = z.object({ label: z.string(), detail: z.string() });
 const titled = z.object({ title: z.string(), body: z.string() });
 const writingSummarySchema = z.object({
@@ -68,6 +87,21 @@ export function createSiteMcpServer(writing: Writing): McpServer {
         technologies: project.technologies,
         url: projectUrl(project.slug),
     }));
+    // The same entries, in the same order, as the open-source list on /work.
+    const openSource = groupedOpenSourceProjects.flatMap(
+        ({ title, projects }) =>
+            projects.map((project) => ({
+                name: project.name,
+                group: title,
+                meta: project.meta,
+                description: project.description,
+                repository: project.href,
+                links: [project.evidence, project.site].flatMap((link) =>
+                    link ? [{ label: link.label, url: link.href }] : []
+                ),
+                url: `${baseUrl}/work#${openSourceAnchor(project.name)}`,
+            }))
+    );
     const resumeData = {
         name: resume.name,
         headline: resume.headline,
@@ -142,21 +176,44 @@ export function createSiteMcpServer(writing: Writing): McpServer {
         'list_projects',
         {
             ...MCP_TOOLS.list_projects,
-            outputSchema: z.object({ projects: z.array(projectSummarySchema) }),
+            outputSchema: z.object({
+                projects: z.array(projectSummarySchema),
+                openSource: z.array(openSourceSchema),
+            }),
             annotations,
         },
         async () => ({
             content: [
                 text(
-                    projectSummaries
-                        .map(
-                            (project) =>
-                                `- ${project.name} (${project.slug}) · ${project.discipline} · ${project.status}\n  ${project.description}\n  ${project.url}`
-                        )
-                        .join('\n')
+                    [
+                        '## Independent projects',
+                        projectSummaries
+                            .map(
+                                (project) =>
+                                    `- ${project.name} (${project.slug}) · ${project.discipline} · ${project.status}\n  ${project.description}\n  ${project.url}`
+                            )
+                            .join('\n'),
+                        ...groupedOpenSourceProjects.map(
+                            ({ title }) =>
+                                `## Open source: ${title}\n\n${openSource
+                                    .filter(({ group }) => group === title)
+                                    .map((project) =>
+                                        [
+                                            `- ${project.name} · ${project.meta}`,
+                                            `  ${project.description}`,
+                                            `  ${project.repository}`,
+                                            ...project.links.map(
+                                                (link) =>
+                                                    `  ${link.label}: ${link.url}`
+                                            ),
+                                        ].join('\n')
+                                    )
+                                    .join('\n')}`
+                        ),
+                    ].join('\n\n')
                 ),
             ],
-            structuredContent: { projects: projectSummaries },
+            structuredContent: { projects: projectSummaries, openSource },
         })
     );
 
@@ -454,20 +511,16 @@ export function createSiteMcpServer(writing: Writing): McpServer {
         })
     );
 
+    const { uri: resumeUri, ...resumeResource } = MCP_RESOURCES.resume;
     server.registerResource(
         'resume',
-        'hultman://resume',
-        {
-            title: 'Adam Hultman’s résumé',
-            description:
-                'The résumé from hultman.dev/resume as Markdown, for attaching as context.',
-            mimeType: 'text/markdown',
-        },
+        resumeUri,
+        resumeResource,
         async (uri) => ({
             contents: [
                 {
                     uri: uri.href,
-                    mimeType: 'text/markdown',
+                    mimeType: resumeResource.mimeType,
                     text: resumeMarkdown,
                 },
             ],
@@ -477,9 +530,7 @@ export function createSiteMcpServer(writing: Writing): McpServer {
     server.registerPrompt(
         'evaluate_fit',
         {
-            title: 'Evaluate Adam for a role',
-            description:
-                'Compare a role description against Adam Hultman’s published résumé, projects, and writing, with the gaps included.',
+            ...MCP_PROMPTS.evaluate_fit,
             argsSchema: z.object({
                 role: z
                     .string()
