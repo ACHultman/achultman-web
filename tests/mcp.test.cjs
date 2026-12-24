@@ -281,6 +281,51 @@ for (const modern of [true, false]) {
             list.structuredContent.projects[0].url,
             `https://hultman.dev/work/${api.projects[0].slug}`
         );
+        // The open-source list is the one /work renders: same entries, same
+        // order, same words, and nothing flagged invisible.
+        assert.deepEqual(
+            list.structuredContent.openSource.map(({ name }) => name),
+            api.visibleOpenSourceProjects.map(({ name }) => name)
+        );
+        assert.equal(list.structuredContent.openSource.length, 17);
+        for (const [
+            index,
+            entry,
+        ] of list.structuredContent.openSource.entries()) {
+            const source = api.visibleOpenSourceProjects[index];
+            assert.equal(entry.description, source.description);
+            assert.equal(entry.group, source.group);
+            assert.equal(entry.meta, source.meta);
+            assert.equal(
+                entry.repository,
+                `https://github.com/ACHultman/${source.name}`
+            );
+            assert.equal(
+                entry.url,
+                `https://hultman.dev/work#open-source-${source.name.toLowerCase()}`
+            );
+            assert.deepEqual(
+                entry.links.map(({ url }) => url),
+                [source.evidence, source.site]
+                    .filter(Boolean)
+                    .map(({ href }) => href)
+            );
+            assert.ok(textOf(list).includes(source.description), source.name);
+        }
+        for (const group of api.openSourceGroups)
+            assert.ok(textOf(list).includes(`## Open source: ${group}`), group);
+        assert.ok(
+            textOf(list).includes(
+                'Try howunique in your browser: https://achultman.github.io/howunique/'
+            )
+        );
+        // An open-source name is not a project slug, and the refusal says so.
+        const missing = await client.callTool({
+            name: 'get_project',
+            arguments: { slug: 'howunique' },
+        });
+        assert.equal(missing.isError, true);
+        assert.match(textOf(missing), /Known slugs/);
 
         for (const project of api.projects) {
             const one = await call('get_project', { slug: project.slug });
@@ -429,12 +474,24 @@ for (const modern of [true, false]) {
     });
 
     test(`${era}: the résumé resource and the fit prompt are served`, async () => {
-        const { handler } = setup();
+        const { handler, api } = setup();
         const client = await connect(handler, modern);
         const { resources } = await client.listResources();
         assert.deepEqual(
             resources.map(({ uri }) => uri),
             ['hultman://resume']
+        );
+        // Both come from the catalog the /mcp page renders.
+        assert.deepEqual(
+            resources.map(({ uri, title, description, mimeType }) => ({
+                uri,
+                title,
+                description,
+                mimeType,
+            })),
+            Object.values(api.MCP_RESOURCES).map((resource) => ({
+                ...resource,
+            }))
         );
         const { contents } = await client.readResource({
             uri: 'hultman://resume',
@@ -446,6 +503,17 @@ for (const modern of [true, false]) {
             prompts.map(({ name }) => name),
             ['evaluate_fit']
         );
+        assert.deepEqual(
+            prompts.map(({ name }) => name),
+            Object.keys(api.MCP_PROMPTS)
+        );
+        for (const prompt of prompts) {
+            assert.equal(prompt.title, api.MCP_PROMPTS[prompt.name].title);
+            assert.equal(
+                prompt.description,
+                api.MCP_PROMPTS[prompt.name].description
+            );
+        }
         const prompt = await client.getPrompt({
             name: 'evaluate_fit',
             arguments: { role: 'Staff engineer' },

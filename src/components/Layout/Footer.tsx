@@ -38,6 +38,9 @@ export default function Footer() {
                 <Link href="/tools" prefetch={false}>
                     Tools
                 </Link>
+                <Link href="/mcp" prefetch={false}>
+                    MCP
+                </Link>
                 <Link href="/contact" prefetch={false}>
                     Contact
                 </Link>

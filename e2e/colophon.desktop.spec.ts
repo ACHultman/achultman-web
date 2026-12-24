@@ -60,10 +60,30 @@ test('the home ledger links to the guides and keeps chapter order', async ({
 }) => {
     await page.goto('/');
     const main = page.getByRole('main');
-    await expect(main.locator('.ledger-index')).toHaveText(['01', '02', '03']);
+    await expect(main.locator('.ledger-index')).toHaveText([
+        '01',
+        '02',
+        '03',
+        '04',
+    ]);
     await expect(
         main.getByRole('link', { name: 'consulting', exact: true })
     ).toHaveAttribute('href', '/consulting');
+    // Three public repositories, each leading to its entry on the work page.
+    const openSource = main.locator('section').filter({
+        has: page.getByRole('heading', { name: 'Open source', exact: true }),
+    });
+    await expect(openSource.locator('li a')).toHaveText([
+        'mcp-pedant',
+        'howunique',
+        'permits-nearby',
+    ]);
+    await expect(
+        openSource.getByRole('link', { name: 'howunique', exact: true })
+    ).toHaveAttribute('href', '/work#open-source-howunique');
+    await expect(
+        openSource.getByRole('link', { name: 'public repositories' })
+    ).toHaveAttribute('href', '/work#open-source');
     const grain = () =>
         page.locator('.site-shell').evaluate((shell) => {
             const style = getComputedStyle(shell, '::before');

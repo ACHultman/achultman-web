@@ -89,23 +89,62 @@ test('the work page lists public repositories with links to their source', async
     await expect(
         section.getByRole('heading', { name: 'Open source', exact: true })
     ).toBeVisible();
-    for (const name of [
-        'mcp-pedant',
-        'mcp-stickler',
-        'careful-mcp-server',
-        'receipts-mcp',
-        'Blame',
-        'too-loud',
-        'make-the-ferry',
-        'wanderlust',
-        'pr-qa-copilot',
-        'earbud',
-        'claude-plugins',
-    ]) {
+    const groups = {
+        'Review and safety': [
+            'mcp-pedant',
+            'mcp-stickler',
+            'careful-mcp-server',
+        ],
+        'Privacy and data': ['howunique', 'right-of-access', 'noise-baseline'],
+        'Things for Vancouver': [
+            'make-the-ferry',
+            'permits-nearby',
+            'noise-log',
+        ],
+        Audio: ['too-loud', 'earbud'],
+        'The rest': [
+            'receipts-mcp',
+            'Blame',
+            'use-by',
+            'wanderlust',
+            'pr-qa-copilot',
+            'claude-plugins',
+        ],
+    };
+    await expect(section.getByRole('heading', { level: 3 })).toHaveText(
+        Object.keys(groups)
+    );
+    for (const [title, names] of Object.entries(groups)) {
+        const group = section.getByRole('region', { name: title });
+        await expect(group.getByRole('heading', { level: 4 })).toHaveText(
+            names
+        );
+        for (const name of names)
+            await expect(
+                group.getByRole('link', { name, exact: true })
+            ).toHaveAttribute('href', `https://github.com/ACHultman/${name}`);
+    }
+    for (const [name, href] of Object.entries({
+        'Try howunique in your browser':
+            'https://achultman.github.io/howunique/',
+        'Try right-of-access in your browser':
+            'https://achultman.github.io/right-of-access/',
+        'Open the noise-baseline explorer':
+            'https://achultman.github.io/noise-baseline/',
+        'Try make-the-ferry in your browser':
+            'https://achultman.github.io/make-the-ferry/',
+        'Try permits-nearby in your browser':
+            'https://achultman.github.io/permits-nearby/',
+        'Try noise-log in your browser':
+            'https://achultman.github.io/noise-log/',
+        'Try too-loud in your browser': 'https://achultman.github.io/too-loud/',
+        'Try Blame in your browser': 'https://achultman.github.io/Blame/',
+        'Open wanderlust.hultman.dev': 'https://wanderlust.hultman.dev',
+        'Visit pr-qa-copilot.vercel.app': 'https://pr-qa-copilot.vercel.app',
+    }))
         await expect(
             section.getByRole('link', { name, exact: true })
-        ).toHaveAttribute('href', `https://github.com/ACHultman/${name}`);
-    }
+        ).toHaveAttribute('href', href);
     await expect(
         section.getByRole('link', { name: 'See it set up on this site' })
     ).toHaveAttribute(
@@ -113,11 +152,14 @@ test('the work page lists public repositories with links to their source', async
         'https://github.com/ACHultman/achultman-web/pull/131'
     );
     await expect(
-        section.getByRole('link', { name: 'Try it in your browser' })
+        section.getByRole('link', {
+            name: 'Try it in your browser',
+            exact: true,
+        })
     ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
-    await expect(section.locator('li')).toHaveCount(11);
+    await expect(section.locator('li')).toHaveCount(17);
     // The MCP tooling leads the list.
-    await expect(section.locator('li h3').first()).toHaveText('mcp-pedant');
+    await expect(section.locator('li h4').first()).toHaveText('mcp-pedant');
 });
 
 test('appearance choice persists across navigation and reload', async ({

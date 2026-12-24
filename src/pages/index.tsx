@@ -4,6 +4,7 @@ import JsonLd from '@components/JsonLd';
 import ArticleList from '@components/ArticleList';
 import { featuredWriting } from '../data/writing';
 import { projects } from '../data/projects';
+import { homeOpenSourceProjects, openSourceAnchor } from '../data/openSource';
 import { LedgerIndex, TextLink } from '@components/Editorial';
 import Landscape from '@components/Home/Landscape';
 import InkRule from '@components/InkRule';
@@ -91,9 +92,36 @@ export default function Index() {
                         ))}
                     </ul>
                 </section>
-                <section className={styles.section}>
+                <section className={`${styles.section} ${styles.index}`}>
                     <header>
                         <LedgerIndex>03</LedgerIndex>
+                        <h2>Open source</h2>
+                        <p className="folio-note">Public repositories</p>
+                        <p className={styles.ledgerNote}>
+                            Three of the{' '}
+                            <Link href="/work#open-source" prefetch={false}>
+                                public repositories
+                            </Link>{' '}
+                            on the work page.
+                        </p>
+                    </header>
+                    <ul role="list">
+                        {homeOpenSourceProjects.map(({ name, homeNote }) => (
+                            <li key={name}>
+                                <Link
+                                    href={`/work#${openSourceAnchor(name)}`}
+                                    prefetch={false}
+                                >
+                                    {name}
+                                </Link>
+                                <p>{homeNote}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+                <section className={styles.section}>
+                    <header>
+                        <LedgerIndex>04</LedgerIndex>
                         <h2>Writing &amp; guides</h2>
                         <p className="folio-note">
                             Field notes from shipping with agents.
