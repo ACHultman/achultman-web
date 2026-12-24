@@ -1,0 +1,62 @@
+# Version updates. Security updates are enabled in the repository settings and
+# arrive regardless of the ignore rules below, which name version updates only.
+version: 2
+updates:
+    - package-ecosystem: 'npm'
+      directory: '/'
+      schedule:
+          interval: 'weekly'
+          day: 'monday'
+      open-pull-requests-limit: 5
+      groups:
+          # next, eslint-config-next and @next/bundle-analyzer are pinned to one
+          # exact version and have to move in the same PR.
+          next:
+              patterns:
+                  - 'next'
+                  - 'eslint-config-next'
+                  - '@next/*'
+              update-types: ['minor', 'patch']
+          # Every other minor and patch bump arrives as one PR. Majors stay
+          # separate so each gets read.
+          minor-and-patch:
+              update-types: ['minor', 'patch']
+      ignore:
+          # Chakra UI 3 is a rewrite with a different component and theme API.
+          # Moving is a project, not a bump.
+          - dependency-name: '@chakra-ui/*'
+            update-types: ['version-update:semver-major']
+          # next-seo 7 is a rewrite whose maintainer recommends staying on 6
+          # unless rebuilding the SEO layer; 6 still gets fixes.
+          - dependency-name: 'next-seo'
+            update-types: ['version-update:semver-major']
+          # The types follow the Node version in `engines` (24). Raise both
+          # together.
+          - dependency-name: '@types/node'
+            update-types: ['version-update:semver-major']
+          # typescript-eslint (through eslint-config-next) refuses to load on
+          # TypeScript 7: its peer range is <6.1.0. Remove when that widens.
+          - dependency-name: 'typescript'
+            update-types: ['version-update:semver-major']
+          # Lighthouse CI is held together by the audited `overrides` in
+          # package.json (SECURITY.md, tests/tooling.test.cjs). It is upgraded
+          # by hand, with those overrides rechecked in the same change.
+          - dependency-name: '@lhci/cli'
+            update-types:
+                - 'version-update:semver-major'
+                - 'version-update:semver-minor'
+                - 'version-update:semver-patch'
+          # Sentry's OpenTelemetry packages, which Lighthouse pulls in, declare
+          # the peer range <1.10.0. Remove when they accept 1.10.
+          - dependency-name: '@opentelemetry/api'
+            update-types: ['version-update:semver-minor']
+
+    # Workflow actions are pinned to commit SHAs; Dependabot updates the SHA.
+    - package-ecosystem: 'github-actions'
+      directory: '/'
+      schedule:
+          interval: 'weekly'
+          day: 'monday'
+      groups:
+          actions:
+              patterns: ['*']
