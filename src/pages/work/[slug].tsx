@@ -69,7 +69,7 @@ export default function ProjectPage({
                             </div>
                         </dl>
                         <TextLink href="/contact">
-                            Discuss this project
+                            Ask me about this project
                         </TextLink>
                     </aside>
                     <div className="project-narrative">
@@ -84,7 +84,7 @@ export default function ProjectPage({
                             </section>
                         ))}
                         <section className="project-stage">
-                            <h2>Current stage</h2>
+                            <h2>Where I am with it</h2>
                             <p>{project.currentState}</p>
                             <h3>What I’m working toward</h3>
                             <p>{project.nextStep}</p>

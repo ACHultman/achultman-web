@@ -12,23 +12,23 @@ const services = [
     {
         id: 'ai-integration',
         title: 'AI integration',
-        intro: 'Put AI to work inside your existing software.',
-        detail: 'I build AI-assisted features for drafting, summarizing, and organizing information. That includes the application integrations and review controls needed to make them part of your team’s daily work.',
-        scope: 'I test output quality, build in failure handling, and account for response time and model costs before release.',
+        intro: 'Put AI where it saves someone time.',
+        detail: 'I can add drafting, summarizing, or sorting to the software your team already uses. I make sure someone can check and correct the result before it goes anywhere.',
+        scope: 'Before we ship, I check what it gets right, what happens when it gets things wrong, how long people have to wait, and what it costs to run.',
     },
     {
         id: 'internal-tools',
         title: 'Internal tools and workflow automation',
-        intro: 'Cut the manual work between your systems.',
-        detail: 'I build internal tools and integrations for operations, reporting, and approvals. That can mean automating document generation, connecting data across existing tools, or replacing a spreadsheet workflow with an application built for the job.',
-        scope: 'I work across the interface, API, and database, following the workflow from the source data to the people who need the result.',
+        intro: 'Start with the work someone does by hand every week.',
+        detail: 'Maybe someone copies the same numbers into two tools, makes the same document from scratch, or chases approvals in a spreadsheet. I build software to take care of those steps.',
+        scope: 'I follow the work from where the information comes in to whoever needs it at the other end.',
     },
     {
         id: 'custom-software',
         title: 'Custom software development',
-        intro: 'Launch a web application or move an existing product forward.',
-        detail: 'I take on product interfaces, backend features, and integrations, from technical planning through release. I can work within your existing codebase or establish the foundation for a new application.',
-        scope: 'My stack includes TypeScript, React, Next.js, Python, and PostgreSQL. Automated tests and maintainable code are part of the delivery, so your team can keep building after release.',
+        intro: 'Build the thing you can’t buy off the shelf.',
+        detail: 'I can take a web app from the first sketch to release, or build the next piece of software you already have. I work on both what people see and what needs to run behind it.',
+        scope: 'I work with TypeScript, React, Next.js, Python, and PostgreSQL. I leave tests and code your team can keep working with after I’ve gone.',
     },
 ];
 
@@ -77,11 +77,11 @@ export default function Consulting() {
                     label="Independent consulting / Vancouver, BC"
                     title="AI and software consulting in Vancouver."
                 >
-                    I’m Adam Hultman. I help businesses automate manual work,
-                    put AI into production, and build custom web applications. I
-                    bring experience delivering software for Canadian media
-                    teams and the trades, with hands-on engineering from the
-                    first technical decisions through release.
+                    I’m Adam. Show me the part of your week you’d rather not do
+                    by hand, or the software you wish existed. I’ll help you
+                    figure out what’s worth building, and I’ll be the person
+                    building it. I’ve done that work for Canadian media teams
+                    and the trades.
                 </PageIntro>
                 <div className="inline-actions consulting-actions">
                     <TextLink href="/contact" className="button-primary">
@@ -148,31 +148,30 @@ export default function Consulting() {
                     <h2>Working together</h2>
                     <div className="principles">
                         <div>
-                            <h3>A clear scope before development.</h3>
+                            <h3>Agree on what we’re making first.</h3>
                             <p>
-                                We agree on the outcome, deliverables, budget,
-                                and timing. I assess your existing systems and
-                                identify the dependencies that could affect the
-                                build.
+                                We talk through what you want to change, what
+                                I’ll hand over, and what fits your budget and
+                                timing. I’ll look at what you already use and
+                                flag anything that might slow us down.
                             </p>
                         </div>
                         <div>
                             <h3>Work directly with me.</h3>
                             <p>
-                                I stay involved in both the product decisions
-                                and the implementation. You have a direct line
-                                to the person who understands the requirements
-                                and the code.
+                                When you have a question, you’ll talk to the
+                                person making the decisions and writing the
+                                code. There’s no handoff between us.
                             </p>
                         </div>
                         <div>
-                            <h3>Measure the result against the goal.</h3>
+                            <h3>Check that it made a difference.</h3>
                             <p>
-                                We evaluate the software against the outcome we
-                                set out to achieve, whether that’s less manual
-                                entry, faster reviews, or a new product feature.
-                                AI integrations also get checks for output
-                                quality and failure handling.
+                                We go back to the reason you called. Is there
+                                less to type by hand? Are reviews faster? Can
+                                people use the new feature? If we used AI, I’ll
+                                also check what it does when it gets things
+                                wrong.
                             </p>
                             <div className="inline-actions">
                                 <TextLink href="/workflow-automation-roi-calculator">
@@ -188,30 +187,27 @@ export default function Consulting() {
                         <div>
                             <h3>Can you work with our existing software?</h3>
                             <p>
-                                Yes. I build on existing applications and
-                                connect the tools you already use. I’ll review
-                                your stack and recommend where an integration,
-                                targeted change, or custom application makes
-                                sense.
+                                Yes. I’ll look at what you already use before
+                                recommending anything new. Sometimes connecting
+                                two tools or changing one screen is enough.
                             </p>
                         </div>
                         <div>
                             <h3>Does the project need AI?</h3>
                             <p>
-                                AI is useful for tasks involving language and
-                                unstructured information. For predictable,
-                                rules-based work, conventional automation can be
-                                simpler to run and maintain. I’ll help you
-                                choose an approach that fits the task.
+                                Not necessarily. AI can help with things like
+                                sorting notes or drafting replies. When the work
+                                follows clear rules, simpler software is often
+                                easier to look after.
                             </p>
                         </div>
                         <div>
                             <h3>How much will it cost?</h3>
                             <p>
-                                Pricing depends on the scope, integrations, and
-                                support required. Share your project, budget
-                                range, and timeline, and we can define an
-                                engagement around those constraints.
+                                It depends on what we build, what it needs to
+                                connect to, and how much help you’ll need after
+                                launch. If you have a budget range or a date in
+                                mind, tell me and we’ll work from there.
                             </p>
                         </div>
                     </div>
@@ -220,13 +216,13 @@ export default function Consulting() {
                     <h2>Let’s discuss your project.</h2>
                     <div className="prose">
                         <p>
-                            Tell me what you want to improve or build, the
-                            systems involved, and your target timeline. I’ll
-                            help define the technical approach and scope.
+                            Tell me what isn’t working the way you’d like, what
+                            you use today, and when you need it to change. We
+                            can figure out the rest together.
                         </p>
                         <p>
-                            Based in Vancouver, BC. Consulting engagements are
-                            independent of my role at Kopperfield.
+                            I’m in Vancouver, BC, and I do this work separately
+                            from my role at Kopperfield.
                         </p>
                         <div className="inline-actions">
                             <TextLink

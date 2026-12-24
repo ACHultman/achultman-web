@@ -102,7 +102,7 @@ test('featured projects lead to complete case studies and back to selected work'
         await expect(page).toHaveURL(`/work/${slug}`);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
         await expect(
-            page.getByRole('heading', { name: 'Current stage' })
+            page.getByRole('heading', { name: 'Where I am with it' })
         ).toBeVisible();
         await page.getByRole('link', { name: 'All independent work' }).click();
         await expect(page).toHaveURL('/work#perspective-labs');
@@ -186,7 +186,7 @@ test('inner masthead artwork stays clear of the copy as it reflows', async ({
     await expect(title).toHaveText('Selected work.');
     await expect(title).toHaveCSS('font-family', /Source[ _]Serif[ _]4/);
     await expect(art).toHaveAttribute('aria-hidden', 'true');
-    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(217, 85, 59)');
+    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(185, 85, 62)');
 
     for (const [width, fontSize] of [
         [1280, '100%'],

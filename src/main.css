@@ -223,13 +223,13 @@ a {
 
 /* Palette matches the interactive theme; fallbacks keep editorial pages independent. */
 .site-shell {
-    --site-bg: var(--chakra-colors-paper-50, #f5f4ef);
+    --site-bg: var(--chakra-colors-paper-50, #f8f3e9);
     --site-ink: var(--chakra-colors-ink-900, #182522);
-    --site-muted: var(--chakra-colors-ink-600, #58635e);
-    --site-rule: var(--chakra-colors-paper-200, #d7ddd6);
+    --site-muted: var(--chakra-colors-ink-600, #575b51);
+    --site-rule: var(--chakra-colors-paper-200, #dcd2c1);
     --site-accent: var(--chakra-colors-moss-600, #2d6658);
     --art-ink: #173a35;
-    --art-sun: #d9553b;
+    --art-sun: #b9553e;
     display: flex;
     flex-direction: column;
     color: var(--site-ink);
@@ -239,12 +239,12 @@ a {
     line-height: 1.65;
 }
 .chakra-ui-dark .site-shell {
-    --site-bg: var(--chakra-colors-ink-950, #13211d);
-    --site-ink: var(--chakra-colors-paper-50, #f5f4ef);
-    --site-muted: var(--chakra-colors-paper-300, #bbcbc0);
-    --site-rule: var(--chakra-colors-ink-700, #363b32);
+    --site-bg: var(--chakra-colors-ink-950, #1b211d);
+    --site-ink: var(--chakra-colors-paper-50, #f8f3e9);
+    --site-muted: var(--chakra-colors-paper-300, #cbc4b2);
+    --site-rule: var(--chakra-colors-ink-700, #45453a);
     --site-accent: var(--chakra-colors-moss-200, #bdcbaa);
-    --art-ink: #cfe0cf;
+    --art-ink: #d6dfc8;
     --art-sun: #e9dcb4;
 }
 .site-shell .chakra-heading {
@@ -443,6 +443,34 @@ a {
     padding-block: 20px;
     font-size: 0.875rem;
     color: var(--site-muted);
+}
+.footer-colophon {
+    flex-basis: 100%;
+    margin-top: 8px;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+}
+.footer-colophon time {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.personal-signoff {
+    margin-top: 28px;
+    color: var(--site-muted);
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.1875rem;
+    font-style: italic;
+}
+.personal-signoff a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.signature-mark {
+    display: block;
+    max-width: 100%;
+    margin-top: 8px;
+    color: var(--art-ink);
 }
 .wordmark--quiet .wordmark-text {
     display: none;
@@ -678,10 +706,8 @@ a {
 .contact-page .intro-copy {
     max-width: 440px;
 }
-.contact-location {
-    font-size: 0.875rem;
-    margin-top: 17px;
-    color: var(--site-muted);
+.contact-page .personal-signoff {
+    margin-top: 0;
 }
 .contact-form-wrap {
     padding-top: 88px;
@@ -942,6 +968,7 @@ a {
     .site-footer,
     .skip-link,
     .horizon-motif,
+    .signature-mark,
     .resume-toolbar {
         display: none !important;
     }
@@ -1370,6 +1397,10 @@ a {
     .code-block
     .token:is(.function, .class-name, .number, .property, .tag) {
     color: #a5c6e4;
+}
+.article-signoff {
+    padding-top: 24px;
+    border-top: 1px solid var(--site-rule);
 }
 .article-related {
     margin-top: 64px;

@@ -1,9 +1,29 @@
 import Link from 'next/link';
 import { useSiteColorMode } from '../../hooks/useSiteColorMode';
 import { FiMoon, FiSun } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+
+const vancouverClock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Vancouver',
+    hour: 'numeric',
+    minute: '2-digit',
+});
 
 export default function Footer() {
     const { colorMode, toggleColorMode } = useSiteColorMode();
+    const [localTime, setLocalTime] = useState<Date | null>(null);
+
+    useEffect(() => {
+        let timer: ReturnType<typeof setTimeout>;
+        const update = () => {
+            const now = new Date();
+            setLocalTime(now);
+            timer = setTimeout(update, 60_000 - (now.getTime() % 60_000));
+        };
+        update();
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <footer className="site-footer page-container">
             <nav className="footer-links" aria-label="More on this site">
@@ -52,6 +72,17 @@ export default function Footer() {
                 )}
                 {colorMode === 'dark' ? 'Light' : 'Dark'} appearance
             </button>
+            <p className="footer-colophon">
+                Made by hand in Vancouver
+                {localTime && (
+                    <>
+                        {' · '}
+                        <time dateTime={localTime.toISOString()}>
+                            {vancouverClock.format(localTime)} PT
+                        </time>
+                    </>
+                )}
+            </p>
         </footer>
     );
 }

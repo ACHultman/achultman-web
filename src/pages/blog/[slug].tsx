@@ -7,6 +7,7 @@ import RenderBlocks from '../../components/RenderBlocks';
 import BlogPostingJsonLd from '../../components/BlogPostingJsonLd';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import ArticleList from '../../components/ArticleList';
+import SignatureMark from '../../components/SignatureMark';
 import { EditorialMasthead } from '../../components/Editorial';
 import { fetchNotion, fetchNotions } from '../../services/notion';
 import {
@@ -82,6 +83,14 @@ function BlogPost({
                 <div className="article-body">
                     {/* The Notion client and renderer expose different block types. */}
                     <RenderBlocks blocks={blocks.results} />
+                    <div className="personal-signoff article-signoff">
+                        <p>
+                            Thanks for reading. If I missed something or you’ve
+                            tried it another way,{' '}
+                            <Link href="/contact">write me a note</Link>.
+                        </p>
+                        <SignatureMark />
+                    </div>
                 </div>
                 {relatedPosts.length > 0 && (
                     <section

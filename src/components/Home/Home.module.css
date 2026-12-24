@@ -29,11 +29,12 @@
 }
 
 .statement {
-    max-width: 30ch;
+    max-width: 35ch;
     margin-top: 24px;
     color: var(--site-muted);
-    font-size: 1.25rem;
-    line-height: 1.55;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.4375rem;
+    line-height: 1.4;
 }
 
 .actions {
@@ -113,7 +114,7 @@
     }
 
     .statement {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
     }
 
     .index li {

@@ -23,8 +23,8 @@ export default function Index() {
                 <header className={`page-container ${styles.intro}`}>
                     <h1 className={styles.name}>Adam Hultman</h1>
                     <p className={styles.statement}>
-                        Software engineer in Vancouver, building dependable
-                        software and creative tools.
+                        I’m a software engineer in Vancouver. I build for people
+                        with a job to finish or an idea they want to try.
                     </p>
                     <div className={styles.actions}>
                         <TextLink href="/work">Selected work</TextLink>
@@ -43,7 +43,8 @@ export default function Index() {
                             Kopperfield
                         </Link>
                         <p>
-                            Web and mobile software for electrical contractors.
+                            I build web and mobile software for electrical
+                            contractors.
                         </p>
                     </li>
                 </ul>
@@ -53,7 +54,7 @@ export default function Index() {
             >
                 <h2 className="eyebrow">Perspective Labs Inc.</h2>
                 <ul role="list">
-                    {projects.map(({ slug, name, discipline }) => (
+                    {projects.map(({ slug, name, homeNote }) => (
                         <li key={slug}>
                             <Link
                                 href={`/work/${slug}`}
@@ -62,7 +63,7 @@ export default function Index() {
                             >
                                 {name}
                             </Link>
-                            <p>{discipline}</p>
+                            <p>{homeNote}</p>
                         </li>
                     ))}
                 </ul>

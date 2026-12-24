@@ -8,7 +8,8 @@ export default function Custom404() {
                 description="This page may have moved, or the link may be out of date."
             />
             <PageIntro label="404" title="This page isn’t here.">
-                It may have moved, or the link may be out of date.
+                Sorry you landed here. I may have moved the page, or the link
+                might be out of date. Home’s a good place to get your bearings.
             </PageIntro>
             <div className="inline-actions">
                 <TextLink href="/">Back home</TextLink>

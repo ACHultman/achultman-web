@@ -23,8 +23,8 @@ export default function Work() {
             />
             <div className="page-container">
                 <PageIntro label="Work" title="Selected work.">
-                    Software for the working day. Tools for the creative
-                    process.
+                    Here’s what I’ve shipped at work, what I’m building on my
+                    own, and where I’m still figuring things out.
                 </PageIntro>
                 <nav className="section-nav" aria-label="Work sections">
                     <a href="#kopperfield">Kopperfield</a>
@@ -40,10 +40,10 @@ export default function Work() {
                     </div>
                     <div className="work-section-content">
                         <p>
-                            I’m Kopperfield’s sole full-time engineer, building
-                            software for electrical contractors and owning
-                            engineering operations, infrastructure, and
-                            reliability.
+                            I’m Kopperfield’s sole full-time engineer. I build
+                            the software electrical contractors use and look
+                            after the operations and infrastructure that keep it
+                            dependable.
                         </p>
                         <p className="technology-line">
                             {professionalWork.technologies.join(' · ')}
@@ -61,15 +61,16 @@ export default function Work() {
                             <article>
                                 <h3>From idea to release</h3>
                                 <p>
-                                    Web features and mobile experiences shipped
-                                    on Android and iOS.
+                                    I take features from an idea to a release on
+                                    the web, Android, and iOS.
                                 </p>
                             </article>
                             <article>
                                 <h3>Keeping the business running</h3>
                                 <p>
-                                    Reliable billing, automated operations, and
-                                    regression checks before release.
+                                    I look after billing, automate manual work,
+                                    and check that a release doesn’t break
+                                    something people already rely on.
                                 </p>
                             </article>
                         </div>
@@ -85,8 +86,9 @@ export default function Work() {
                     </div>
                     <div className="work-section-content">
                         <p>
-                            Three independent products in development, from
-                            property research to creative tools.
+                            I’m building three products here on my own. They’re
+                            at different stages, so I’ve made a point of saying
+                            what works now and what I still need to find out.
                         </p>
                     </div>
                     <ProjectList
@@ -104,11 +106,12 @@ export default function Work() {
                     </div>
                     <div className="work-section-content">
                         <p>
-                            Write in Notion, publish with Next.js. Drafts stay
-                            private, and a failed refresh keeps the last
-                            successful page online. Regression and browser tests
-                            cover those boundaries, keyboard access, and mobile
-                            layouts.
+                            I wanted to write where I already keep my notes:
+                            Notion. Next.js publishes the finished pieces,
+                            leaves my drafts alone, and keeps the last good page
+                            up if a refresh fails. I test those boundaries, as
+                            well as reading and moving around the site on a
+                            keyboard or phone.
                         </p>
                         <TextLink href="https://github.com/ACHultman/achultman-web">
                             Read the source and tests

@@ -52,9 +52,10 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
             />
             <div className="page-container">
                 <PageIntro label="Writing" title="Working notes.">
-                    Notes on React and Next.js, AI-assisted development,
-                    performance, and software architecture. I write about the
-                    tools and engineering decisions behind the work.{' '}
+                    This is where I write down what I wish I’d known before I
+                    started: where React and Next.js trip me up, what I check
+                    when AI writes code, and what actually makes software
+                    faster.{' '}
                     {/* RSS is an XML document and needs a full navigation. */}
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a className="writing-rss" href="/feed.xml">

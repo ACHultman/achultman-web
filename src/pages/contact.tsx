@@ -1,4 +1,5 @@
 import { PageIntro, PageSeo } from '@components/Editorial';
+import SignatureMark from '@components/SignatureMark';
 import ContactForm from '@components/Contact/ContactForm';
 import Link from 'next/link';
 
@@ -12,17 +13,21 @@ export default function Contact() {
             />
             <div className="page-container contact-page">
                 <div>
-                    <PageIntro label="Contact" title="Let’s talk.">
-                        A role, a project, or a useful technical conversation.
-                        Send a little context and I’ll take a look.
+                    <PageIntro label="Contact" title="Write me a note.">
+                        Tell me what’s on your mind. It can be about a role, a
+                        project, or something you read here. It goes straight to
+                        my inbox, and I read every message myself.
                     </PageIntro>
-                    <p className="contact-location">Based in Vancouver, BC.</p>
+                    <div className="personal-signoff">
+                        <p>Thanks for thinking of me.</p>
+                        <SignatureMark />
+                    </div>
                 </div>
                 <div className="contact-form-wrap">
                     <ContactForm />
                     <p className="form-privacy">
-                        Please don’t include confidential information.{' '}
-                        <Link href="/privacy">Privacy</Link>
+                        Please leave out anything confidential.{' '}
+                        <Link href="/privacy">How I handle your note</Link>
                     </p>
                 </div>
             </div>

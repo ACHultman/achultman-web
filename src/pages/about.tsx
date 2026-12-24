@@ -3,21 +3,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import GitHubActivity from '../components/GitHubActivity';
+import SignatureMark from '../components/SignatureMark';
 import { fetchGitHubActivity } from '../services/github-activity';
 import type { GitHubActivity as Activity } from '../types/github-activity';
 
 const principles = [
     [
-        'Understand the task before designing the feature.',
-        'The awkward cases usually matter more than the ideal flow.',
+        'Ask someone to show me how they do it now.',
+        'I learn more from the step they work around than from a tidy diagram of how it’s supposed to go.',
     ],
     [
-        'Make the important decisions visible.',
-        'Clear interfaces and understandable implementation make a product easier to review and change.',
+        'Leave the reasoning where someone can find it.',
+        'I want the next person to be able to change the software without having to ask me what I meant.',
     ],
     [
-        'Stay involved after release.',
-        'Testing, feedback, and follow-up work are part of the job.',
+        'Check back after it ships.',
+        'I write tests before release and listen afterward. Often the first week tells me what I missed.',
     ],
 ];
 
@@ -42,28 +43,28 @@ export default function About({ activity }: { activity: Activity | null }) {
                     />
                     <div className="prose">
                         <p className="lead">
-                            I’m Adam Hultman, a software engineer based in
-                            Vancouver.
+                            Hi, I’m Adam. I’m a software engineer in Vancouver.
                         </p>
                         <p>
-                            I take product problems from investigation through
-                            design, implementation, and release. I’m drawn to
-                            work where the interface and the underlying system
-                            both need careful thought.
+                            I like seeing a problem all the way through: finding
+                            out where someone gets stuck, sketching a way
+                            through it, then building and shipping it. I care as
+                            much about what happens behind a button as what it
+                            feels like to press it.
                         </p>
                         <p>
-                            I’m Kopperfield’s sole full-time engineer,
-                            responsible for the day-to-day health of
-                            engineering. That includes engineering operations,
-                            infrastructure, application reliability, and
-                            performance. I also build and ship web and mobile
-                            products, automate operational workflows, and own
-                            subscription and billing systems.
+                            I’m Kopperfield’s sole full-time engineer. I build
+                            and ship web and mobile software for electrical
+                            contractors, and I look after what keeps it running:
+                            infrastructure, reliability, performance, and the
+                            day-to-day engineering work. I also automate manual
+                            processes and take care of subscriptions and
+                            billing.
                         </p>
                         <p>
-                            I bring engineering updates and priorities into
-                            company meetings, connecting the technical work to
-                            what the business needs.
+                            In company meetings I explain what’s working, what
+                            needs attention, and what we can afford to leave
+                            alone for now.
                         </p>
                         <p>
                             Through Perspective Labs Inc., I’m developing{' '}
@@ -76,8 +77,10 @@ export default function About({ activity }: { activity: Activity | null }) {
                             </Link>
                             , an AI video application; and{' '}
                             <Link href="/work/earbud">Earbud</Link>, a C++ audio
-                            plugin. They give me room to work on data analysis,
-                            creative workflows, and signal processing.
+                            plugin. It’s where I get to follow very different
+                            questions, from making sense of property documents
+                            to what a music session can tell you about listening
+                            levels.
                         </p>
                         <p>
                             Previously, I built publishing tools and automation
@@ -133,8 +136,8 @@ export default function About({ activity }: { activity: Activity | null }) {
                     <h2>Reading</h2>
                     <div className="prose">
                         <p>
-                            Books I recommend and useful links I’ve saved on
-                            software, design, and building products.
+                            I keep the books I recommend and the links I find
+                            myself looking up again here.
                         </p>
                         <div className="inline-actions">
                             <TextLink href="/books">Books</TextLink>
@@ -151,7 +154,11 @@ export default function About({ activity }: { activity: Activity | null }) {
                         </p>
                         <div className="inline-actions">
                             <TextLink href="/resume">View résumé</TextLink>
-                            <TextLink href="/contact">Get in touch</TextLink>
+                            <TextLink href="/contact">Write me a note</TextLink>
+                        </div>
+                        <div className="personal-signoff">
+                            <p>Thanks for stopping by.</p>
+                            <SignatureMark />
                         </div>
                     </div>
                 </section>

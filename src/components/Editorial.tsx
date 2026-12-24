@@ -113,14 +113,14 @@ export function ContactClose() {
     return (
         <section id="contact" className="contact-close page-container">
             <div>
-                <h2>Something worth discussing?</h2>
+                <h2>Tell me what you’re working on.</h2>
                 <p>
-                    A role, a product idea, or a useful technical conversation.
-                    <br className="desktop-break" /> Send a little context.
+                    A role, a project, or a question you’re still untangling. A
+                    few lines are enough to get us started.
                 </p>
             </div>
             <div className="contact-close-actions">
-                <TextLink href="/contact">Get in touch</TextLink>
+                <TextLink href="/contact">Write me a note</TextLink>
             </div>
         </section>
     );
