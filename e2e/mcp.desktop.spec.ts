@@ -35,6 +35,11 @@ test('the MCP endpoint answers JSON-RPC, or fails closed without its rate limite
     });
     // Production previews have no Redis, so the proxy must refuse the request.
     expect([200, 503]).toContain(response.status());
+    // Either way a browser client on another origin can read the answer.
+    expect(response.headers()['access-control-allow-origin']).toBe('*');
+    expect(response.headers()['access-control-expose-headers']).toContain(
+        'Retry-After'
+    );
     if (response.status() === 503) return;
     const body = await response.text();
     for (const name of Object.keys(MCP_TOOLS)) expect(body).toContain(name);

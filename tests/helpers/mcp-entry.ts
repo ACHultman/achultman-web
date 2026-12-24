@@ -7,3 +7,4 @@ export { fetchNotion, fetchNotions } from '../../src/services/notion';
 export { projects } from '../../src/data/projects';
 export { guides } from '../../src/data/guides';
 export { kopperfieldResumeHighlights } from '../../src/data/work';
+export { MCP_CORS_HEADERS } from '../../src/lib/mcp/cors';
