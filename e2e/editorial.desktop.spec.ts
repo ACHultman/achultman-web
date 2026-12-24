@@ -228,6 +228,35 @@ test('the missing-page fallback uses the dark masthead palette', async ({
     );
 });
 
+test('the complete home engraving is present without JavaScript', async ({
+    browser,
+}, testInfo) => {
+    const context = await browser.newContext({
+        ...testInfo.project.use,
+        javaScriptEnabled: false,
+    });
+    try {
+        const page = await context.newPage();
+        for (const viewport of [
+            { width: 1440, height: 900 },
+            { width: 390, height: 844 },
+        ]) {
+            await page.setViewportSize(viewport);
+            await page.goto('/', { waitUntil: 'domcontentloaded' });
+            const engraving = page.locator('main svg').filter({
+                has: page.locator('use[href^="#landscape-ridge-"]'),
+            });
+            await expect(engraving).toBeVisible();
+            await expect(engraving.locator('use')).toHaveCount(180);
+            await page.emulateMedia({ media: 'print' });
+            await expect(engraving).toBeHidden();
+            await page.emulateMedia({ media: 'screen' });
+        }
+    } finally {
+        await context.close();
+    }
+});
+
 test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
     page,
 }) => {
