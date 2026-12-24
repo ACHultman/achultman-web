@@ -19,6 +19,7 @@ const routes = [
     '/bookmarks',
     '/resume',
     '/privacy',
+    '/mcp',
     '/workflow-automation-roi-calculator',
     '/404',
     '/guides',

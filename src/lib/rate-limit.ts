@@ -1,7 +1,9 @@
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
-let limits: { read: Ratelimit; contact: Ratelimit } | undefined;
+type LimitName = 'read' | 'contact' | 'mcp';
+
+let limits: Record<LimitName, Ratelimit> | undefined;
 
 function getLimits() {
     if (limits) return limits;
@@ -31,18 +33,31 @@ function getLimits() {
             prefix: 'hultman:contact',
             timeout: 3000,
         }),
+        // One MCP connection is several requests before the first tool call.
+        mcp: new Ratelimit({
+            redis,
+            limiter: Ratelimit.slidingWindow(60, '1 m'),
+            prefix: 'hultman:mcp',
+            timeout: 3000,
+        }),
     };
     return limits;
 }
 
-export async function checkRateLimit(ip: string, contact = false) {
+export async function checkRateLimit(
+    ip: string,
+    // `true` remains the contact limit for existing callers.
+    bucket: boolean | LimitName = 'read'
+) {
+    const name: LimitName =
+        bucket === true ? 'contact' : bucket === false ? 'read' : bucket;
     // Never let a request header opt a production request out of protection.
     if (process.env.NODE_ENV === 'development' && !process.env.VERCEL) {
         return { status: 200, headers: {} };
     }
     try {
         const limit = getLimits();
-        const result = await (contact ? limit.contact : limit.read).limit(ip);
+        const result = await limit[name].limit(ip);
         // Upstash returns success=true on timeout rather than throwing.
         if (result.reason === 'timeout') throw new Error('Limiter timed out');
         const headers: Record<string, string> = {
