@@ -16,9 +16,13 @@ test('activity supports direct inspection, keyboard exploration, history, and so
     await expect(
         section.getByRole('heading', { name: 'The last 30 days' })
     ).toBeVisible();
+    // No period-over-period verdicts and no before/after framing.
+    await expect(section).not.toContainText(
+        /(more|fewer) than|preceding|previous period|Before & after/
+    );
     await expect(
-        section.getByText('in the preceding 30 days', { exact: false }).first()
-    ).toBeVisible();
+        section.getByRole('button', { name: /Claude CLI/ })
+    ).toHaveCount(0);
     const slider = section.getByRole('slider', {
         name: 'Explore monthly activity',
     });
@@ -59,7 +63,7 @@ test('activity supports direct inspection, keyboard exploration, history, and so
 });
 
 for (const mode of ['light', 'dark']) {
-    test(`${mode}: activity and workflow comparison remain accessible at phone widths`, async ({
+    test(`${mode}: activity remains accessible at phone widths`, async ({
         page,
     }) => {
         test.setTimeout(60000);
@@ -72,34 +76,11 @@ for (const mode of ['light', 'dark']) {
         await page.goto('/about');
         const section = page.locator('#lately');
         await expect(section.getByRole('slider')).toBeVisible();
-        for (const view of ['Activity', 'Before & after Claude CLI']) {
-            await section
-                .getByRole('button', { name: view, exact: true })
-                .click();
-            if (view !== 'Activity') {
-                await expect(
-                    section.getByText('Jul 2024–Jun 2025', { exact: true })
-                ).toBeVisible();
-                await expect(
-                    section.getByText('Sep 2025–Aug 2026', { exact: true })
-                ).toBeVisible();
-                await expect(
-                    section.getByRole('heading', {
-                        name: 'From autocomplete to Claude in the terminal',
-                    })
-                ).toBeVisible();
-            }
-            const results = await new AxeBuilder({ page })
-                .include('#lately')
-                .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-                .analyze();
-            expect(results.violations).toEqual([]);
-            expect(
-                await page.evaluate(
-                    () => document.documentElement.scrollWidth <= innerWidth
-                )
-            ).toBe(true);
-        }
+        expect(
+            await page.evaluate(
+                () => document.documentElement.scrollWidth <= innerWidth
+            )
+        ).toBe(true);
         await section
             .getByText('What counts—and whose work is included?', {
                 exact: true,

@@ -64,10 +64,7 @@ test('rolling window excludes today, includes zeros, and retains complete months
     assert.equal(data.through, '2026-10-12');
     assert.equal(data.contributions, 58);
     assert.equal(data.activeDays, 29);
-    assert.equal(data.previous.from, '2026-08-14');
-    assert.equal(data.previous.through, '2026-09-12');
-    assert.equal(data.previous.contributions, 60);
-    assert.equal(data.previous.activeDays, 30);
+    assert.equal(data.previous, undefined);
     assert.equal(data.months.length, 57);
     assert.equal(data.months[0].month, '2022-01');
     assert.equal(data.months.at(-1).month, '2026-09');
@@ -98,40 +95,9 @@ test('Vancouver midnight, year rollover, leap days, and DST retain 30 complete d
         assert.equal(data.through, through);
         assert.equal(data.activeDays, 30);
         assert.equal(data.contributions, 30);
-        assert.equal(data.previous.contributions, 30);
-        assert.equal(data.previous.activeDays, 30);
         assert.equal(data.months[0].month, '2022-01');
         assert.equal(data.months.at(-1).month, lastMonth);
     }
-});
-
-test('comparison uses two complete years and excludes both transition months', () => {
-    const { workflowComparison } = load('src/utils/github-activity.ts');
-    const months = Array.from({ length: 26 }, (_, index) => {
-        const month = new Date(Date.UTC(2024, 6 + index, 1))
-            .toISOString()
-            .slice(0, 7);
-        return { month, count: index < 12 ? 100 : index < 14 ? 99999 : 200 };
-    });
-    const comparison = workflowComparison(months);
-    assert.equal(comparison.before.total, 1200);
-    assert.equal(comparison.before.average, 100);
-    assert.equal(comparison.after.total, 2400);
-    assert.equal(comparison.after.average, 200);
-    assert.equal(workflowComparison(months.slice(1)), null);
-    assert.equal(workflowComparison([...months.slice(1), months[1]]), null);
-});
-
-test('change descriptions handle zero baselines, decreases, and rounding without invented ratios', () => {
-    const { activityChange } = load('src/utils/github-activity.ts');
-    assert.equal(activityChange(12, 0), '12 more than the previous period');
-    assert.equal(activityChange(0, 0), 'No recorded activity in either period');
-    assert.equal(activityChange(50, 100), '50% fewer than the previous period');
-    assert.equal(activityChange(184, 100), '84% more than the previous period');
-    assert.equal(
-        activityChange(1001, 1000),
-        'About the same as the previous period'
-    );
 });
 
 test('rate limits, transport failures, changed markup, and missing days fail instead of showing zero', async () => {

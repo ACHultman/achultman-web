@@ -59,7 +59,6 @@ export async function fetchGitHubActivity(
     const today = new Date(`${localDate}T00:00:00Z`);
     const end = new Date(today.getTime() - DAY);
     const recentStart = new Date(today.getTime() - 30 * DAY);
-    const previousStart = new Date(today.getTime() - 60 * DAY);
     // Keep the Assembly/autocomplete years available alongside recent activity.
     const chartStart = new Date('2022-01-01T00:00:00Z');
     const chartEnd = new Date(
@@ -107,8 +106,6 @@ export async function fetchGitHubActivity(
     const months = new Map<string, number>();
     let contributions = 0;
     let activeDays = 0;
-    let previousContributions = 0;
-    let previousActiveDays = 0;
     for (
         let timestamp = chartStart.getTime();
         timestamp <= end.getTime();
@@ -122,9 +119,6 @@ export async function fetchGitHubActivity(
         if (timestamp >= recentStart.getTime()) {
             contributions += count;
             if (count > 0) activeDays += 1;
-        } else if (timestamp >= previousStart.getTime()) {
-            previousContributions += count;
-            if (count > 0) previousActiveDays += 1;
         }
         if (timestamp < chartEnd.getTime()) {
             const month = date.slice(0, 7);
@@ -134,12 +128,6 @@ export async function fetchGitHubActivity(
     return {
         contributions,
         activeDays,
-        previous: {
-            contributions: previousContributions,
-            activeDays: previousActiveDays,
-            from: isoDate(previousStart),
-            through: isoDate(new Date(recentStart.getTime() - DAY)),
-        },
         from: isoDate(recentStart),
         through: isoDate(end),
         fetchedAt: now.toISOString(),
