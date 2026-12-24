@@ -13,6 +13,11 @@ test('primary navigation and work anchors lead to complete pages', async ({
     await page.goto('/');
     await page.getByRole('link', { name: 'Selected work' }).click();
     await expect(page).toHaveURL('/work');
+    await expect(
+        page.getByText(
+            "Shipped, shipping, and a few things I'm still arguing with."
+        )
+    ).toBeVisible();
     for (const id of [
         'kopperfield',
         'perspective-labs',
@@ -31,8 +36,16 @@ test('primary navigation and work anchors lead to complete pages', async ({
         .getByRole('link', { name: 'About' })
         .click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-        'A bit about me.'
+        'Mostly true facts.'
     );
+    await expect(
+        page.getByText(
+            "I like software that works and doesn't make a speech about it.",
+            {
+                exact: false,
+            }
+        )
+    ).toBeVisible();
     await page.getByRole('link', { name: 'View résumé' }).click();
     await expect(page).toHaveURL('/resume');
     await expect(
@@ -41,15 +54,18 @@ test('primary navigation and work anchors lead to complete pages', async ({
     await expect(page.getByText('July 2025 - Present')).toBeVisible();
 });
 
-test('the homepage opens with a measured claim, concrete product notes, and a code link', async ({
+test('the homepage opens with a role, concrete product notes, and a code link', async ({
     page,
 }) => {
     await page.goto('/');
     const intro = page.locator('header').filter({
         has: page.getByRole('heading', { level: 1 }),
     });
-    await expect(intro).toContainText('sole full-time engineer');
-    await expect(intro).toContainText('p75 response time by 88%');
+    await expect(intro).toContainText(
+        "Software engineer in Vancouver. I'm the entire engineering department at Kopperfield, building the web and mobile software electrical contractors run their day on."
+    );
+    await expect(intro).not.toContainText('p75 response time by 88%');
+    await expect(intro).toContainText('Vancouver, BC · 49.28° N');
     await expect(
         intro.getByRole('link', { name: 'Code on GitHub' })
     ).toHaveAttribute('href', 'https://github.com/ACHultman');

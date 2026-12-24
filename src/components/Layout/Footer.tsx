@@ -75,7 +75,7 @@ export default function Footer() {
                 {colorMode === 'dark' ? 'Light' : 'Dark'} appearance
             </button>
             <p className="footer-colophon">
-                Hand-built in Vancouver
+                Built by hand in Vancouver. Mostly.
                 {localTime && (
                     <>
                         {' · '}
