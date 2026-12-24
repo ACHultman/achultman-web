@@ -4,7 +4,9 @@ import type {
     RichTextItemResponse,
 } from '@notionhq/client';
 import { safeUrl } from '../../utils/safeUrl';
+import { getArticleToc, type ArticleHeading } from '../../utils/articleToc';
 import BlockCode from './BlockCode';
+import styles from '../Writing.module.css';
 
 // Notion's SDK omits nested children; the service loads these explicitly.
 type BlockContent = {
@@ -59,11 +61,19 @@ export function RichText({ text = [] }: { text?: RichTextItemResponse[] }) {
     );
 }
 
-function Block({ block }: { block: BlockObjectResponse }) {
+type HeadingMap = ReadonlyMap<string, ArticleHeading>;
+
+function Block({
+    block,
+    headings,
+}: {
+    block: BlockObjectResponse;
+    headings: HeadingMap;
+}) {
     const content = contentOf(block);
     const text = <RichText text={content.rich_text} />;
     const children = content.children?.length ? (
-        <Blocks blocks={content.children} />
+        <Blocks blocks={content.children} headings={headings} />
     ) : null;
     switch (block.type) {
         case 'paragraph':
@@ -75,19 +85,27 @@ function Block({ block }: { block: BlockObjectResponse }) {
             );
         case 'heading_1':
         case 'heading_2':
+        case 'heading_3': {
+            const Heading = block.type === 'heading_3' ? 'h3' : 'h2';
+            const heading = headings.get(block.id);
             return (
                 <>
-                    <h2>{text}</h2>
+                    <Heading id={heading?.id} tabIndex={-1}>
+                        {text}
+                        {heading && (
+                            <a
+                                className={styles.headingAnchor}
+                                href={`#${heading.id}`}
+                                aria-label={`Link to section: ${heading.text}`}
+                            >
+                                <span aria-hidden="true">#</span>
+                            </a>
+                        )}
+                    </Heading>
                     {children}
                 </>
             );
-        case 'heading_3':
-            return (
-                <>
-                    <h3>{text}</h3>
-                    {children}
-                </>
-            );
+        }
         case 'quote':
             return (
                 <blockquote>
@@ -225,7 +243,13 @@ function Block({ block }: { block: BlockObjectResponse }) {
     }
 }
 
-function Blocks({ blocks }: { blocks: BlockObjectResponse[] }) {
+function Blocks({
+    blocks,
+    headings,
+}: {
+    blocks: BlockObjectResponse[];
+    headings: HeadingMap;
+}) {
     const output: ReactNode[] = [];
     for (let i = 0; i < blocks.length; i++) {
         const block = blocks[i]!;
@@ -242,7 +266,10 @@ function Blocks({ blocks }: { blocks: BlockObjectResponse[] }) {
                     <li key={item.id}>
                         <RichText text={content.rich_text} />
                         {content.children && (
-                            <Blocks blocks={content.children} />
+                            <Blocks
+                                blocks={content.children}
+                                headings={headings}
+                            />
                         )}
                     </li>
                 );
@@ -251,19 +278,24 @@ function Blocks({ blocks }: { blocks: BlockObjectResponse[] }) {
             i--;
             const List = type === 'bulleted_list_item' ? 'ul' : 'ol';
             output.push(<List key={block.id}>{items}</List>);
-        } else output.push(<Block key={block.id} block={block} />);
+        } else
+            output.push(
+                <Block key={block.id} block={block} headings={headings} />
+            );
     }
     return <>{output}</>;
 }
 
 export default function RenderBlocks({
     blocks,
+    headings = getArticleToc(blocks).byBlockId,
 }: {
     blocks: BlockObjectResponse[];
+    headings?: HeadingMap;
 }) {
     return (
         <div className="rnr-container">
-            <Blocks blocks={blocks} />
+            <Blocks blocks={blocks} headings={headings} />
         </div>
     );
 }
