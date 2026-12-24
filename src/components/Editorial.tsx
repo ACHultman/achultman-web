@@ -120,7 +120,7 @@ export function ContactClose() {
                 </p>
             </div>
             <div className="contact-close-actions">
-                <TextLink href="/contact">Write me a note</TextLink>
+                <TextLink href="/contact">Get in touch</TextLink>
             </div>
         </section>
     );

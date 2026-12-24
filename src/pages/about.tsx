@@ -36,7 +36,7 @@ export default function About({ activity }: { activity: Activity | null }) {
                 description="Adam Hultman is a Vancouver software engineer responsible for engineering operations and product delivery at Kopperfield, with independent work in AI and audio."
             />
             <div className="page-container about-page">
-                <PageIntro label="About" title="A bit about me." />
+                <PageIntro label="About" title="Mostly true facts." />
                 <section className="about-row" aria-label="Background">
                     <figure className="paper-mat portrait-print">
                         <Image
@@ -48,7 +48,7 @@ export default function About({ activity }: { activity: Activity | null }) {
                             sizes="(max-width: 767px) 160px, 240px"
                         />
                         <figcaption className="folio-note">
-                            A moment outdoors
+                            Touching grass.
                         </figcaption>
                     </figure>
                     <div className="prose">
@@ -58,9 +58,9 @@ export default function About({ activity }: { activity: Activity | null }) {
                         <p>
                             I like seeing a problem all the way through: finding
                             out where someone gets stuck, sketching a way
-                            through it, then building and shipping it. I care as
-                            much about what happens behind a button as what it
-                            feels like to press it.
+                            through it, then building and shipping it. I like
+                            software that works and doesn&apos;t make a speech
+                            about it.
                         </p>
                         <p>
                             I’m Kopperfield’s sole full-time engineer. I build
@@ -165,7 +165,7 @@ export default function About({ activity }: { activity: Activity | null }) {
                         </p>
                         <div className="inline-actions">
                             <TextLink href="/resume">View résumé</TextLink>
-                            <TextLink href="/contact">Write me a note</TextLink>
+                            <TextLink href="/contact">Get in touch</TextLink>
                         </div>
                         <div className="personal-signoff">
                             <p>Thanks for stopping by.</p>

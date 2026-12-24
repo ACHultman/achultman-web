@@ -25,8 +25,8 @@ export default function Work() {
             />
             <div className="page-container">
                 <PageIntro label="Work" title="Selected work.">
-                    Here’s what I’ve shipped at work, what I’m building on my
-                    own, and where I’m still figuring things out.
+                    Shipped, shipping, and a few things I&apos;m still arguing
+                    with.
                 </PageIntro>
                 <nav className="section-nav" aria-label="Work sections">
                     <a href="#kopperfield">Kopperfield</a>

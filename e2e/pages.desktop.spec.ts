@@ -22,6 +22,9 @@ test('homepage presents the new identity and selected writing', async ({
             name: 'AI-assisted development at Kopperfield',
         })
     ).toHaveAttribute('href', '/blog/ai-assisted-development-at-kopperfield');
+    await expect(
+        page.getByText('Field notes from shipping with agents.')
+    ).toBeVisible();
     await expect(page.locator('form')).toHaveCount(0);
     await expect(page.getByText(/PR QA Copilot|Geny/)).toHaveCount(0);
     const schemas = (
@@ -42,6 +45,7 @@ test('About displays Adam’s photograph', async ({ page }) => {
         name: 'Portrait of Adam Hultman',
     });
     await expect(portrait).toHaveAttribute('src', /adam-real\.webp/);
+    await expect(page.locator('figcaption')).toHaveText('Touching grass.');
     await expect
         .poll(() =>
             portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)
@@ -54,8 +58,14 @@ test('writing preserves the collection and reports a missing content service hon
 }) => {
     await page.goto('/blog');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        'Working notes.'
+        'Field notes.'
     );
+    await expect(
+        page.getByText(
+            'What I check when AI writes code, how I get agents to cooperate, and what breaks first when things scale.',
+            { exact: false }
+        )
+    ).toBeVisible();
     const count = await page.locator('main article').count();
     if (!count)
         await expect(
