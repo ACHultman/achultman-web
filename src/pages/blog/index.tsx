@@ -100,11 +100,9 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                 description="Adam Hultman’s articles on AI-assisted development, coding agents, and building software that scales."
             />
             <div className={`page-container ${styles.hub}`}>
-                <PageIntro label="Writing" title="Working notes.">
-                    This is where I write down what I wish I’d known before I
-                    started: what I check when AI writes code, how I get coding
-                    agents to work together, and what I reach for when an
-                    application has to scale.{' '}
+                <PageIntro label="Writing" title="Field notes.">
+                    What I check when AI writes code, how I get agents to
+                    cooperate, and what breaks first when things scale.{' '}
                     {/* RSS is an XML document and needs a full navigation. */}
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a className="writing-rss" href="/feed.xml">

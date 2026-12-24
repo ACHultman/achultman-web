@@ -117,9 +117,8 @@ function BlogPost({
                         <div className="personal-signoff article-signoff">
                             <InkRule />
                             <p>
-                                Thanks for reading. If I missed something or
-                                you’ve tried it another way,{' '}
-                                <Link href="/contact">write me a note</Link>.
+                                Disagree? Good.{' '}
+                                <Link href="/contact">Tell me.</Link>
                             </p>
                             <SignatureMark />
                         </div>
