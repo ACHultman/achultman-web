@@ -64,6 +64,14 @@ export default function Index() {
                         <LedgerIndex>02</LedgerIndex>
                         <h2>Perspective Labs Inc.</h2>
                         <p className="folio-note">The independent studio</p>
+                        <p className={styles.ledgerNote}>
+                            I also take on{' '}
+                            <Link href="/consulting" prefetch={false}>
+                                consulting
+                            </Link>{' '}
+                            for AI integration, workflow automation, and custom
+                            software.
+                        </p>
                     </header>
                     <ul role="list">
                         {projects.map(({ slug, name, homeNote }) => (
@@ -92,6 +100,13 @@ export default function Index() {
                         <div
                             className={`writing-preview ${styles.writingHead}`}
                         >
+                            <p className={styles.ledgerNote}>
+                                I write{' '}
+                                <Link href="/guides" prefetch={false}>
+                                    guides on building with AI agents
+                                </Link>{' '}
+                                and checking the code they produce.
+                            </p>
                             <p className={styles.topics}>
                                 <Link href="/blog#ai-development">
                                     AI-assisted development
@@ -107,9 +122,6 @@ export default function Index() {
                             </p>
                             <div className={styles.actions}>
                                 <TextLink href="/blog">All writing</TextLink>
-                                <TextLink href="/guides">
-                                    Read the guides
-                                </TextLink>
                             </div>
                         </div>
                         <ArticleList posts={featuredWriting} />
