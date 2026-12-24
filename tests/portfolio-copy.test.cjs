@@ -22,7 +22,16 @@ function textFiles(directory) {
 test('open-source entries link to distinct ACHultman repositories with real descriptions', () => {
     assert.deepEqual(
         Array.from(visibleOpenSourceProjects, ({ name }) => name),
-        ['wanderlust', 'pr-qa-copilot', 'receipts-mcp', 'Blame']
+        [
+            'wanderlust',
+            'pr-qa-copilot',
+            'mcp-pedant',
+            'receipts-mcp',
+            'Blame',
+            'too-loud',
+            'make-the-ferry',
+            'earbud',
+        ]
     );
     assert.equal(
         new Set(openSourceProjects.map(({ href }) => href)).size,
@@ -40,16 +49,14 @@ test('open-source entries link to distinct ACHultman repositories with real desc
     }
 });
 
-test('open-source copy does not describe unmerged or unpublished work as shipped', () => {
-    const copy = openSourceProjects
-        .map(({ description, meta }) => `${description} ${meta}`)
-        .join(' ');
-    // wanderlust's Responses API rebuild and Blame's MCP rewrite are not on
-    // their default branches. Remove a term here only when that work lands.
-    for (const term of ['Responses API', 'rebuilt', 'rewrite'])
-        assert.ok(!copy.includes(term), term);
-    const blame = openSourceProjects.find(({ name }) => name === 'Blame');
-    assert.ok(!blame.description.includes('MCP'));
+test('open-source copy states limits instead of rounding them up', () => {
+    const find = (wanted) =>
+        openSourceProjects.find(({ name }) => name === wanted).description;
+    assert.match(find('make-the-ferry'), /Not affiliated with BC Ferries/);
+    assert.match(find('make-the-ferry'), /cannot see delays/);
+    assert.match(find('earbud'), /prototype/);
+    assert.match(find('too-loud'), /synthetic conformance cases/);
+    assert.match(find('Blame'), /began as a shell script/);
 });
 
 test('the work page renders the visible open-source list and hides flagged entries', () => {

@@ -76,8 +76,12 @@ test('the work page lists public repositories with links to their source', async
     for (const name of [
         'wanderlust',
         'pr-qa-copilot',
+        'mcp-pedant',
         'receipts-mcp',
         'Blame',
+        'too-loud',
+        'make-the-ferry',
+        'earbud',
     ]) {
         await expect(
             section.getByRole('link', { name, exact: true })
@@ -89,7 +93,7 @@ test('the work page lists public repositories with links to their source', async
         'href',
         'https://github.com/ACHultman/achultman-web/pull/131'
     );
-    await expect(section.locator('li')).toHaveCount(4);
+    await expect(section.locator('li')).toHaveCount(8);
 });
 
 test('appearance choice persists across navigation and reload', async ({
