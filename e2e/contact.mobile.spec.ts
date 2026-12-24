@@ -24,8 +24,11 @@ test('mobile menu closes with Escape and returns focus', async ({ page }) => {
     await expect(page).toHaveURL('/contact');
     await expect(page.locator('#mobile-navigation')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        'Write me a note.'
+        'Say something.'
     );
+    await expect(
+        page.getByText('It comes straight to me. No gatekeeper, no pitch deck.')
+    ).toBeVisible();
 });
 
 test('submits only the general-purpose contact fields', async ({ page }) => {
@@ -43,7 +46,7 @@ test('submits only the general-purpose contact fields', async ({ page }) => {
     await fillMessage(page);
     await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByRole('status')).toContainText(
-        'Thanks for writing. Your note is on its way to my inbox.'
+        "Got it. I'll write back."
     );
     await expect(page.getByRole('status')).toBeFocused();
     expect(submitted).toEqual({
@@ -78,7 +81,7 @@ test('failed submission keeps the message visible and can be retried', async ({
     );
     await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByRole('status')).toContainText(
-        'Your note is on its way to my inbox.'
+        "Got it. I'll write back."
     );
 });
 
@@ -101,11 +104,7 @@ test('unconfirmed responses and network failures never show success', async ({
     await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.locator('form').getByRole('alert')).toBeVisible();
     await expect(page.getByLabel(/^Name/)).toHaveValue('Jordan Lee');
-    await expect(
-        page.getByText(
-            'Thanks for writing. Your note is on its way to my inbox.'
-        )
-    ).toHaveCount(0);
+    await expect(page.getByText("Got it. I'll write back.")).toHaveCount(0);
 });
 
 test('validates required fields before a request', async ({ page }) => {
@@ -120,9 +119,7 @@ test('validates required fields before a request', async ({ page }) => {
     await expect(
         page.getByText('Add a valid email so I can write back.')
     ).toBeVisible();
-    await expect(
-        page.getByText('Write a line or two so I know what’s on your mind.')
-    ).toBeVisible();
+    await expect(page.getByText('Enter a message.')).toBeVisible();
     await expect(page.getByLabel(/^Name/)).toBeFocused();
     await expect(page.getByLabel(/^Name/)).toHaveAttribute(
         'aria-describedby',
@@ -170,7 +167,7 @@ test('one pending submission cannot send duplicate messages', async ({
     await expect.poll(() => requests).toBe(1);
     complete();
     await expect(page.getByRole('status')).toContainText(
-        'Your note is on its way to my inbox.'
+        "Got it. I'll write back."
     );
     expect(requests).toBe(1);
 });

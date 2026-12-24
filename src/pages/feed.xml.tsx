@@ -14,7 +14,7 @@ function buildFeedXml(itemsXml: string): string {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Adam Hultman - Working notes</title>
+    <title>Adam Hultman - Field notes</title>
     <link>${escapeXml(SITE_URL)}/blog</link>
     <description>Articles by Adam Hultman on software engineering, building products, and working with AI.</description>
     <language>en-us</language>

@@ -22,15 +22,13 @@ export default function Index() {
             <section className={styles.hero}>
                 <Landscape />
                 <header className={`page-container ${styles.intro}`}>
-                    <p className={styles.stamp}>
-                        Vancouver, BC · Studio notebook
-                    </p>
+                    <p className={styles.stamp}>Vancouver, BC · 49.28° N</p>
                     <h1 className={styles.name}>Adam Hultman</h1>
                     <p className={styles.statement}>
-                        I’m a software engineer in Vancouver and Kopperfield’s
-                        sole full-time engineer. I build web and mobile software
-                        for electrical contractors, and I cut a core dashboard
-                        API’s p75 response time by 88%.
+                        Software engineer in Vancouver. I&apos;m the entire
+                        engineering department at Kopperfield, building the web
+                        and mobile software electrical contractors run their day
+                        on.
                     </p>
                     <div className={styles.actions}>
                         <TextLink href="/work">Selected work</TextLink>
@@ -98,7 +96,7 @@ export default function Index() {
                         <LedgerIndex>03</LedgerIndex>
                         <h2>Writing &amp; guides</h2>
                         <p className="folio-note">
-                            What I wish I’d known at the start
+                            Field notes from shipping with agents.
                         </p>
                     </header>
                     <div>

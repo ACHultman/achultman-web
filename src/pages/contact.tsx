@@ -13,13 +13,10 @@ export default function Contact() {
             />
             <div className="page-container contact-page">
                 <div>
-                    <PageIntro label="Contact" title="Write me a note.">
-                        Tell me what’s on your mind. It can be about a role, a
-                        project, or something you read here. I read every
-                        message myself. No pitch deck required.
+                    <PageIntro label="Contact" title="Say something.">
+                        It comes straight to me. No gatekeeper, no pitch deck.
                     </PageIntro>
                     <div className="personal-signoff">
-                        <p>Thanks for thinking of me.</p>
                         <SignatureMark />
                     </div>
                 </div>
@@ -27,7 +24,7 @@ export default function Contact() {
                     <ContactForm />
                     <p className="form-privacy">
                         Please leave out anything confidential.{' '}
-                        <Link href="/privacy">How I handle your note</Link>
+                        <Link href="/privacy">Contact privacy</Link>
                     </p>
                 </div>
             </div>
