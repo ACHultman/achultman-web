@@ -1,6 +1,6 @@
 # hultman.dev
 
-Adam Hultman’s personal site: work, writing, consulting, a workflow cost calculator, and interactive browser tools. [Visit the site](https://hultman.dev).
+My personal site: work, writing, consulting, a workflow cost calculator, and interactive browser tools. It is live at [hultman.dev](https://hultman.dev).
 
 Built with Next.js 16 Pages Router, React 19, TypeScript, Chakra UI 2, and Notion. Vercel hosts the site; Upstash Redis protects public APIs; Nodemailer delivers contact messages.
 
@@ -29,11 +29,11 @@ Never enable `NOTION_PREVIEW_MODE` on the live site. A partial Notion configurat
 
 ### About page activity
 
-The “Lately” section reads `ACHultman`’s public GitHub contribution calendar on the server. No GitHub token, cron job, or browser request to GitHub is needed. Next.js regenerates `/about` on the first visit after six hours; subsequent visitors receive the refreshed page. A failed refresh retains the last successful page and its original dates. If GitHub is unavailable during the initial build, About still renders with a profile link and retries regeneration after five minutes.
+The "Lately" section reads `ACHultman`'s public GitHub contribution calendar on the server. No GitHub token, cron job, or browser request to GitHub is needed. Next.js regenerates `/about` on the first visit after six hours; subsequent visitors receive the refreshed page. A failed refresh retains the last successful page and its original dates. If GitHub is unavailable during the initial build, About still renders with a profile link and retries regeneration after five minutes.
 
-The headline counts the last 30 complete calendar days, using Vancouver’s date to exclude today, and makes no comparison with an earlier period. The chart defaults to 12 complete months, with ranges reaching back to 2022 to cover the Assembly and Kopperfield years. Readers can inspect months by hovering, tapping, using a keyboard-accessible slider, or opening the data table.
+The headline counts the last 30 complete calendar days, using Vancouver's date to exclude today, and makes no comparison with an earlier period. The chart defaults to 12 complete months, with ranges reaching back to 2022 to cover the Assembly and Kopperfield years. Readers can inspect months by hovering, tapping, using a keyboard-accessible slider, or opening the data table.
 
-Only dates and aggregate counts reach the browser. Private activity appears only to the extent GitHub includes it in the public profile’s private-contribution setting; this is not a complete employer-specific activity report. GitHub’s calendar markup is validated for every expected day so upstream changes or missing data fail rather than display misleading zeroes.
+Only dates and aggregate counts reach the browser. Private activity appears only to the extent GitHub includes it in the public profile's private-contribution setting; this is not a complete employer-specific activity report. GitHub's calendar markup is validated for every expected day so upstream changes or missing data fail rather than display misleading zeroes.
 
 ### Service variables
 
@@ -69,7 +69,7 @@ The six maintained tools live at `/tools`, with metadata in `src/data/toolPages.
 
 Professional content lives in `src/data/work.ts`; homepage article selections live in `src/data/writing.ts`. The résumé reuses `src/constants/timeline.ts`. Run `node scripts/export-resume.cjs` against a running local site to regenerate its tagged PDF.
 
-Independent project summaries and case studies live in `src/data/projects.ts` and render at `/work/[slug]`. The homepage, work page, résumé, and sitemap share that catalog. Keep implementation, prototype status, and measured results distinct; never present estimates as measured outcomes. Keep employer copy at the level of role, ownership, and outcomes. Only explicitly approved aggregate metrics may be public; keep other internal metrics, program names, incident details, architecture, and customer information private. Keep the résumé to one Letter-size page, including all three independent projects, with 11-point body text; edit the summaries before reducing text size. Verify the exported PDF’s page count, visual layout, and text extraction before publishing.
+Independent project summaries and case studies live in `src/data/projects.ts` and render at `/work/[slug]`. The homepage, work page, résumé, and sitemap share that catalog. Keep implementation, prototype status, and measured results distinct; never present estimates as measured outcomes. Keep employer copy at the level of role, ownership, and outcomes. Only explicitly approved aggregate metrics may be public; keep other internal metrics, program names, incident details, architecture, and customer information private. Keep the résumé to one Letter-size page, including all three independent projects, with 11-point body text; edit the summaries before reducing text size. Verify the exported PDF's page count, visual layout, and text extraction before publishing.
 
 `src/data/published-writing/` contains public preview fixtures, not a second CMS. Their source text is preserved; decorative expiring media and some nested material were unavailable in the original public export.
 
@@ -85,7 +85,7 @@ PLAYWRIGHT_PRODUCTION=true npm run test:e2e -- --workers=2
 
 `check` runs Prettier, zero-warning ESLint, TypeScript, and unit tests. The browser command starts a loopback-only HTTPS proxy and the production server, using a temporary self-signed certificate. It requires OpenSSL. The certificate is trusted only by this local test context; normal deployed tests retain TLS verification.
 
-Without `PLAYWRIGHT_PRODUCTION`, Playwright starts the development server. Set `PLAYWRIGHT_BASE_URL` to test an existing deployment. For a Vercel preview, also set `PLAYWRIGHT_PREVIEW=true`: the SEO test requires its platform `noindex` header; the default production assertion requires indexable responses. `npm run a11y` selects the axe suite; `npm run a11y:pa11y` checks ten routes on a running server; set `AUDIT_BASE_URL` for a public deployment. See [SECURITY.md](SECURITY.md) for scope and limitations.
+Without `PLAYWRIGHT_PRODUCTION`, Playwright starts the development server. Set `PLAYWRIGHT_BASE_URL` to test an existing deployment. For a Vercel preview, also set `PLAYWRIGHT_PREVIEW=true`: the SEO test requires its platform `noindex` header; the default production assertion requires indexable responses. `npm run a11y` selects the axe suite; `npm run a11y:pa11y` checks the home page and ten other routes on a running server; set `AUDIT_BASE_URL` for a public deployment. See [SECURITY.md](SECURITY.md) for scope and limitations.
 
 Unit tests cover contact validation, publication boundaries, pagination, rendering, rate-limit failures, dependency compatibility, calculator economics, sorting and compression correctness, neural training, and browser-resource teardown. Browser tests cover navigation, forms, articles, SEO, themes, mobile layouts, and accessibility. The same production browser suite runs in CI for every PR, without service credentials.
 
