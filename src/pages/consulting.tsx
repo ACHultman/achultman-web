@@ -207,15 +207,6 @@ export default function Consulting() {
                                 easier to look after.
                             </p>
                         </div>
-                        <div>
-                            <h3>How much will it cost?</h3>
-                            <p>
-                                It depends on what we build, what it needs to
-                                connect to, and how much help you’ll need after
-                                launch. If you have a budget range or a date in
-                                mind, tell me and we’ll work from there.
-                            </p>
-                        </div>
                     </div>
                 </section>
                 <section className="about-row">

@@ -8,10 +8,10 @@ export const featuredWriting = [
         publishedDate: '2026-06-15',
     },
     {
-        slug: 'react-compound-components-vs-render-props-vs-custom-hooks',
-        title: 'React: compound components vs render props vs custom hooks',
+        slug: 'building-a-multi-agent-ai-team-from-solo-agent-to-coordinated-crew',
+        title: 'Building a multi-agent AI team: from solo agent to coordinated crew',
         description:
-            'Choosing an abstraction for reusable React components: compound components, render props, or custom hooks.',
-        publishedDate: '2024-10-20',
+            'Turning a solo coding agent into a small, coordinated AI team in your terminal.',
+        publishedDate: '2026-03-07',
     },
 ];

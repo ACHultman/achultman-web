@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const article =
-    '/blog/react-compound-components-vs-render-props-vs-custom-hooks';
+    '/blog/building-a-multi-agent-ai-team-from-solo-agent-to-coordinated-crew';
 
 async function expectNoOverflow(page: Page) {
     for (const width of [320, 390, 768, 1440]) {
@@ -38,7 +38,7 @@ test('writing hub spotlights the newest published article and filters by title, 
 
     const rows = page.locator('.writing-topic .article-row');
     const total = await rows.count();
-    expect(total).toBeGreaterThan(3);
+    expect(total).toBeGreaterThan(2);
     const topics = page
         .getByRole('navigation', { name: 'Writing topics' })
         .getByRole('link');
@@ -50,7 +50,7 @@ test('writing hub spotlights the newest published article and filters by title, 
     }
 
     const filter = page.getByRole('searchbox', { name: 'Filter the archive' });
-    await filter.fill('compound components');
+    await filter.fill('multi-agent');
     await expect(rows).toHaveCount(1);
     await expect(rows.getByRole('link')).toHaveAttribute('href', article);
     await filter.fill('ai-assisted development');
@@ -58,9 +58,9 @@ test('writing hub spotlights the newest published article and filters by title, 
         0
     );
     await expect(page.locator('#react-nextjs')).toHaveCount(0);
-    await filter.fill('typescript');
+    await filter.fill('scalable systems');
     await expect(
-        page.locator('#react-nextjs .article-row').first()
+        page.locator('#performance-and-systems .article-row').first()
     ).toBeVisible();
     await filter.fill('no-such-article-filter');
     await expect(rows).toHaveCount(0);

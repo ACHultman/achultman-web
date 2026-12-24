@@ -20,13 +20,13 @@ const topics = [
         id: 'react-nextjs',
         title: 'React and Next.js',
         description:
-            'Component patterns, TypeScript, real-time data with WebSockets, and deploying React applications.',
+            'Component patterns, TypeScript, and building React applications.',
     },
     {
         id: 'performance-and-systems',
         title: 'Performance, architecture, and security',
         description:
-            'Frontend performance beyond Lighthouse scores, full-stack architecture, and safer software.',
+            'Full-stack architecture, performance, and safer software.',
     },
 ];
 
@@ -95,16 +95,16 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
     return (
         <>
             <PageSeo
-                title="Writing on React, Next.js & AI Development"
+                title="Writing on AI-Assisted Development & Software Systems"
                 path="/blog"
-                description="Adam Hultman’s articles on software engineering, React, Next.js, performance, and AI-assisted development."
+                description="Adam Hultman’s articles on AI-assisted development, coding agents, and building software that scales."
             />
             <div className={`page-container ${styles.hub}`}>
                 <PageIntro label="Writing" title="Working notes.">
                     This is where I write down what I wish I’d known before I
-                    started: where React and Next.js trip me up, what I check
-                    when AI writes code, and what actually makes software
-                    faster.{' '}
+                    started: what I check when AI writes code, how I get coding
+                    agents to work together, and what I reach for when an
+                    application has to scale.{' '}
                     {/* RSS is an XML document and needs a full navigation. */}
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a className="writing-rss" href="/feed.xml">

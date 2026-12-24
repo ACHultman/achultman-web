@@ -79,41 +79,14 @@
     color: var(--site-muted);
     letter-spacing: 0;
 }
-.stats dd > span,
-.stats dd > small {
+.stats dd > span {
     display: block;
     font-size: 0.8125rem;
     line-height: 1.6;
 }
-.stats dd > small {
-    color: var(--site-muted);
-    margin-top: 4px;
-}
 .chartSection {
     border-top: 1px solid var(--site-rule);
     padding-top: 24px;
-}
-.viewControls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-bottom: 28px;
-}
-.viewControls button {
-    background: transparent;
-    color: var(--site-muted);
-    min-height: 44px;
-    padding: 8px 0;
-    border-bottom: 2px solid transparent;
-    font-size: 0.9375rem;
-    cursor: pointer;
-}
-.viewControls button[aria-pressed='true'] {
-    color: var(--site-ink);
-    border-color: var(--site-accent);
-}
-.viewControls button:hover {
-    color: var(--site-ink);
 }
 .chartHeading p {
     margin-top: 4px;
@@ -146,11 +119,9 @@
     flex-wrap: wrap;
     gap: 8px 24px;
     margin-block: 28px 20px;
-    min-height: 70px;
     font-variant-numeric: tabular-nums;
 }
-.readout span,
-.readout p {
+.readout span {
     font-size: 0.8125rem;
     color: var(--site-muted);
 }
@@ -323,82 +294,6 @@
 .dataTable th:last-child {
     text-align: right;
 }
-.comparison > p {
-    max-width: 72ch;
-    color: var(--site-muted);
-    margin-top: 12px;
-    font-size: 0.9375rem;
-    line-height: 1.7;
-}
-.comparison .comparisonResult {
-    margin-block: 24px 32px;
-    font-family: var(--font-editorial), Georgia, serif;
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-    color: var(--site-ink);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-}
-.comparisonResult span {
-    display: block;
-    margin-top: 12px;
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    font-family: var(--font-body), system-ui, sans-serif;
-    letter-spacing: 0;
-    color: var(--site-muted);
-}
-.comparisonBars {
-    display: grid;
-    gap: 24px;
-    margin: 0;
-    max-width: 900px;
-}
-.comparisonBars > div {
-    display: grid;
-    grid-template-columns: minmax(180px, 0.75fr) 1.5fr;
-    gap: 24px;
-}
-.comparisonBars dt {
-    font-size: 1rem;
-    font-weight: 500;
-}
-.comparisonBars dt span,
-.comparisonBars dd > span {
-    display: block;
-    font-size: 0.8125rem;
-    color: var(--site-muted);
-    margin-top: 6px;
-    font-weight: 400;
-}
-.comparisonBars dd {
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-}
-.comparisonBars strong {
-    font-size: 1.5rem;
-    font-weight: 500;
-}
-.comparisonBars strong small {
-    font-size: 0.875rem;
-    font-weight: 400;
-}
-.comparisonTrack {
-    height: 18px;
-    margin-block: 8px;
-    background: color-mix(in srgb, var(--site-accent) 8%, transparent);
-}
-.comparisonTrack span {
-    height: 100%;
-    display: block;
-    background: var(--site-accent);
-}
-.comparisonBars > div:first-child .comparisonTrack span {
-    opacity: 0.7;
-}
-.comparison .comparisonNote {
-    font-size: 0.8125rem;
-    margin-top: 28px;
-}
 .workflow {
     border-top: 1px solid var(--site-rule);
     margin-top: 32px;
@@ -487,10 +382,6 @@
         grid-template-columns: 1fr;
         gap: 24px;
     }
-    .comparisonBars > div {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
 }
 @media (max-width: 479px) {
     .statsHeading {
@@ -504,18 +395,6 @@
     }
     .stats dt {
         min-height: 3em;
-    }
-    .viewControls {
-        gap: 8px 16px;
-    }
-    .viewControls button {
-        font-size: 0.8125rem;
-    }
-    .readout {
-        min-height: 95px;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: flex-start;
     }
     .chart {
         grid-template-columns: 2.5rem minmax(0, 1fr);

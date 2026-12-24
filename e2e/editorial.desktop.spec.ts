@@ -13,7 +13,12 @@ test('primary navigation and work anchors lead to complete pages', async ({
     await page.goto('/');
     await page.getByRole('link', { name: 'Selected work' }).click();
     await expect(page).toHaveURL('/work');
-    for (const id of ['kopperfield', 'perspective-labs', 'earlier-work']) {
+    for (const id of [
+        'kopperfield',
+        'perspective-labs',
+        'open-source',
+        'earlier-work',
+    ]) {
         await expect(page.locator(`#${id}`)).toBeAttached();
     }
     for (const name of ['Tenurel', 'Parallax Studio', 'Earbud']) {
@@ -34,6 +39,57 @@ test('primary navigation and work anchors lead to complete pages', async ({
         page.getByRole('button', { name: 'Print résumé' })
     ).toBeVisible();
     await expect(page.getByText('July 2025 - Present')).toBeVisible();
+});
+
+test('the homepage opens with a measured claim, concrete product notes, and a code link', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const intro = page.locator('header').filter({
+        has: page.getByRole('heading', { level: 1 }),
+    });
+    await expect(intro).toContainText('sole full-time engineer');
+    await expect(intro).toContainText('p75 response time by 88%');
+    await expect(
+        intro.getByRole('link', { name: 'Code on GitHub' })
+    ).toHaveAttribute('href', 'https://github.com/ACHultman');
+    await expect(
+        page.getByText('A C++/JUCE audio plugin with A-weighted metering', {
+            exact: false,
+        })
+    ).toBeVisible();
+});
+
+test('the work page lists public repositories with links to their source', async ({
+    page,
+}) => {
+    await page.goto('/work');
+    await page
+        .getByRole('navigation', { name: 'Work sections' })
+        .getByRole('link', { name: 'Open source' })
+        .click();
+    await expect(page).toHaveURL('/work#open-source');
+    const section = page.locator('#open-source');
+    await expect(
+        section.getByRole('heading', { name: 'Open source', exact: true })
+    ).toBeVisible();
+    for (const name of [
+        'wanderlust',
+        'pr-qa-copilot',
+        'receipts-mcp',
+        'Blame',
+    ]) {
+        await expect(
+            section.getByRole('link', { name, exact: true })
+        ).toHaveAttribute('href', `https://github.com/ACHultman/${name}`);
+    }
+    await expect(
+        section.getByRole('link', { name: 'See it set up on this site' })
+    ).toHaveAttribute(
+        'href',
+        'https://github.com/ACHultman/achultman-web/pull/131'
+    );
+    await expect(section.locator('li')).toHaveCount(4);
 });
 
 test('appearance choice persists across navigation and reload', async ({

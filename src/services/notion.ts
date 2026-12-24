@@ -26,6 +26,7 @@ import {
 import { estimateReadingTime } from '../utils/readingTime';
 import { slugify } from '../utils/slug';
 import { publishedWriting } from './publishedWriting';
+import { isHiddenWriting } from '../data/hiddenWriting';
 
 const notion = new Client({
     auth: serverConfig.NOTION_API_KEY,
@@ -184,7 +185,9 @@ export async function fetchNotions<T extends DatabaseName>(
     if (!dbConfig.id || !serverConfig.NOTION_API_KEY) {
         if (db === 'blog' && !filter) {
             assertBlogPreviewAllowed();
-            const posts = publishedWriting.map(({ page }) => page);
+            const posts = publishedWriting
+                .map(({ page }) => page)
+                .filter(({ slug }) => !isHiddenWriting(slug));
             return (
                 all ? posts : posts.slice(0, page_size)
             ) as FormatterReturnType<T>[];
@@ -208,7 +211,13 @@ export async function fetchNotions<T extends DatabaseName>(
                 if (p.object !== 'page' || !pageIsPageObjectResponse(p))
                     continue;
                 const post = dbConfig.formatter(p);
-                if (post) posts.push(post);
+                // Every listing, feed, sitemap, and slug lookup reads through
+                // here, so withheld articles are dropped once, at the source.
+                if (
+                    post &&
+                    !(db === 'blog' && isHiddenWriting((post as BlogPost).slug))
+                )
+                    posts.push(post);
             }
             cursor =
                 all && r.has_more ? (r.next_cursor ?? undefined) : undefined;
@@ -355,8 +364,9 @@ export async function fetchNotion<T extends DatabaseName>(db: T, id: string) {
             db === 'blog'
                 ? (publishedWriting.find(
                       ({ page }) =>
+                          !isHiddenWriting(page.slug) &&
                           page.id.replaceAll('-', '').toLowerCase() ===
-                          id.replaceAll('-', '').toLowerCase()
+                              id.replaceAll('-', '').toLowerCase()
                   ) ?? null)
                 : null
         ) as NotionPageWithBlocks<T> | null;
@@ -383,16 +393,19 @@ export async function fetchNotion<T extends DatabaseName>(db: T, id: string) {
         )
             return null;
 
+        const page = MAP_DATABASE_CONFIG[db].formatter(pageResponse);
+
+        // A withheld article's body is never read, even by Notion ID.
+        if (
+            !page ||
+            (db === 'blog' && isHiddenWriting((page as BlogPost).slug))
+        )
+            return null;
+
         const blockChildrenResponse = await listAllBlockChildren(id);
         const filteredBlocks = blockChildrenResponse.results.filter(
             isBlockObjectResponse
         );
-
-        const page = MAP_DATABASE_CONFIG[db].formatter(pageResponse);
-
-        if (!page) {
-            return null;
-        }
 
         return {
             page,

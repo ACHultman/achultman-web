@@ -68,20 +68,39 @@ test('writing preserves the collection and reports a missing content service hon
 test('older published articles are discoverable and indexable', async ({
     page,
 }) => {
+    const older =
+        '/blog/scaling-full-stack-applications-patterns-i-actually-use';
     await page.goto('/blog');
-    await expect(
-        page.locator(
-            'a[href="/blog/getting-started-with-ai-driven-development-tools-and-techniques"]'
-        )
-    ).toBeVisible();
-    await page.goto(
-        '/blog/getting-started-with-ai-driven-development-tools-and-techniques'
-    );
+    await expect(page.locator(`a[href="${older}"]`)).toBeVisible();
+    await page.goto(older);
     await expect(page.getByText('Archived note.')).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',
         'index,follow'
     );
+});
+
+test('withheld articles are not listed, syndicated, or served', async ({
+    page,
+    request,
+}) => {
+    // Two of the slugs in src/data/hiddenWriting.ts; unit tests cover all seven.
+    const withheld = [
+        'getting-started-with-ai-driven-development-tools-and-techniques',
+        'react-compound-components-vs-render-props-vs-custom-hooks',
+    ];
+    await page.goto('/blog');
+    const archive = await page.content();
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const feed = await (await request.get('/feed.xml')).text();
+    for (const slug of withheld) {
+        for (const listing of [archive, sitemap, feed])
+            expect(listing).not.toContain(slug);
+        const response = await request.get(`/blog/${slug}`, {
+            maxRedirects: 0,
+        });
+        expect(response.status()).toBe(404);
+    }
 });
 
 test.describe('Workflow automation ROI calculator', () => {

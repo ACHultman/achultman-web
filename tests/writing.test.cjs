@@ -66,6 +66,7 @@ function service({ configured = false, client = {}, settings = {} } = {}) {
         '../utils/slug': { slugify: () => 'published-note' },
         '../utils/readingTime': { estimateReadingTime },
         './publishedWriting': { publishedWriting: [published] },
+        '../data/hiddenWriting': load('src/data/hiddenWriting.ts', {}),
     });
 }
 

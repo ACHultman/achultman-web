@@ -6,6 +6,7 @@ import {
     TextLink,
 } from '@components/Editorial';
 import { professionalWork } from '../data/work';
+import { visibleOpenSourceProjects } from '../data/openSource';
 import AgentTraceDemo from '@components/Home/AgentTraceDemo';
 import ProjectList from '@components/ProjectList';
 import {
@@ -31,6 +32,7 @@ export default function Work() {
                     <a href="#kopperfield">Kopperfield</a>
                     <a href="#perspective-labs">Perspective Labs</a>
                     <a href="#this-site">This site</a>
+                    <a href="#open-source">Open source</a>
                     <a href="#earlier-work">Earlier work</a>
                 </nav>
                 <section id="kopperfield" className="work-section">
@@ -130,10 +132,51 @@ export default function Work() {
                     </div>
                     <PublishingFlow />
                 </section>
+                <section id="open-source" className="work-section">
+                    <div className="work-section-title">
+                        <p className="folio-note">
+                            <LedgerIndex>04</LedgerIndex> · Public repositories
+                        </p>
+                        <h2>Open source</h2>
+                        <p>
+                            Smaller things I’ve put on GitHub. Each one is
+                            described as it stands on its default branch.
+                        </p>
+                    </div>
+                    <div className="work-section-content">
+                        <ul className="open-source-list" role="list">
+                            {visibleOpenSourceProjects.map((project) => (
+                                <li key={project.name}>
+                                    <h3>
+                                        <a
+                                            href={project.href}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            {project.name}
+                                        </a>
+                                    </h3>
+                                    <p className="project-status">
+                                        {project.meta}
+                                    </p>
+                                    <p>{project.description}</p>
+                                    {project.evidence ? (
+                                        <TextLink href={project.evidence.href}>
+                                            {project.evidence.label}
+                                        </TextLink>
+                                    ) : null}
+                                </li>
+                            ))}
+                        </ul>
+                        <TextLink href="https://github.com/ACHultman">
+                            Everything else on GitHub
+                        </TextLink>
+                    </div>
+                </section>
                 <section id="earlier-work" className="work-section">
                     <div className="work-section-title">
                         <p className="folio-note">
-                            <LedgerIndex>04</LedgerIndex> · Experience
+                            <LedgerIndex>05</LedgerIndex> · Experience
                         </p>
                         <h2>Earlier work</h2>
                     </div>

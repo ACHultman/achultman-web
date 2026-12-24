@@ -27,11 +27,16 @@ export default function Index() {
                     </p>
                     <h1 className={styles.name}>Adam Hultman</h1>
                     <p className={styles.statement}>
-                        I’m a software engineer in Vancouver. I build for people
-                        with a job to finish or an idea they want to try.
+                        I’m a software engineer in Vancouver and Kopperfield’s
+                        sole full-time engineer. I build web and mobile software
+                        for electrical contractors, and I cut a core dashboard
+                        API’s p75 response time by 88%.
                     </p>
                     <div className={styles.actions}>
                         <TextLink href="/work">Selected work</TextLink>
+                        <TextLink href="https://github.com/ACHultman">
+                            Code on GitHub
+                        </TextLink>
                         <TextLink href="/contact">Get in touch</TextLink>
                     </div>
                 </header>
@@ -110,10 +115,6 @@ export default function Index() {
                             <p className={styles.topics}>
                                 <Link href="/blog#ai-development">
                                     AI-assisted development
-                                </Link>
-                                {' · '}
-                                <Link href="/blog#react-nextjs">
-                                    React and Next.js
                                 </Link>
                                 {' · '}
                                 <Link href="/blog#performance-and-systems">

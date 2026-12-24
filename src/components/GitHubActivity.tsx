@@ -1,7 +1,6 @@
 import { useId, useState, type PointerEvent } from 'react';
 import { TextLink } from './Editorial';
 import type { GitHubActivity as Activity } from '../types/github-activity';
-import { activityChange, workflowComparison } from '../utils/github-activity';
 import styles from './GitHubActivity.module.css';
 
 const number = new Intl.NumberFormat('en-CA');
@@ -36,10 +35,6 @@ function MonthlyChart({ history }: { history: Activity['months'] }) {
     const displayedIndex = hover ?? index;
     const selected = months[displayedIndex];
     const pinned = months[index];
-    const previous =
-        history[
-            history.findIndex((month) => month.month === selected?.month) - 1
-        ];
     const highest = Math.max(1, ...months.map((month) => month.count));
     const step = 10 ** Math.floor(Math.log10(highest)) / 2;
     const ceiling = Math.ceil(highest / step) * step;
@@ -98,17 +93,6 @@ function MonthlyChart({ history }: { history: Activity['months'] }) {
                         <small>contributions</small>
                     </strong>
                 </div>
-                <p>
-                    {previous
-                        ? activityChange(
-                              selected.count,
-                              previous.count
-                          ).replace(
-                              'the previous period',
-                              formatMonth(previous.month, true)
-                          )
-                        : 'The first month in this history'}
-                </p>
             </div>
             <div className={styles.chart}>
                 <div className={styles.axis} aria-hidden="true">
@@ -268,80 +252,11 @@ function MonthlyChart({ history }: { history: Activity['months'] }) {
     );
 }
 
-function WorkflowComparison({ months }: { months: Activity['months'] }) {
-    const comparison = workflowComparison(months);
-    if (!comparison)
-        return (
-            <p className={styles.unavailable}>
-                Two complete comparison years aren’t available yet. You can
-                explore the recorded months in Activity.
-            </p>
-        );
-    const { before, after } = comparison;
-    const maximum = Math.max(1, before.average, after.average);
-    return (
-        <div className={styles.comparison}>
-            <h3>From autocomplete to Claude in the terminal</h3>
-            <p>
-                I switched around July–August 2025. Here are the 12 months
-                before that transition and the first 12 full months after it,
-                with the transition months left out.
-            </p>
-            <p className={styles.comparisonResult}>
-                {activityChange(after.total, before.total).replace(
-                    'previous period',
-                    'year before the switch'
-                )}
-                <span>
-                    Recorded GitHub contributions across equal 12-month windows.
-                </span>
-            </p>
-            <dl className={styles.comparisonBars}>
-                {[before, after].map((period) => (
-                    <div key={period.start}>
-                        <dt>
-                            {period.label}
-                            <span>{period.dates}</span>
-                        </dt>
-                        <dd>
-                            <strong>
-                                {number.format(Math.round(period.average))}{' '}
-                                <small>/ month</small>
-                            </strong>
-                            <div
-                                className={styles.comparisonTrack}
-                                aria-hidden="true"
-                            >
-                                <span
-                                    style={{
-                                        width: `${(period.average / maximum) * 100}%`,
-                                    }}
-                                />
-                            </div>
-                            <span>
-                                {number.format(period.total)} contributions in
-                                12 months
-                            </span>
-                        </dd>
-                    </div>
-                ))}
-            </dl>
-            <p className={styles.comparisonNote}>
-                My role, projects, and workflow changed over this period. This
-                is a record of my activity; it doesn’t isolate the effect of AI
-                or measure the quality of the work.
-            </p>
-        </div>
-    );
-}
-
 export default function GitHubActivity({
     activity,
 }: {
     activity: Activity | null;
 }) {
-    const [view, setView] = useState<'activity' | 'comparison'>('activity');
-    const panelId = useId();
     return (
         <section
             className={styles.section}
@@ -392,17 +307,9 @@ export default function GitHubActivity({
                                     {number.format(activity.contributions)}
                                 </strong>
                                 <span>
-                                    {activityChange(
-                                        activity.contributions,
-                                        activity.previous.contributions
-                                    )}
+                                    Commits, pull requests, reviews, and other
+                                    activity GitHub counts
                                 </span>
-                                <small>
-                                    {number.format(
-                                        activity.previous.contributions
-                                    )}{' '}
-                                    in the preceding 30 days
-                                </small>
                             </dd>
                         </div>
                         <div>
@@ -416,43 +323,11 @@ export default function GitHubActivity({
                                     At least one contribution on each of these
                                     days
                                 </span>
-                                <small>
-                                    {activity.previous.activeDays} active days
-                                    in the preceding 30 days
-                                </small>
                             </dd>
                         </div>
                     </dl>
                     <div className={styles.chartSection}>
-                        <div
-                            className={styles.viewControls}
-                            role="group"
-                            aria-label="Activity view"
-                        >
-                            <button
-                                type="button"
-                                aria-pressed={view === 'activity'}
-                                aria-controls={panelId}
-                                onClick={() => setView('activity')}
-                            >
-                                Activity
-                            </button>
-                            <button
-                                type="button"
-                                aria-pressed={view === 'comparison'}
-                                aria-controls={panelId}
-                                onClick={() => setView('comparison')}
-                            >
-                                Before &amp; after Claude CLI
-                            </button>
-                        </div>
-                        <div id={panelId}>
-                            {view === 'activity' ? (
-                                <MonthlyChart history={activity.months} />
-                            ) : (
-                                <WorkflowComparison months={activity.months} />
-                            )}
-                        </div>
+                        <MonthlyChart history={activity.months} />
                     </div>
                 </>
             ) : (
@@ -527,19 +402,11 @@ export default function GitHubActivity({
                             employer or expose private repository details.
                         </p>
                         <p>
-                            The headline compares two consecutive 30-day periods
-                            and excludes today. Monthly charts exclude the
-                            current, unfinished month. Workflow dates are
-                            approximate. If a refresh fails, the last successful
-                            figures keep their original dates.
+                            The 30-day figures exclude today. Monthly charts
+                            exclude the current, unfinished month. Workflow
+                            dates are approximate. If a refresh fails, the last
+                            successful figures keep their original dates.
                         </p>
-                        {activity ? (
-                            <p>
-                                Previous 30-day period:{' '}
-                                {formatDate(activity.previous.from)}–
-                                {formatDate(activity.previous.through)}.
-                            </p>
-                        ) : null}
                         <a href="https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference">
                             How GitHub counts contributions
                         </a>

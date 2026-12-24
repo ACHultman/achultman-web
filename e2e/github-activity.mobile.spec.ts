@@ -1,8 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('touch users can inspect the chart and compare workflows', async ({
-    page,
-}) => {
+test('touch users can inspect the chart', async ({ page }) => {
     await page.goto('/about');
     const section = page.locator('#lately');
     const chart = section.getByRole('img', {
@@ -19,18 +17,6 @@ test('touch users can inspect the chart and compare workflows', async ({
         .getByRole('button', { name: 'Next month', exact: true })
         .tap();
     await expect(slider).toHaveValue('1');
-    await section
-        .getByRole('button', {
-            name: 'Before & after Claude CLI',
-            exact: true,
-        })
-        .tap();
-    await expect(
-        section.getByText('Jul 2024–Jun 2025', { exact: true })
-    ).toBeVisible();
-    await expect(
-        section.getByText('Sep 2025–Aug 2026', { exact: true })
-    ).toBeVisible();
     expect(
         await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth
