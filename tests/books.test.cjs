@@ -41,6 +41,7 @@ test('book props remain serializable when cover dimensions are unavailable', asy
                 return { fetchNotions: async () => books };
             }
             if (name === '../data/bookCovers') return coverModule.exports;
+            if (name === '../config') return { serverConfig: {} };
             return name === 'buffer' ? { Buffer } : {};
         },
         fetch: async () => {
