@@ -5,6 +5,7 @@ import {
     TextLink,
 } from '@components/Editorial';
 import { professionalWork } from '../data/work';
+import AgentTraceDemo from '@components/Home/AgentTraceDemo';
 import ProjectList from '@components/ProjectList';
 import {
     PerformanceFigure,
@@ -133,6 +134,7 @@ export default function Work() {
                     </div>
                 </section>
             </div>
+            <AgentTraceDemo />
             <ContactClose />
         </>
     );

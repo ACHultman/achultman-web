@@ -84,7 +84,8 @@ export default function Navbar() {
                     setOpen(false);
                 }}
             >
-                Get in touch <FiArrowUpRight aria-hidden="true" />
+                Get in touch
+                {mobile && <FiArrowUpRight aria-hidden="true" />}
             </Link>
         </>
     );
@@ -95,11 +96,11 @@ export default function Navbar() {
                 <Link
                     href="/"
                     prefetch={false}
-                    className="wordmark"
+                    className={`wordmark${pathname === '/' ? ' wordmark--quiet' : ''}`}
                     aria-label="Adam Hultman home"
                 >
                     <LogoMark />
-                    Adam Hultman<span aria-hidden="true">.</span>
+                    <span className="wordmark-text">Adam Hultman</span>
                 </Link>
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {navLinks(false)}

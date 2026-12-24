@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { tryProductPreviews } from './product-preview-journey';
 
-test('visitors can try all three home product previews with the keyboard', async ({
+test('visitors can try all three product previews with the keyboard', async ({
     page,
 }) => {
     await tryProductPreviews(page);
@@ -167,4 +167,92 @@ test('printing a dark-mode resume uses legible paper colors', async ({
         'rgb(255, 255, 255)'
     );
     await expect(page.locator('.resume-toolbar')).toBeHidden();
+});
+
+test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
+    page,
+}) => {
+    const policyViolations: string[] = [];
+    page.on('console', (message) => {
+        if (
+            message.type() === 'error' &&
+            message.text().includes('Content Security Policy')
+        ) {
+            policyViolations.push(message.text());
+        }
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const response = await page.goto('/');
+    expect(response?.headers()['content-security-policy']).toContain(
+        "frame-src 'none'"
+    );
+    const canvas = page.locator('main canvas');
+    await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    const paint = () =>
+        canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+    const blank = await canvas.evaluate((element: HTMLCanvasElement) => {
+        const empty = document.createElement('canvas');
+        empty.width = element.width;
+        empty.height = element.height;
+        return empty.toDataURL();
+    });
+    await expect.poll(paint).not.toBe(blank);
+    const light = await paint();
+    await page.waitForTimeout(300);
+    expect(await paint()).toBe(light);
+    await page
+        .getByRole('button', { name: 'Switch to dark appearance' })
+        .click();
+    await expect.poll(paint).not.toBe(light);
+    await page.emulateMedia({ media: 'print' });
+    await expect(canvas).toBeHidden();
+    expect(policyViolations).toEqual([]);
+});
+
+test('the dark-mode moon never sits behind the home introduction', async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'dark')
+    );
+    const moonPixelsBehindWords = () =>
+        page.locator('main canvas').evaluate((canvas: HTMLCanvasElement) => {
+            const origin = canvas.getBoundingClientRect();
+            const scale = canvas.width / origin.width;
+            const context = canvas.getContext('2d')!;
+            let count = 0;
+            for (const element of document.querySelectorAll(
+                'main header :is(h1, p, a)'
+            )) {
+                const box = element.getBoundingClientRect();
+                const { data } = context.getImageData(
+                    (box.left - origin.left) * scale,
+                    (box.top - origin.top) * scale,
+                    box.width * scale,
+                    box.height * scale
+                );
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data.slice(i, i + 3).join() === '233,220,180') count++;
+                }
+            }
+            return count;
+        });
+    for (const [width, height] of [
+        [1440, 900],
+        [1440, 500],
+        [390, 600],
+        [320, 568],
+    ] as const) {
+        for (const fontSize of ['100%', '200%']) {
+            await page.setViewportSize({ width, height });
+            await page.goto('/');
+            await page.evaluate((size) => {
+                document.documentElement.style.fontSize = size;
+            }, fontSize);
+            await expect
+                .poll(moonPixelsBehindWords, `${width}x${height} ${fontSize}`)
+                .toBe(0);
+        }
+    }
 });

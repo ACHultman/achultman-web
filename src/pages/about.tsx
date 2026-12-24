@@ -1,5 +1,6 @@
 import { PageSeo, TextLink } from '@components/Editorial';
 import { editorialFont } from '../styles/editorialFont';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import GitHubActivity from '../components/GitHubActivity';
@@ -37,7 +38,14 @@ export default function About({ activity }: { activity: Activity | null }) {
                     <h1 className="editorial-title">A bit about me.</h1>
                 </header>
                 <section className="about-row" aria-label="Background">
-                    <p className="eyebrow">A little context</p>
+                    <Image
+                        className="about-portrait"
+                        src="/images/adam-waterfront.webp"
+                        alt="Portrait of Adam Hultman"
+                        width={900}
+                        height={900}
+                        sizes="(max-width: 767px) 160px, 240px"
+                    />
                     <div className="prose">
                         <p className="lead">
                             I’m Adam Hultman, a software engineer based in

@@ -82,12 +82,19 @@ test('tool controls and bookmark filters work from the keyboard', async ({
     ).toContainText('1 custom points');
 });
 
-test('active home product previews remain accessible with reduced motion', async ({
+test('active product previews remain accessible with reduced motion', async ({
     page,
 }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    const scan = async () => {
+        const results = await new AxeBuilder({ page })
+            .include('.project-demo')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+        expect(results.violations).toEqual([]);
+    };
+    await page.goto('/work/property-intelligence');
     const tenurel = page.getByRole('group', { name: 'Tenurel preview' });
     await tenurel
         .getByText('Read source evidence', { exact: true })
@@ -95,6 +102,8 @@ test('active home product previews remain accessible with reduced motion', async
     await expect(
         tenurel.getByText('Strata council minutes, item 4')
     ).toBeVisible();
+    await scan();
+    await page.goto('/work/parallax-studio');
     const parallax = page.getByRole('group', {
         name: 'Parallax Studio preview',
     });
@@ -109,14 +118,12 @@ test('active home product previews remain accessible with reduced motion', async
     await expect(
         parallax.getByRole('button', { name: 'Play motion' })
     ).toBeHidden();
+    await scan();
+    await page.goto('/work/earbud');
     const slider = page.getByRole('slider', { name: 'Sample gain' });
     await slider.press('ArrowRight');
     await expect(slider).toHaveAttribute('aria-valuetext', '-9 dB');
-    const results = await new AxeBuilder({ page })
-        .include('.perspective-panel')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-    expect(results.violations).toEqual([]);
+    await scan();
 });
 
 for (const mode of ['light', 'dark']) {

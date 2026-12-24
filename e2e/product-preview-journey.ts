@@ -12,7 +12,7 @@ export async function tryProductPreviews(page: Page, touch = false) {
             policyViolations.push(message.text());
         }
     });
-    const response = await page.goto('/');
+    const response = await page.goto('/work/property-intelligence');
     expect(response?.headers()['content-security-policy']).toContain(
         "frame-src 'none'"
     );
@@ -30,6 +30,7 @@ export async function tryProductPreviews(page: Page, touch = false) {
         tenurel.getByText('Ask for the parking allocation in writing.')
     ).toBeVisible();
 
+    await page.goto('/work/parallax-studio');
     const parallax = page.getByRole('group', {
         name: 'Parallax Studio preview',
     });
@@ -49,6 +50,7 @@ export async function tryProductPreviews(page: Page, touch = false) {
         parallax.getByRole('button', { name: 'Play motion' })
     ).toBeEnabled();
 
+    await page.goto('/work/earbud');
     const earbud = page.getByRole('group', { name: 'Earbud preview' });
     await expect(earbud.getByRole('status')).toContainText('70 dB SPL');
     await earbud.getByLabel('Calibration profile').selectOption({

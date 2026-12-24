@@ -4,6 +4,7 @@ import type {
     InferGetStaticPropsType,
 } from 'next';
 import { ContactClose, PageSeo, TextLink } from '@components/Editorial';
+import ProductDemo from '@components/Home/ProductDemo';
 import ProjectFlow from '@components/ProjectFlow';
 import { projects, type Project } from '../../data/projects';
 import { editorialFont } from '../../styles/editorialFont';
@@ -46,6 +47,9 @@ export default function ProjectPage({
                     <p className="intro-copy">{project.description}</p>
                     <p className="project-status">{project.status}</p>
                 </header>
+                <div className="project-demo">
+                    <ProductDemo slug={project.slug} />
+                </div>
                 <ProjectFlow project={project} />
                 <div className="project-story">
                     <aside
