@@ -16,6 +16,12 @@ test('the MCP page shows the endpoint, copyable configs, and every tool', async 
     await expect(page.getByText('"type": "http"')).toBeVisible();
     for (const name of Object.keys(MCP_TOOLS))
         await expect(page.getByText(name, { exact: true })).toBeVisible();
+    await expect(
+        page.getByRole('link', { name: 'mcp-pedant’s playground' })
+    ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
+    await expect(
+        page.getByText('runs the audit in your browser')
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Copy code' })).toHaveCount(
         3
     );

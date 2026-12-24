@@ -23,14 +23,17 @@ test('open-source entries link to distinct ACHultman repositories with real desc
     assert.deepEqual(
         Array.from(visibleOpenSourceProjects, ({ name }) => name),
         [
-            'wanderlust',
-            'pr-qa-copilot',
             'mcp-pedant',
+            'mcp-stickler',
+            'careful-mcp-server',
             'receipts-mcp',
             'Blame',
             'too-loud',
             'make-the-ferry',
+            'wanderlust',
+            'pr-qa-copilot',
             'earbud',
+            'claude-plugins',
         ]
     );
     assert.equal(
@@ -44,8 +47,12 @@ test('open-source entries link to distinct ACHultman repositories with real desc
         );
         assert.ok(project.description.length > 60, project.name);
         assert.ok(!project.description.includes('—'), project.name);
+        // A second link stays on GitHub or on my GitHub Pages.
         if (project.evidence)
-            assert.match(project.evidence.href, /^https:\/\/github\.com\//);
+            assert.match(
+                project.evidence.href,
+                /^https:\/\/(github\.com|achultman\.github\.io)\//
+            );
     }
 });
 
@@ -57,6 +64,24 @@ test('open-source copy states limits instead of rounding them up', () => {
     assert.match(find('earbud'), /prototype/);
     assert.match(find('too-loud'), /synthetic conformance cases/);
     assert.match(find('Blame'), /began as a shell script/);
+    assert.match(find('mcp-stickler'), /is not a sandbox/);
+    assert.match(find('mcp-stickler'), /the server’s own annotations/);
+    assert.match(find('careful-mcp-server'), /TypeScript and stdio only/);
+    assert.match(find('careful-mcp-server'), /opinionated/);
+    assert.match(find('claude-plugins'), /packaging and nothing else/);
+});
+
+test('mcp-pedant links to its playground and says where the audit runs', () => {
+    const pedant = openSourceProjects.find(({ name }) => name === 'mcp-pedant');
+    assert.match(pedant.description, /runs the audit in your browser/);
+    assert.equal(pedant.evidence.label, 'Try it in your browser');
+    assert.equal(
+        pedant.evidence.href,
+        'https://achultman.github.io/mcp-pedant/'
+    );
+    const page = readFileSync('src/pages/mcp.tsx', 'utf8');
+    assert.ok(page.includes('https://achultman.github.io/mcp-pedant/'));
+    assert.match(page, /runs\s+the\s+audit\s+in\s+your\s+browser/);
 });
 
 test('the work page renders the visible open-source list and hides flagged entries', () => {

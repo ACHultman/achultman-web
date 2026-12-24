@@ -97,6 +97,18 @@ export default function Mcp() {
                             <Link href="/blog">writing pages</Link>.
                         </p>
                         <p>
+                            You can check it against the spec with{' '}
+                            <a
+                                href="https://achultman.github.io/mcp-pedant/"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                mcp-pedant’s playground
+                            </a>
+                            , which lists this endpoint as an example and runs
+                            the audit in your browser.
+                        </p>
+                        <p>
                             <TextLink href="https://github.com/ACHultman/achultman-web/tree/main/src/lib/mcp">
                                 Read the source
                             </TextLink>
