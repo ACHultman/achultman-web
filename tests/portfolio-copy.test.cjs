@@ -79,8 +79,8 @@ test('mcp-pedant links to its playground and says where the audit runs', () => {
         pedant.evidence.href,
         'https://achultman.github.io/mcp-pedant/'
     );
+    // e2e/mcp.desktop.spec.ts checks the rendered link on /mcp.
     const page = readFileSync('src/pages/mcp.tsx', 'utf8');
-    assert.ok(page.includes('https://achultman.github.io/mcp-pedant/'));
     assert.match(page, /runs\s+the\s+audit\s+in\s+your\s+browser/);
 });
 
