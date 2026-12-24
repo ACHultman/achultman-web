@@ -13,3 +13,6 @@ growth/
 
 # Imported CMS snapshots retain their original serialized representation.
 src/data/published-writing/
+
+# Unpublished drafts quote code and output verbatim from other repositories.
+drafts/
