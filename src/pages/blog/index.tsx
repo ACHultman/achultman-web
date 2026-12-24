@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { FiArrowRight, FiSearch } from 'react-icons/fi';
-import { PageIntro, PageSeo } from '@components/Editorial';
+import { LedgerIndex, PageIntro, PageSeo } from '@components/Editorial';
 import ArticleList from '@components/ArticleList';
 import WritingTags from '@components/WritingTags';
 import styles from '@components/Writing.module.css';
@@ -78,8 +78,9 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const featured = posts[0];
     const sections = topics
-        .map((topic) => ({
+        .map((topic, index) => ({
             ...topic,
+            number: index + 1,
             posts: posts.filter((post) => {
                 if (topicFor(post) !== topic.id) return false;
                 const text = [post.title, topic.title, ...post.tags]
@@ -100,9 +101,10 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
             />
             <div className={`page-container ${styles.hub}`}>
                 <PageIntro label="Writing" title="Working notes.">
-                    Notes on React and Next.js, AI-assisted development,
-                    performance, and software architecture. I write about the
-                    tools and engineering decisions behind the work.{' '}
+                    This is where I write down what I wish I’d known before I
+                    started: where React and Next.js trip me up, what I check
+                    when AI writes code, and what actually makes software
+                    faster.{' '}
                     {/* RSS is an XML document and needs a full navigation. */}
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a className="writing-rss" href="/feed.xml">
@@ -166,6 +168,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                                 aria-labelledby={`${topic.id}-title`}
                             >
                                 <header>
+                                    <LedgerIndex>0{topic.number}</LedgerIndex>
                                     <h2 id={`${topic.id}-title`}>
                                         {topic.title}
                                     </h2>

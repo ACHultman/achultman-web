@@ -55,3 +55,27 @@ test('About exposes reading collections and the footer separates site links from
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/privacy');
 });
+
+test('Guides lead from the main navigation to an article and its sections', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const guides = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Guides', exact: true });
+    await guides.click();
+    await expect(page).toHaveURL('/guides');
+    await page
+        .getByRole('link', { name: 'Claude Code skills and hooks' })
+        .click();
+    await expect(page).toHaveURL('/guides/skills-and-hooks');
+    await expect(guides).toHaveAttribute('aria-current', 'page');
+    await page
+        .getByRole('navigation', { name: 'On this page' })
+        .getByRole('link', { name: 'Enforce with hooks' })
+        .click();
+    await expect(page).toHaveURL('/guides/skills-and-hooks#hooks');
+    await expect(
+        page.getByRole('heading', { name: 'Enforce with hooks' })
+    ).toBeInViewport();
+});

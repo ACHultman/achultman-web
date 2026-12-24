@@ -102,7 +102,7 @@ test('featured projects lead to complete case studies and back to selected work'
         await expect(page).toHaveURL(`/work/${slug}`);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
         await expect(
-            page.getByRole('heading', { name: 'Current stage' })
+            page.getByRole('heading', { name: 'Where I am with it' })
         ).toBeVisible();
         await page.getByRole('link', { name: 'All independent work' }).click();
         await expect(page).toHaveURL('/work#perspective-labs');
@@ -186,7 +186,7 @@ test('inner masthead artwork stays clear of the copy as it reflows', async ({
     await expect(title).toHaveText('Selected work.');
     await expect(title).toHaveCSS('font-family', /Source[ _]Serif[ _]4/);
     await expect(art).toHaveAttribute('aria-hidden', 'true');
-    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(217, 85, 59)');
+    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(193, 73, 46)');
 
     for (const [width, fontSize] of [
         [1280, '100%'],
@@ -220,7 +220,7 @@ test('the missing-page fallback uses the dark masthead palette', async ({
     );
     await expect(page.locator('.horizon-motif circle')).toHaveCSS(
         'fill',
-        'rgb(233, 220, 180)'
+        'rgb(224, 112, 84)'
     );
     await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute(
         'href',
@@ -313,6 +313,29 @@ test('the dark-mode moon never sits behind the home introduction', async ({
             await expect
                 .poll(moonPixelsBehindWords, `${width}x${height} ${fontSize}`)
                 .toBe(0);
+        }
+    }
+});
+
+test('guide pages share the editorial masthead and serif headings', async ({
+    page,
+}) => {
+    for (const path of ['/guides', '/guides/quality-gates']) {
+        await page.goto(path);
+        const masthead = page.locator('.editorial-masthead');
+        await expect(masthead.locator('.horizon-motif')).toHaveAttribute(
+            'aria-hidden',
+            'true'
+        );
+        for (const heading of [
+            masthead.getByRole('heading', { level: 1 }),
+            page.getByRole('heading', { level: 2 }).first(),
+        ]) {
+            await expect(heading).toHaveCSS(
+                'font-family',
+                /Source[ _]Serif[ _]4/
+            );
+            await expect(heading).toHaveCSS('font-weight', '400');
         }
     }
 });

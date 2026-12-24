@@ -12,8 +12,9 @@ export default function Tools() {
             />
             <div className="page-container">
                 <PageIntro label="Tools" title="Interactive tools.">
-                    Six small tools for trying an idea and seeing what changes.
-                    Computation and the text you enter stay in your browser.
+                    I learn by changing one thing and seeing what happens. These
+                    six tools are for doing just that. The work they do and
+                    anything you type stay in your browser.
                 </PageIntro>
                 <div className="tool-list">
                     {(Object.keys(toolPages) as (keyof typeof toolPages)[]).map(

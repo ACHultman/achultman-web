@@ -2,6 +2,7 @@ export interface Project {
     slug: string;
     name: string;
     discipline: string;
+    homeNote: string;
     status: string;
     description: string;
     role: string;
@@ -22,6 +23,8 @@ export const projects: Project[] = [
         slug: 'property-intelligence',
         name: 'Tenurel',
         discipline: 'Property intelligence',
+        homeNote:
+            'I’m building a way to make sense of the documents behind a home listing.',
         status: 'In development',
         description:
             'Making property listings and strata documents easier to investigate, with structured reports, calculations, and evidence behind the findings.',
@@ -35,7 +38,7 @@ export const projects: Project[] = [
         ],
         question: 'What should a buyer investigate before making an offer?',
         introduction:
-            'The useful information about a property is scattered across listing descriptions, building records, and strata documents. I’m building a way to bring those sources into one report, surface questions worth asking, and show where the available information is incomplete.',
+            'A listing tells you what’s for sale. It doesn’t always tell you what to ask before you buy. I’m building Tenurel to put the listing, building records, and strata documents in one report, with the evidence and the gaps side by side.',
         steps: [
             { label: 'Extract', detail: 'Listings & documents' },
             { label: 'Evaluate', detail: 'Rules & calculations' },
@@ -65,6 +68,8 @@ export const projects: Project[] = [
         slug: 'parallax-studio',
         name: 'Parallax Studio',
         discipline: 'AI video & media workflows',
+        homeNote:
+            'I’m making it easier to get from a video idea to a clip you can use.',
         status: 'In development',
         description:
             'An AI video studio built around long-running media jobs, with progress tracking, generated assets, and usage accounting.',
@@ -80,7 +85,7 @@ export const projects: Project[] = [
         question:
             'How do you turn a model request into a usable creative workflow?',
         introduction:
-            'Generating a clip is one step in a video workflow. Creators also need to understand what is processing, recover from failures, find their output, and keep track of usage. Parallax Studio brings those product and infrastructure concerns into one application.',
+            'When a clip takes time to generate, I don’t want the person waiting to wonder if it’s stuck. I’m building Parallax around what happens after you hit Generate: seeing progress, recovering if something fails, finding the clip, and knowing what you used.',
         steps: [
             { label: 'Create', detail: 'Prompt & settings' },
             { label: 'Process', detail: 'GPU jobs & progress' },
@@ -106,6 +111,8 @@ export const projects: Project[] = [
         slug: 'earbud',
         name: 'Earbud',
         discipline: 'Native audio & DSP',
+        homeNote:
+            'I’m exploring what a music session can tell us about listening levels.',
         status: 'Prototype',
         description:
             'A C++ audio plugin exploring calibrated level metering and listening-exposure estimates inside a music-production workflow.',
@@ -113,7 +120,7 @@ export const projects: Project[] = [
         technologies: ['C++', 'JUCE', 'DSP', 'CMake', 'VST3', 'Audio Unit'],
         question: 'What can a music session tell you about listening exposure?',
         introduction:
-            'A DAW knows its digital signal level, but sound pressure at the listener also depends on the headphones, interface, and volume setting. Earbud explores the connection through a calibration workflow, signal processing, and an in-session display.',
+            'A meter in a music session can tell you how strong the digital signal is. It can’t tell you how loud it is in your headphones without knowing your headphones, interface, and volume setting. I’m using calibration and signal processing to see what I can show you without leaving the session.',
         steps: [
             { label: 'Calibrate', detail: 'Reference level' },
             { label: 'Measure', detail: 'Weighted signal' },

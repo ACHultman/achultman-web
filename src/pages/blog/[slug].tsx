@@ -10,6 +10,8 @@ import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import ArticleList from '../../components/ArticleList';
 import ArticleReadingProgress from '../../components/ArticleReadingProgress';
 import ArticleToc from '../../components/ArticleToc';
+import SignatureMark from '../../components/SignatureMark';
+import InkRule from '../../components/InkRule';
 import { EditorialMasthead } from '../../components/Editorial';
 import WritingCopyButton from '../../components/WritingCopyButton';
 import WritingTags from '../../components/WritingTags';
@@ -112,6 +114,15 @@ function BlogPost({
                             blocks={blocks.results}
                             headings={byBlockId}
                         />
+                        <div className="personal-signoff article-signoff">
+                            <InkRule />
+                            <p>
+                                Thanks for reading. If I missed something or
+                                you’ve tried it another way,{' '}
+                                <Link href="/contact">write me a note</Link>.
+                            </p>
+                            <SignatureMark />
+                        </div>
                     </div>
                 </div>
                 {relatedPosts.length > 0 && (

@@ -9,6 +9,7 @@ import { LogoMark } from '../Logo';
 const links = [
     { name: 'Work', href: '/work' },
     { name: 'Writing', href: '/blog' },
+    { name: 'Guides', href: '/guides' },
     { name: 'Tools', href: '/tools' },
     { name: 'About', href: '/about' },
 ];
@@ -100,7 +101,10 @@ export default function Navbar() {
                     aria-label="Adam Hultman home"
                 >
                     <LogoMark />
-                    <span className="wordmark-text">Adam Hultman</span>
+                    <span className="wordmark-text">
+                        Adam Hultman
+                        <span className="wordmark-caption">Vancouver, BC</span>
+                    </span>
                 </Link>
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {navLinks(false)}

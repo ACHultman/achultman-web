@@ -228,6 +228,8 @@ test('article ISR keeps failures distinct from genuine 404s and legacy redirects
         '../../components/ArticleList': {},
         '../../components/ArticleReadingProgress': {},
         '../../components/ArticleToc': {},
+        '../../components/SignatureMark': {},
+        '../../components/InkRule': {},
         '../../components/Editorial': {},
         '../../components/WritingCopyButton': {},
         '../../components/WritingTags': {},
@@ -322,6 +324,9 @@ test('sitemap and RSS expose the full collection, valid XML, and retryable failu
                 '../utils/xml': { escapeXml },
                 '../data/toolPages': load('src/data/toolPages.ts', {}),
                 '../data/projects': load('src/data/projects.ts', {}),
+                '../data/guides': require('./helpers/load.cjs')(
+                    'src/data/guides/index.ts'
+                ),
             });
             const res = response();
             res.write = (body) => {
@@ -338,6 +343,7 @@ test('sitemap and RSS expose the full collection, valid XML, and retryable failu
                 assert.ok(res.body.includes('/blog/react&amp;type'));
                 assert.ok(!res.body.includes('localhost'));
                 if (file.endsWith('sitemap.xml.tsx')) {
+                    assert.ok(res.body.includes('/guides/agentic-agile</loc>'));
                     for (const slug of [
                         'property-intelligence',
                         'parallax-studio',

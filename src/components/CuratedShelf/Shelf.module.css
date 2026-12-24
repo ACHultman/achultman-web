@@ -166,6 +166,7 @@
     height: 100%;
     border: 1px solid var(--site-rule);
     border-radius: 0.25rem;
+    background: var(--site-sheet);
 }
 
 .cardCopy {
