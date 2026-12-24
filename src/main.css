@@ -1800,6 +1800,34 @@ a {
     line-height: 1.35;
 }
 
+.open-source-list li + li {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--site-rule);
+}
+.open-source-list h3 {
+    margin-top: 0;
+}
+.open-source-list h3 a {
+    color: var(--site-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--site-rule);
+    text-underline-offset: 4px;
+}
+.open-source-list h3 a:hover {
+    color: var(--site-accent);
+    text-decoration-color: currentColor;
+}
+.open-source-list .project-status {
+    margin-top: 4px;
+}
+.open-source-list .project-status + p {
+    margin-top: 10px;
+}
+.work-section-content .open-source-list .text-link {
+    margin-top: 12px;
+}
+
 /* Portfolio: professional work and independent products. */
 .work-section > .work-highlights,
 .work-section > .project-list {
