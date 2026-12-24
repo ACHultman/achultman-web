@@ -81,3 +81,16 @@ test('shelf options submit the exact facet even if the label whitespace collapse
     assert.equal(optionValue, author);
     assert.equal(filterShelf(entries, '', optionValue)[0]?.item, book);
 });
+
+test('a www search term matches a bookmark indexed without www', () => {
+    const entry = shelfEntry(
+        'performance',
+        ['web.dev', 'Learn Performance'],
+        []
+    );
+    assert.equal(
+        filterShelf([entry], 'performance WWW.WEB.DEV', '')[0]?.item,
+        'performance'
+    );
+    assert.equal(filterShelf([entry], 'www.', '').length, 0);
+});

@@ -21,7 +21,10 @@ export function filterShelf<T>(
     query: string,
     facet: string
 ) {
-    const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
+    const terms = normalize(query.trim())
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((term) => term.replace(/^www\.(?=[a-z0-9-]+\.[a-z0-9])/, ''));
     return entries.filter(
         (entry) =>
             (!facet || entry.facets.includes(facet)) &&
