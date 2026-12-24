@@ -27,7 +27,7 @@ Use `accessible.gray`, `accessible.green`, and the other semantic foreground tok
 
 ## Architecture
 
-- Pages: home, work, about, contact, résumé, writing (`blog/[slug].tsx`), books, bookmarks, privacy, calculator, and interactive tools.
+- Pages: home, work, about, contact, résumé, writing (`blog/[slug].tsx`), guides (`guides/[slug].tsx`, content in `src/data/guides/`), books, bookmarks, privacy, calculator, and interactive tools.
 - Public APIs: `/api/v1/blog`, `/api/v1/post/[id]`, `/api/v1/contact`. There is no chat API or AI integration.
 - `src/services/notion.ts`: configured databases and data-source discovery, publication/membership checks, pagination, bounded nested blocks, and hourly ISR through page callers.
 - `src/data/published-writing/`: public article snapshots for standalone previews only. Never replace live-query failures with fixtures.

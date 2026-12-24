@@ -5,6 +5,7 @@ import { getBaseUrl } from '../utils/baseUrl';
 import { escapeXml } from '../utils/xml';
 import { toolPages } from '../data/toolPages';
 import { projects } from '../data/projects';
+import { guides } from '../data/guides';
 
 const SITE_URL = getBaseUrl();
 
@@ -23,6 +24,11 @@ const STATIC_PATHS: Array<{ path: string; lastmod?: string }> = [
     ...projects.map(({ slug }) => ({
         path: `/work/${slug}`,
         lastmod: '2026-10-12',
+    })),
+    { path: '/guides', lastmod: '2026-12-24' },
+    ...guides.map(({ slug, updated }) => ({
+        path: `/guides/${slug}`,
+        lastmod: updated,
     })),
     { path: '/contact', lastmod: '2026-10-12' },
     { path: '/resume', lastmod: '2026-10-12' },

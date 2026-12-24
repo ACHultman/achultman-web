@@ -316,3 +316,26 @@ test('the dark-mode moon never sits behind the home introduction', async ({
         }
     }
 });
+
+test('guide pages share the editorial masthead and serif headings', async ({
+    page,
+}) => {
+    for (const path of ['/guides', '/guides/quality-gates']) {
+        await page.goto(path);
+        const masthead = page.locator('.editorial-masthead');
+        await expect(masthead.locator('.horizon-motif')).toHaveAttribute(
+            'aria-hidden',
+            'true'
+        );
+        for (const heading of [
+            masthead.getByRole('heading', { level: 1 }),
+            page.getByRole('heading', { level: 2 }).first(),
+        ]) {
+            await expect(heading).toHaveCSS(
+                'font-family',
+                /Source[ _]Serif[ _]4/
+            );
+            await expect(heading).toHaveCSS('font-weight', '400');
+        }
+    }
+});

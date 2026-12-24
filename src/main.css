@@ -1105,14 +1105,14 @@ a {
         overflow-y: auto;
         overscroll-behavior: contain;
         flex-direction: column;
-        padding: 8px 20px 24px;
+        padding: 8px 20px 12px;
         background: var(--site-bg);
         border-bottom: 1px solid var(--site-rule);
         box-shadow: 0 18px 24px -24px #18252280;
     }
     .mobile-nav > a {
-        min-height: 64px;
-        padding-block: 10px;
+        min-height: 56px;
+        padding-block: 6px;
         justify-content: space-between;
         border-bottom: 1px solid var(--site-rule);
         font-size: 1.625rem;
@@ -1157,7 +1157,7 @@ a {
 }
 .nav-appearance {
     align-self: flex-end;
-    margin-top: 16px;
+    margin-top: 4px;
     font-size: 0.875rem;
     color: var(--site-muted);
 }
@@ -2058,5 +2058,117 @@ a {
 @media (max-width: 600px) {
     .contact-submit {
         width: 100%;
+    }
+}
+
+/* Guides share the reading column; their markup is not CMS blocks. */
+.guide-list .article-row {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+}
+.guide-list .article-row > span:first-child {
+    padding-top: 6px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--site-muted);
+}
+.guide-takeaway {
+    margin-top: 24px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--site-muted);
+}
+.guide-contents {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--site-rule);
+}
+.guide-contents ol {
+    margin-top: 8px;
+}
+.guide-contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.9375rem;
+    color: var(--site-accent);
+}
+.guide-body section {
+    scroll-margin-top: 24px;
+}
+.guide-body section + section {
+    margin-top: 48px;
+}
+.site-shell .guide-body h2 {
+    margin-bottom: 20px;
+    font-size: 1.875rem;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+.guide-body :is(p, ul, ol, figure, .article-table) {
+    margin-block: 0 24px;
+}
+.guide-body :is(ul, ol) {
+    padding-left: 1.4em;
+}
+.guide-body ul {
+    list-style: disc;
+}
+.guide-body ol {
+    list-style: decimal;
+}
+.guide-body li {
+    margin-bottom: 10px;
+}
+.guide-body figcaption {
+    margin-bottom: 8px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: var(--site-muted);
+}
+.guide-body figure .code-block {
+    margin-bottom: 0;
+}
+.guide-body .article-table {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+}
+.guide-body .article-table :is(th, td) {
+    padding-inline: 0 1rem;
+    border-width: 0 0 1px;
+    vertical-align: top;
+}
+.guide-body .article-table th {
+    font-weight: 600;
+}
+.guide-next {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--site-rule);
+}
+@media (max-width: 767px) {
+    .guide-list .article-row {
+        grid-template-columns: minmax(0, 1fr) 40px;
+        gap: 12px;
+    }
+    .guide-list .article-row > span:first-child {
+        align-self: center;
+        padding-top: 0;
+    }
+    .guide-list .article-row > div {
+        grid-column: 1 / -1;
+    }
+    .guide-list .article-arrow {
+        grid-row: 1;
+        grid-column: 2;
+    }
+    .site-shell .guide-body h2 {
+        font-size: 1.625rem;
+    }
+    .guide-body .article-table {
+        font-size: 0.8125rem;
+    }
+    .guide-body .article-table :is(th, td) {
+        padding: 0.5rem 0.75rem 0.5rem 0;
     }
 }
