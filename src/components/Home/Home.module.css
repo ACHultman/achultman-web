@@ -76,15 +76,6 @@
 .section header h2 {
     margin-block: 8px;
 }
-.note .letter {
-    padding: clamp(1.25rem, 4vw, 3rem);
-    font-family: var(--font-editorial), Georgia, serif;
-    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-    line-height: 1.45;
-}
-.letter svg {
-    margin-top: 20px;
-}
 
 .index li {
     position: relative;

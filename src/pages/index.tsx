@@ -6,7 +6,6 @@ import { featuredWriting } from '../data/writing';
 import { projects } from '../data/projects';
 import { LedgerIndex, TextLink } from '@components/Editorial';
 import Landscape from '@components/Home/Landscape';
-import SignatureMark from '@components/SignatureMark';
 import InkRule from '@components/InkRule';
 import styles from '@components/Home/Home.module.css';
 
@@ -39,28 +38,12 @@ export default function Index() {
             </section>
             <div className={`page-container ${styles.ledger}`}>
                 <InkRule />
-                <section className={`${styles.section} ${styles.note}`}>
-                    <header>
-                        <LedgerIndex>01</LedgerIndex>
-                        <h2>A note from Adam</h2>
-                    </header>
-                    <div className={`paper-mat ${styles.letter}`}>
-                        <p>
-                            I like the moment someone shows me the workaround
-                            they’ve been using for months. It tells me more than
-                            a clean spec ever could. This site is where I keep
-                            the work that comes out of paying attention like
-                            that.
-                        </p>
-                        <SignatureMark />
-                    </div>
-                </section>
                 <section
                     id="work"
                     className={`${styles.section} ${styles.index}`}
                 >
                     <header>
-                        <LedgerIndex>02</LedgerIndex>
+                        <LedgerIndex>01</LedgerIndex>
                         <h2>The day job</h2>
                         <p className="folio-note">Software for the trades</p>
                     </header>
@@ -78,7 +61,7 @@ export default function Index() {
                 </section>
                 <section className={`${styles.section} ${styles.index}`}>
                     <header>
-                        <LedgerIndex>03</LedgerIndex>
+                        <LedgerIndex>02</LedgerIndex>
                         <h2>Perspective Labs Inc.</h2>
                         <p className="folio-note">The independent studio</p>
                     </header>
@@ -99,7 +82,7 @@ export default function Index() {
                 </section>
                 <section className={styles.section}>
                     <header>
-                        <LedgerIndex>04</LedgerIndex>
+                        <LedgerIndex>03</LedgerIndex>
                         <h2>Writing &amp; guides</h2>
                         <p className="folio-note">
                             What I wish I’d known at the start

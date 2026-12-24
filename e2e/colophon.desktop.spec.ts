@@ -29,7 +29,6 @@ test('the notebook sign-offs are decorative and do not print', async ({
     page,
 }) => {
     for (const path of [
-        '/',
         '/about',
         '/contact',
         '/guides',
@@ -58,12 +57,7 @@ test('the home ledger links to the guides and keeps chapter order', async ({
 }) => {
     await page.goto('/');
     const main = page.getByRole('main');
-    await expect(main.locator('.ledger-index')).toHaveText([
-        '01',
-        '02',
-        '03',
-        '04',
-    ]);
+    await expect(main.locator('.ledger-index')).toHaveText(['01', '02', '03']);
     const grain = () =>
         page.locator('.site-shell').evaluate((shell) => {
             const style = getComputedStyle(shell, '::before');
