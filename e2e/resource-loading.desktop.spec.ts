@@ -16,13 +16,10 @@ test('the shared editorial and body typefaces preload once per page', async ({
         .getByRole('link', { name: 'About' })
         .click();
     await expect(page).toHaveURL('/about');
-    const headingFont = await page
-        .getByRole('heading', { level: 1 })
-        .evaluate((node) => {
-            const style = getComputedStyle(node);
-            return style.fontFamily;
-        });
-    expect(headingFont).toContain('"Source Serif 4"');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
+        'font-family',
+        /"Source Serif 4"/
+    );
     await expect
         .poll(() =>
             page.evaluate(() =>

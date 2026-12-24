@@ -1,4 +1,4 @@
-import { PageIntro, PageSeo } from '@components/Editorial';
+import { LedgerIndex, PageIntro, PageSeo } from '@components/Editorial';
 import ArticleList from '@components/ArticleList';
 import { fetchBlogPostsWithReadingTime } from '../../services/notion';
 import { BlogPost } from '../../types/notion';
@@ -52,9 +52,10 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
             />
             <div className="page-container">
                 <PageIntro label="Writing" title="Working notes.">
-                    Notes on React and Next.js, AI-assisted development,
-                    performance, and software architecture. I write about the
-                    tools and engineering decisions behind the work.{' '}
+                    This is where I write down what I wish I’d known before I
+                    started: where React and Next.js trip me up, what I check
+                    when AI writes code, and what actually makes software
+                    faster.{' '}
                     {/* RSS is an XML document and needs a full navigation. */}
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a className="writing-rss" href="/feed.xml">
@@ -73,7 +74,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                                 </a>
                             ))}
                         </nav>
-                        {sections.map((topic) => (
+                        {sections.map((topic, index) => (
                             <section
                                 key={topic.id}
                                 id={topic.id}
@@ -81,6 +82,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
                                 aria-labelledby={`${topic.id}-title`}
                             >
                                 <header>
+                                    <LedgerIndex>0{index + 1}</LedgerIndex>
                                     <h2 id={`${topic.id}-title`}>
                                         {topic.title}
                                     </h2>

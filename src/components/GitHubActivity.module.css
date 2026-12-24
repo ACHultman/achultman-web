@@ -51,8 +51,10 @@
     margin-block: 24px 36px;
 }
 .stats > div {
-    border-left: 2px solid var(--site-rule);
-    padding-left: 24px;
+    border: 1px solid var(--site-rule);
+    border-left: 2px solid var(--site-seal);
+    background: var(--site-sheet);
+    padding: 16px 24px;
     min-width: 0;
 }
 .stats dt {

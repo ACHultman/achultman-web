@@ -101,7 +101,10 @@ export default function Navbar() {
                     aria-label="Adam Hultman home"
                 >
                     <LogoMark />
-                    <span className="wordmark-text">Adam Hultman</span>
+                    <span className="wordmark-text">
+                        Adam Hultman
+                        <span className="wordmark-caption">Vancouver, BC</span>
+                    </span>
                 </Link>
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {navLinks(false)}

@@ -226,6 +226,8 @@ test('article ISR keeps failures distinct from genuine 404s and legacy redirects
         '../../components/BlogPostingJsonLd': {},
         '../../components/BreadcrumbJsonLd': {},
         '../../components/ArticleList': {},
+        '../../components/SignatureMark': {},
+        '../../components/InkRule': {},
         '../../components/Editorial': {},
         '../../services/notion': {
             fetchNotions: async () => {

@@ -19,6 +19,17 @@
     /* Keeps the words in open sky when text is enlarged. */
     padding-bottom: max(280px, 48svh);
 }
+.stamp {
+    width: fit-content;
+    color: var(--site-seal);
+    border-bottom: 1px solid currentColor;
+    margin-bottom: 16px;
+    padding-bottom: 4px;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 0.9375rem;
+    font-style: italic;
+    letter-spacing: 0.035em;
+}
 
 .name {
     font-family: var(--font-editorial), Georgia, serif;
@@ -29,11 +40,12 @@
 }
 
 .statement {
-    max-width: 30ch;
+    max-width: 35ch;
     margin-top: 24px;
     color: var(--site-muted);
-    font-size: 1.25rem;
-    line-height: 1.55;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.4375rem;
+    line-height: 1.4;
 }
 
 .actions {
@@ -47,15 +59,31 @@
     min-height: 48px;
 }
 
-.section {
-    padding-top: clamp(80px, 12vw, 160px);
+.ledger {
+    padding-top: clamp(40px, 7vw, 100px);
 }
-
-.section h2:where(:not(.chakra-heading)):global(.eyebrow) {
-    font-size: 0.875rem;
-    letter-spacing: 0;
-    font-weight: 500;
-    margin-bottom: 20px;
+.section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 24px clamp(36px, 8vw, 112px);
+    padding-block: clamp(36px, 7vw, 80px);
+    border-bottom: 1px solid var(--site-rule);
+}
+.section:last-child {
+    border-bottom: 0;
+    padding-bottom: 24px;
+}
+.section header h2 {
+    margin-block: 8px;
+}
+.note .letter {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    line-height: 1.45;
+}
+.letter svg {
+    margin-top: 20px;
 }
 
 .index li {
@@ -89,22 +117,24 @@
     color: var(--site-muted);
 }
 
-.writingHead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 32px;
-    margin-bottom: 8px;
+.writingHead .actions {
+    margin-block: 8px 12px;
+}
+.section :global(.article-row) {
+    grid-template-columns: minmax(0, 1fr) 35px;
+    gap: 12px;
+}
+.section :global(.article-row) > div {
+    grid-column: 1 / -1;
+}
+.section :global(.article-arrow) {
+    grid-row: 1;
+    grid-column: 2;
 }
 
 .topics {
     color: var(--site-muted);
     font-size: 0.875rem;
-}
-
-.writing {
-    padding-bottom: clamp(40px, 8vw, 112px);
 }
 
 @media (max-width: 767px) {
@@ -113,10 +143,11 @@
     }
 
     .statement {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
     }
 
-    .index li {
+    .index li,
+    .section {
         grid-template-columns: minmax(0, 1fr);
     }
 }
