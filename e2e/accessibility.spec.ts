@@ -21,6 +21,10 @@ const routes = [
     '/privacy',
     '/workflow-automation-roi-calculator',
     '/404',
+    '/guides',
+    ...readdirSync('src/data/guides')
+        .filter((name) => name !== 'index.ts' && name !== 'types.ts')
+        .map((name) => `/guides/${name.replace('.ts', '')}`),
     '/tools',
     ...readdirSync('src/pages/tools')
         .filter((name) => name !== 'index.tsx')
@@ -155,6 +159,9 @@ for (const mode of ['light', 'dark']) {
         '/blog',
         '/blog/ai-assisted-development-at-kopperfield',
         '/tools',
+        '/guides',
+        '/guides/skills-and-hooks',
+        '/guides/quality-gates',
     ]) {
         test(`${mode}: mobile ${route} remains accessible`, async ({
             page,

@@ -9,6 +9,7 @@ import { LogoMark } from '../Logo';
 const links = [
     { name: 'Work', href: '/work' },
     { name: 'Writing', href: '/blog' },
+    { name: 'Guides', href: '/guides' },
     { name: 'Tools', href: '/tools' },
     { name: 'About', href: '/about' },
 ];

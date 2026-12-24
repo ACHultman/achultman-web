@@ -29,6 +29,7 @@ module.exports = {
             'privacy',
             'about',
             'blog',
+            'guides',
             'books',
             'bookmarks',
         ].map((path) => `${baseUrl}/${path}`),

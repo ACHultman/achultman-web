@@ -24,6 +24,8 @@ module.exports = {
                     'work',
                     'contact',
                     'tools',
+                    'guides',
+                    'guides/skills-and-hooks',
                     'workflow-automation-roi-calculator',
                     'about',
                     'blog',
