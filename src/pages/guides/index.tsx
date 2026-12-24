@@ -35,10 +35,9 @@ export default function Guides() {
                                 </h2>
                                 <p>{guide.description}</p>
                             </div>
-                            <FiArrowRight
-                                className="article-arrow"
-                                aria-hidden="true"
-                            />
+                            <span className="article-arrow" aria-hidden="true">
+                                <FiArrowRight />
+                            </span>
                         </article>
                     ))}
                 </div>

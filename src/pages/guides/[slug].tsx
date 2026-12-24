@@ -6,7 +6,7 @@ import type {
 import Link from 'next/link';
 import { FiArrowLeft } from 'react-icons/fi';
 
-import { PageSeo, TextLink } from '@components/Editorial';
+import { EditorialMasthead, PageSeo, TextLink } from '@components/Editorial';
 import GuideContent from '@components/GuideContent';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import { guides, type Guide } from '../../data/guides';
@@ -56,7 +56,7 @@ export default function GuidePage({
                 ]}
             />
             <article className="reading-article page-container">
-                <header className="article-intro">
+                <EditorialMasthead className="article-intro">
                     <Link href="/guides" className="article-back">
                         <FiArrowLeft aria-hidden="true" /> All guides
                     </Link>
@@ -77,7 +77,7 @@ export default function GuidePage({
                             </time>
                         </span>
                     </div>
-                </header>
+                </EditorialMasthead>
                 <nav className="guide-contents" aria-label="On this page">
                     <p className="eyebrow">On this page</p>
                     <ol>

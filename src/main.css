@@ -2101,7 +2101,6 @@ a {
 .site-shell .guide-body h2 {
     margin-bottom: 20px;
     font-size: 1.875rem;
-    font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.035em;
 }
@@ -2135,6 +2134,8 @@ a {
     overflow-wrap: break-word;
 }
 .guide-body .article-table :is(th, td) {
+    padding-inline: 0 1rem;
+    border-width: 0 0 1px;
     vertical-align: top;
 }
 .guide-body .article-table th {
@@ -2168,6 +2169,6 @@ a {
         font-size: 0.8125rem;
     }
     .guide-body .article-table :is(th, td) {
-        padding: 0.5rem;
+        padding: 0.5rem 0.75rem 0.5rem 0;
     }
 }
