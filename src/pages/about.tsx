@@ -1,5 +1,4 @@
-import { PageSeo, TextLink } from '@components/Editorial';
-import { editorialFont } from '../styles/editorialFont';
+import { PageIntro, PageSeo, TextLink } from '@components/Editorial';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
@@ -30,13 +29,8 @@ export default function About({ activity }: { activity: Activity | null }) {
                 path="/about"
                 description="Adam Hultman is a Vancouver software engineer responsible for engineering operations and product delivery at Kopperfield, with independent work in AI and audio."
             />
-            <div
-                className={`page-container about-page ${editorialFont.variable}`}
-            >
-                <header className="page-intro">
-                    <p className="eyebrow">About</p>
-                    <h1 className="editorial-title">A bit about me.</h1>
-                </header>
+            <div className="page-container about-page">
+                <PageIntro label="About" title="A bit about me." />
                 <section className="about-row" aria-label="Background">
                     <Image
                         className="about-portrait"

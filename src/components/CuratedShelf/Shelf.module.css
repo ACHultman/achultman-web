@@ -2,26 +2,6 @@
     padding-bottom: clamp(3.5rem, 8vw, 6rem);
 }
 
-.hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin-block: clamp(1.5rem, 4vw, 3.5rem) 1.5rem;
-    padding: clamp(1.5rem, 5vw, 4rem);
-    border-radius: 0.75rem;
-    background: #20362e;
-    color: #f5f4ef;
-}
-
-.hero.web {
-    background: #26364a;
-}
-
-.hero > div:first-child {
-    position: relative;
-    z-index: 1;
-}
-
 .kicker {
     font-size: 0.75rem;
     font-weight: 650;
@@ -29,116 +9,8 @@
     text-transform: uppercase;
 }
 
-.hero .kicker {
-    color: #d3dfa9;
-}
-
-.hero.web .kicker {
-    color: #c7d9f3;
-}
-
-.hero h1 {
-    margin-block: 0.25rem 0.6rem;
-    font-family: Georgia, serif;
-    font-size: clamp(2.75rem, 7vw, 5.5rem);
-    font-weight: 400;
-    letter-spacing: -0.065em;
-    line-height: 1;
-    overflow-wrap: anywhere;
-}
-
-.intro {
-    max-width: 30ch;
-    font-size: clamp(1rem, 2vw, 1.23rem);
-}
-
 .sibling {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    margin-top: 0.6rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.24em;
-}
-
-.hero .sibling:focus-visible {
-    outline-color: #f5f4ef;
-}
-
-.illustration {
-    position: absolute;
-    inset: auto 5% 0 auto;
-    display: flex;
-    align-items: end;
-    gap: 0.75rem;
-    width: 29%;
-    height: 77%;
-    pointer-events: none;
-}
-
-.reading .illustration span {
-    width: 26%;
-    height: 100%;
-    border: 1px solid #d3dfa9;
-    border-block: 0;
-    border-radius: 0.6rem 0.6rem 0 0;
-    background: repeating-linear-gradient(
-        to bottom,
-        #ffffff12 0 2px,
-        transparent 2px 1.1rem
-    );
-    opacity: 0.65;
-}
-
-.reading .illustration span:nth-child(2) {
-    height: 85%;
-    background-color: #b2bc6c49;
-}
-
-.reading .illustration span:nth-child(3) {
-    height: 93%;
-    transform: rotate(-13deg);
-    transform-origin: bottom left;
-    background-color: #9dbc9e37;
-}
-
-.web .illustration {
-    display: grid;
-    inset-inline-end: 7%;
-}
-
-.web .illustration span {
-    grid-area: 1 / 1;
-    align-self: end;
-    width: 82%;
-    height: 83%;
-    border: 1px solid #c7d9f3;
-    border-radius: 0.75rem 0.75rem 0 0;
-    transform: translate(20%, 0);
-    background:
-        linear-gradient(#c7d9f34a 1.05rem, transparent 1.05rem), #2f4057;
-    opacity: 0.75;
-}
-
-.web .illustration span:nth-child(2) {
-    height: 92%;
-    transform: translate(10%, 0);
-}
-
-.web .illustration span:nth-child(3) {
-    height: 100%;
-    transform: none;
-    background:
-        linear-gradient(#c7d9f34a 1.05rem, transparent 1.05rem),
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0 1.6rem,
-            #c7d9f332 1.6rem calc(1.6rem + 1px)
-        ),
-        #354864;
+    margin-top: 0.8rem;
 }
 
 .controls {
@@ -147,9 +19,7 @@
     gap: 0.85rem 1.25rem;
     align-items: end;
     padding: clamp(1rem, 3vw, 1.65rem);
-    border: 1px solid var(--site-rule);
-    border-radius: 0.65rem;
-    background: color-mix(in srgb, var(--site-accent) 5%, var(--site-bg));
+    border-block: 1px solid var(--site-rule);
 }
 
 .fields {
@@ -255,7 +125,6 @@
 }
 
 .resultsHeader h2 {
-    font-family: Georgia, serif;
     font-size: clamp(1.7rem, 3vw, 2.45rem);
     letter-spacing: -0.035em;
     line-height: 1.13;
@@ -296,8 +165,7 @@
 .card {
     height: 100%;
     border: 1px solid var(--site-rule);
-    border-radius: 0.6rem;
-    background: color-mix(in srgb, var(--site-ink) 2%, var(--site-bg));
+    border-radius: 0.25rem;
 }
 
 .cardCopy {
@@ -310,8 +178,9 @@
 
 .cardCopy h3,
 .empty h3 {
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-    font-weight: 650;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    font-weight: 400;
     line-height: 1.35;
 }
 
@@ -440,18 +309,6 @@
 }
 
 @media (max-width: 600px) {
-    .hero {
-        padding-inline: clamp(1rem, 5vw, 4rem);
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .illustration {
-        opacity: 0.25;
-    }
-
     .controls {
         grid-template-columns: 1fr;
         align-items: start;

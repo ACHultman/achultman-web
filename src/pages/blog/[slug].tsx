@@ -7,6 +7,7 @@ import RenderBlocks from '../../components/RenderBlocks';
 import BlogPostingJsonLd from '../../components/BlogPostingJsonLd';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import ArticleList from '../../components/ArticleList';
+import { EditorialMasthead } from '../../components/Editorial';
 import { fetchNotion, fetchNotions } from '../../services/notion';
 import {
     BlogPost as BlogPostType,
@@ -57,7 +58,7 @@ function BlogPost({
             {jsonLd && <BlogPostingJsonLd {...jsonLd} />}
             <BreadcrumbJsonLd items={breadcrumb} />
             <article className="reading-article page-container">
-                <header className="article-intro">
+                <EditorialMasthead className="article-intro">
                     <Link href="/blog" className="article-back">
                         <FiArrowLeft aria-hidden="true" /> All writing
                     </Link>
@@ -77,7 +78,7 @@ function BlogPost({
                         </time>
                         <span>{readingTime} min read</span>
                     </div>
-                </header>
+                </EditorialMasthead>
                 <div className="article-body">
                     {/* The Notion client and renderer expose different block types. */}
                     <RenderBlocks blocks={blocks.results} />

@@ -167,6 +167,65 @@ test('printing a dark-mode resume uses legible paper colors', async ({
         'rgb(255, 255, 255)'
     );
     await expect(page.locator('.resume-toolbar')).toBeHidden();
+    await expect(page.locator('.horizon-motif')).toBeHidden();
+});
+
+test('inner masthead artwork stays clear of the copy as it reflows', async ({
+    page,
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'light')
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/work');
+
+    const masthead = page.locator('.editorial-masthead');
+    const title = masthead.getByRole('heading', { level: 1 });
+    const art = masthead.locator('.horizon-motif');
+    const copy = masthead.locator('.masthead-copy');
+    await expect(title).toHaveText('Selected work.');
+    await expect(title).toHaveCSS('font-family', /Source[ _]Serif[ _]4/);
+    await expect(art).toHaveAttribute('aria-hidden', 'true');
+    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(217, 85, 59)');
+
+    for (const [width, fontSize] of [
+        [1280, '100%'],
+        [640, '200%'],
+        [390, '100%'],
+    ] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate((size) => {
+            document.documentElement.style.fontSize = size;
+        }, fontSize);
+        const artwork = (await art.boundingBox())!;
+        const text = (await copy.boundingBox())!;
+        if (width === 1280) {
+            expect(artwork.x).toBeGreaterThanOrEqual(text.x + text.width);
+        } else {
+            expect(artwork.y).toBeGreaterThanOrEqual(text.y + text.height);
+        }
+    }
+});
+
+test('the missing-page fallback uses the dark masthead palette', async ({
+    page,
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'dark')
+    );
+    const response = await page.goto('/editorial-test-missing-page');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'This page isn’t here.'
+    );
+    await expect(page.locator('.horizon-motif circle')).toHaveCSS(
+        'fill',
+        'rgb(233, 220, 180)'
+    );
+    await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute(
+        'href',
+        '/'
+    );
 });
 
 test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
@@ -187,6 +246,7 @@ test('the home painting is decorative, still for reduced motion, and follows app
         "frame-src 'none'"
     );
     const canvas = page.locator('main canvas');
+    await expect(page.locator('.horizon-motif')).toHaveCount(0);
     await expect(canvas).toHaveAttribute('aria-hidden', 'true');
     const paint = () =>
         canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());

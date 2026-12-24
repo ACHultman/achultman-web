@@ -1,4 +1,4 @@
-import { PageSeo } from '@components/Editorial';
+import { PageSeo, ToolIntro } from '@components/Editorial';
 import { toolPages } from '../../data/toolPages';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import {
@@ -13,7 +13,6 @@ import {
     SlideFade,
     Divider,
     Flex,
-    IconButton,
     Button,
     SimpleGrid,
     Tooltip,
@@ -24,10 +23,7 @@ import {
     Th,
     Td,
 } from '@chakra-ui/react';
-import { ArrowBackIcon } from '@chakra-ui/icons';
-import NextLink from 'next/link';
 import { motion } from 'framer-motion';
-import Paragraph from '@components/Paragraph';
 import {
     ALGORITHMS,
     ALGORITHM_COMPLEXITY,
@@ -410,40 +406,13 @@ export default function SortArenaPage() {
             <PageSeo {...toolPages.sorting} />
             <SlideFade in offsetY={20}>
                 <VStack spacing={6} align="stretch">
-                    {/* Header */}
-                    <HStack spacing={4}>
-                        <IconButton
-                            as={NextLink}
-                            href="/tools"
-                            minH="44px"
-                            minW="44px"
-                            aria-label="Go back"
-                            icon={<ArrowBackIcon />}
-                            variant="ghost"
-                            size="sm"
-                        />
-                        <Badge
-                            colorScheme="pink"
-                            fontSize="sm"
-                            px={2}
-                            py={1}
-                            borderRadius="md"
-                        >
-                            CS Fundamentals
-                        </Badge>
-                    </HStack>
-
-                    <Box>
-                        <Heading as="h1" size="xl" mb={2}>
-                            {'Sorting algorithms'}
-                        </Heading>
-                        <Paragraph>
-                            Race sorting algorithms head-to-head. Watch every
-                            comparison and swap in real time.
-                        </Paragraph>
-                    </Box>
-
-                    <Divider />
+                    <ToolIntro
+                        label="CS Fundamentals"
+                        title="Sorting algorithms"
+                    >
+                        Race sorting algorithms head-to-head. Watch every
+                        comparison and swap in real time.
+                    </ToolIntro>
 
                     {/* Controls */}
                     <Box

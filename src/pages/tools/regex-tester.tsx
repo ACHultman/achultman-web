@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { PageIntro, PageSeo, TextLink } from '@components/Editorial';
+import { PageSeo, TextLink, ToolIntro } from '@components/Editorial';
 import { toolPages } from '../../data/toolPages';
 import { MAX_PATTERN, MAX_TEXT, type RegexResult } from '../../lib/tools/regex';
 
@@ -70,11 +70,11 @@ export default function RegexTester() {
         <>
             <PageSeo {...toolPages['regex-tester']} />
             <div className="page-container regex-tool">
-                <PageIntro label="Tools" title="Regex tester.">
+                <ToolIntro label="Text" title="Regex tester.">
                     Uses your browser’s JavaScript regex engine. Patterns run in
                     a separate worker with a one-second time limit. Your text
                     stays in your browser.
-                </PageIntro>
+                </ToolIntro>
                 <form onSubmit={run} className="regex-form">
                     <label htmlFor="regex-pattern">Pattern</label>
                     <input

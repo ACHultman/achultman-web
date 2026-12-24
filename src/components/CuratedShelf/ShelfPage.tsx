@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { EditorialMasthead, TextLink } from '../Editorial';
 import styles from './Shelf.module.css';
 
 export default function ShelfPage({
@@ -12,35 +12,21 @@ export default function ShelfPage({
     const books = kind === 'books';
     return (
         <div className={`page-container ${styles.page}`}>
-            <header
-                className={`${styles.hero} ${books ? styles.reading : styles.web}`}
-            >
-                <div>
-                    <p className={styles.kicker}>
-                        The reference desk <span aria-hidden="true">/</span>{' '}
-                        {books ? '01' : '02'}
-                    </p>
-                    <h1>{books ? 'Books' : 'Bookmarks'}</h1>
-                    <p className={styles.intro}>
-                        {books
-                            ? 'A shelf of favorites on software, technology, and building things.'
-                            : 'Articles, tools, and corners of the internet worth finding twice.'}
-                    </p>
-                    <Link
-                        href={books ? '/bookmarks' : '/books'}
-                        className={styles.sibling}
-                        prefetch={false}
-                    >
-                        {books ? 'Browse bookmarks' : 'Browse books'}{' '}
-                        <span aria-hidden="true">→</span>
-                    </Link>
-                </div>
-                <div className={styles.illustration} aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                </div>
-            </header>
+            <EditorialMasthead>
+                <p className="eyebrow">The reference desk</p>
+                <h1>{books ? 'Books' : 'Bookmarks'}</h1>
+                <p className="intro-copy">
+                    {books
+                        ? 'A shelf of favorites on software, technology, and building things.'
+                        : 'Articles, tools, and corners of the internet worth finding twice.'}
+                </p>
+                <TextLink
+                    className={styles.sibling}
+                    href={books ? '/bookmarks' : '/books'}
+                >
+                    {books ? 'Browse bookmarks' : 'Browse books'}
+                </TextLink>
+            </EditorialMasthead>
             {children}
         </div>
     );
