@@ -44,6 +44,7 @@
     font-weight: 400;
     letter-spacing: -0.065em;
     line-height: 1;
+    overflow-wrap: anywhere;
 }
 
 .intro {
@@ -439,6 +440,14 @@
 }
 
 @media (max-width: 600px) {
+    .hero {
+        padding-inline: clamp(1rem, 5vw, 4rem);
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
     .illustration {
         opacity: 0.25;
     }

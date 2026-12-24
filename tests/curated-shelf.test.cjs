@@ -94,3 +94,11 @@ test('a www search term matches a bookmark indexed without www', () => {
     );
     assert.equal(filterShelf([entry], 'www.', '').length, 0);
 });
+
+test('a partial hostname search still matches with a www prefix', () => {
+    const entry = shelfEntry('article', ['boringtechnology.club'], []);
+    assert.equal(
+        filterShelf([entry], 'www.boringtechnology', '')[0]?.item,
+        'article'
+    );
+});
