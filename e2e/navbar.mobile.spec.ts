@@ -47,3 +47,14 @@ test('reading collections are reachable through the mobile menu', async ({
         await page.goBack();
     }
 });
+
+test('Guides open from the mobile menu', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open menu', exact: true }).tap();
+    await page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Guides', exact: true })
+        .tap();
+    await expect(page).toHaveURL('/guides');
+    await expect(page.locator('#mobile-navigation')).toHaveCount(0);
+});
