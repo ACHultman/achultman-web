@@ -1,3 +1,4 @@
+import { useMemo, useRef } from 'react';
 import { GetStaticPropsContext } from 'next';
 import { NextSeo, NextSeoProps } from 'next-seo';
 import Link from 'next/link';
@@ -7,9 +8,14 @@ import RenderBlocks from '../../components/RenderBlocks';
 import BlogPostingJsonLd from '../../components/BlogPostingJsonLd';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import ArticleList from '../../components/ArticleList';
+import ArticleReadingProgress from '../../components/ArticleReadingProgress';
+import ArticleToc from '../../components/ArticleToc';
 import SignatureMark from '../../components/SignatureMark';
 import InkRule from '../../components/InkRule';
 import { EditorialMasthead } from '../../components/Editorial';
+import WritingCopyButton from '../../components/WritingCopyButton';
+import WritingTags from '../../components/WritingTags';
+import styles from '../../components/Writing.module.css';
 import { fetchNotion, fetchNotions } from '../../services/notion';
 import {
     BlogPost as BlogPostType,
@@ -20,6 +26,7 @@ import { getBaseUrl } from '../../utils/baseUrl';
 import { formatNotionDate } from '../../utils/date';
 import { isNotionId } from '../../utils/slug';
 import { getRelatedPosts } from '../../utils/relatedPosts';
+import { getArticleToc } from '../../utils/articleToc';
 
 interface BlogPostingJsonLdData {
     headline: string;
@@ -53,19 +60,29 @@ function BlogPost({
     relatedPosts,
 }: Props) {
     const { page, blocks } = post;
+    const body = useRef<HTMLDivElement>(null);
+    const { headings, byBlockId } = useMemo(
+        () => getArticleToc(blocks.results),
+        [blocks.results]
+    );
 
     return (
         <>
             <NextSeo {...seo} />
             {jsonLd && <BlogPostingJsonLd {...jsonLd} />}
             <BreadcrumbJsonLd items={breadcrumb} />
-            <article className="reading-article page-container">
-                <EditorialMasthead className="article-intro">
+            <ArticleReadingProgress key={page.slug} body={body} />
+            <article
+                className={`reading-article page-container ${styles.reader}${headings.length >= 2 ? ` ${styles.readerWithToc}` : ''}`}
+            >
+                <EditorialMasthead
+                    className={`article-intro ${styles.readingColumn}`}
+                >
                     <Link href="/blog" className="article-back">
                         <FiArrowLeft aria-hidden="true" /> All writing
                     </Link>
                     <h1>{page.title}</h1>
-                    <div className="article-meta">
+                    <div className={`article-meta ${styles.introMeta}`}>
                         <Link href="/about" rel="author">
                             Adam Hultman
                         </Link>
@@ -79,33 +96,53 @@ function BlogPost({
                                 : 'Unpublished'}
                         </time>
                         <span>{readingTime} min read</span>
+                        <WritingCopyButton
+                            key={jsonLd.url}
+                            text={jsonLd.url}
+                            label="Copy link"
+                            idle="Copy link"
+                            error="Could not copy link"
+                        />
                     </div>
+                    <WritingTags tags={page.tags} />
                 </EditorialMasthead>
-                <div className="article-body">
-                    {/* The Notion client and renderer expose different block types. */}
-                    <RenderBlocks blocks={blocks.results} />
-                    <div className="personal-signoff article-signoff">
-                        <InkRule />
-                        <p>
-                            Thanks for reading. If I missed something or you’ve
-                            tried it another way,{' '}
-                            <Link href="/contact">write me a note</Link>.
-                        </p>
-                        <SignatureMark />
+                <div className={styles.readingLayout}>
+                    <ArticleToc headings={headings} body={body} />
+                    <div className="article-body" ref={body}>
+                        <RenderBlocks
+                            key={page.slug}
+                            blocks={blocks.results}
+                            headings={byBlockId}
+                        />
+                        <div className="personal-signoff article-signoff">
+                            <InkRule />
+                            <p>
+                                Thanks for reading. If I missed something or
+                                you’ve tried it another way,{' '}
+                                <Link href="/contact">write me a note</Link>.
+                            </p>
+                            <SignatureMark />
+                        </div>
                     </div>
                 </div>
                 {relatedPosts.length > 0 && (
                     <section
-                        className="article-related"
+                        className={`article-related ${styles.readingColumn}`}
                         aria-labelledby="related-title"
                     >
                         <h2 id="related-title">More writing</h2>
-                        <ArticleList posts={relatedPosts} headingLevel={3} />
+                        <ArticleList
+                            posts={relatedPosts}
+                            headingLevel={3}
+                            showMeta
+                        />
                     </section>
                 )}
-                <Link href="/blog" className="article-back">
-                    <FiArrowLeft aria-hidden="true" /> All writing
-                </Link>
+                <div className={styles.readingColumn}>
+                    <Link href="/blog" className="article-back">
+                        <FiArrowLeft aria-hidden="true" /> All writing
+                    </Link>
+                </div>
             </article>
         </>
     );
