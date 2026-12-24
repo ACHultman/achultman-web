@@ -21,12 +21,27 @@ const noise = (x: number) => {
 const fractal = (x: number) =>
     noise(x) * 0.62 + noise(x * 2.3) * 0.26 + noise(x * 5.7) * 0.12;
 
-const layers = 6;
-const contours = 30;
+export const layers = 6;
+export const contours = 30;
 
-// A sun behind engraved ridgelines, ordered far to near so it can be painted
-// stroke by stroke. The same size always yields the same picture, which slides
-// down when words reach into the sun.
+export function ridgeForLayer(
+    xs: number[],
+    width: number,
+    height: number,
+    layer: number
+) {
+    const depth = layer / (layers - 1);
+    const base = height * (0.66 + depth * 0.26);
+    const spread = Math.max(width, 900);
+    const ridge = xs.map((x) => {
+        const peak = fractal((x / spread) * (3.4 + layer * 0.5) + layer * 19);
+        return base - (peak - 0.3) * height * (0.27 - depth * 0.1);
+    });
+    return { depth, base, ridge };
+}
+
+// The same size always yields the same picture, which slides down when words
+// reach into the sun.
 export function landscapeStrokes(
     width: number,
     height: number,
@@ -55,17 +70,9 @@ export function landscapeStrokes(
     ];
     const xs: number[] = [];
     for (let x = 0; x < width + 4; x += 4) xs.push(x);
-    const spread = Math.max(width, 900);
 
     for (let layer = 0; layer < layers; layer++) {
-        const depth = layer / (layers - 1);
-        const base = height * (0.66 + depth * 0.26);
-        const ridge = xs.map((x) => {
-            const peak = fractal(
-                (x / spread) * (3.4 + layer * 0.5) + layer * 19
-            );
-            return base - (peak - 0.3) * height * (0.27 - depth * 0.1);
-        });
+        const { depth, base, ridge } = ridgeForLayer(xs, width, height, layer);
         const trace = (context: CanvasRenderingContext2D, ys: number[]) => {
             context.beginPath();
             ys.forEach((y, i) => context.lineTo(xs[i]!, y));

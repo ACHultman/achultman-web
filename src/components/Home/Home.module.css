@@ -1,5 +1,6 @@
 .hero {
     --art-sky: var(--site-bg);
+    --landscape-space: max(280px, 48svh);
     position: relative;
     display: flex;
     min-height: max(600px, calc(100svh - 80px));
@@ -13,11 +14,33 @@
     mask-image: linear-gradient(#000 82%, transparent);
 }
 
+.landscapePreview {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--landscape-space);
+    pointer-events: none;
+}
+
+.landscapePreview:has(+ canvas[data-painted]) {
+    visibility: hidden;
+}
+
+.previewSun {
+    position: absolute;
+    left: 72%;
+    top: 30%;
+    width: min(40vw, calc(var(--landscape-space) * 0.55));
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--art-sun);
+}
+
 .intro {
     position: relative;
     padding-top: clamp(24px, 6vh, 72px);
     /* Keeps the words in open sky when text is enlarged. */
-    padding-bottom: max(280px, 48svh);
+    padding-bottom: var(--landscape-space);
 }
 .stamp {
     width: fit-content;
@@ -87,14 +110,14 @@
     border-top: 1px solid var(--site-rule);
 }
 
-.index a {
+.index li a {
     justify-self: start;
     font-family: var(--font-editorial), Georgia, serif;
     font-size: clamp(1.875rem, 4vw, 3rem);
     line-height: 1.15;
 }
 
-.index a::after {
+.index li a::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -110,6 +133,11 @@
 
 .writingHead .actions {
     margin-block: 8px 12px;
+}
+.ledgerNote {
+    margin-top: 12px;
+    color: var(--site-muted);
+    font-size: 0.9375rem;
 }
 .section :global(.article-row) {
     grid-template-columns: minmax(0, 1fr) 35px;
@@ -148,7 +176,8 @@
         min-height: 0;
     }
 
-    .landscape {
+    .landscape,
+    .landscapePreview {
         display: none;
     }
 

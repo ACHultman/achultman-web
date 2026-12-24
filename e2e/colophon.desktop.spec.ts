@@ -58,6 +58,9 @@ test('the home ledger links to the guides and keeps chapter order', async ({
     await page.goto('/');
     const main = page.getByRole('main');
     await expect(main.locator('.ledger-index')).toHaveText(['01', '02', '03']);
+    await expect(
+        main.getByRole('link', { name: 'consulting', exact: true })
+    ).toHaveAttribute('href', '/consulting');
     const grain = () =>
         page.locator('.site-shell').evaluate((shell) => {
             const style = getComputedStyle(shell, '::before');
@@ -70,6 +73,8 @@ test('the home ledger links to the guides and keeps chapter order', async ({
     await page.emulateMedia({ media: 'print' });
     expect((await grain()).display).toBe('none');
     await page.emulateMedia({ media: 'screen' });
-    await main.getByRole('link', { name: 'Read the guides' }).click();
+    await main
+        .getByRole('link', { name: 'guides on building with AI agents' })
+        .click();
     await expect(page).toHaveURL('/guides');
 });
