@@ -28,7 +28,8 @@ Use `accessible.gray`, `accessible.green`, and the other semantic foreground tok
 ## Architecture
 
 - Pages: home, work, about, contact, résumé, writing (`blog/[slug].tsx`), guides (`guides/[slug].tsx`, content in `src/data/guides/`), books, bookmarks, privacy, calculator, and interactive tools.
-- Public APIs: `/api/v1/blog`, `/api/v1/post/[id]`, `/api/v1/contact`. There is no chat API or AI integration.
+- Public APIs: `/api/v1/blog`, `/api/v1/post/[id]`, `/api/v1/contact`, and the read-only MCP endpoint `/api/mcp`. There is no chat API and no server-side model call.
+- `src/lib/mcp/`: the MCP server (`@modelcontextprotocol/server`, stateless Streamable HTTP). Tools read `src/data/` and the published-only Notion service; `catalog.ts` feeds both the server and the `/mcp` page. Do not add tools that write, send, call a model, or read anything the site does not already publish. `tests/mcp.test.cjs` drives it with a real client, including the draft-leak cases.
 - `src/services/notion.ts`: configured databases and data-source discovery, publication/membership checks, pagination, bounded nested blocks, and hourly ISR through page callers.
 - `src/data/published-writing/`: public article snapshots for standalone previews only. Never replace live-query failures with fixtures.
 - `src/components/RenderBlocks/`: explicit escaped React rendering; `src/utils/safeUrl.ts` controls CMS URLs. Do not add raw HTML, Markdown reinterpretation, arbitrary iframes, or server fetches of CMS image URLs.

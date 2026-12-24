@@ -187,3 +187,19 @@ Regression checks cover query preservation, redirect origin safety, service-path
 The current site, downloadable résumé, security contact record, and repository documentation direct visitors to `/contact` instead of publishing the owner's email address. The delivery address is configured only as the server-side `CONTACT_EMAIL` setting; the route does not accept a public-prefixed fallback. Existing SMTP credentials, fixed recipient, rate limiting, and message validation remain in place. Public failure messages retain a retry path without disclosing the address.
 
 Regression checks scan published HTML, embedded page data, browser scripts, tracked text, and résumé link annotations for exposure. API tests use a fake SMTP boundary to check private configuration, delivery acceptance, and error responses. Historical Git commits, downloaded copies, and addresses already collected elsewhere are outside the removal performed here.
+
+## MCP endpoint — December 24, 2026
+
+`/api/mcp` exposes a read-only Model Context Protocol server so MCP clients can read the projects, résumé, guides, and published writing. It adds a public JSON-RPC surface, so its boundaries are recorded here.
+
+- **No new data.** Tools read the modules that render the site and the existing published-only Notion service. An article resolves through the published list before its body is requested; the list is filtered for a publication date a second time in `src/lib/mcp/writing.ts`. Results carry site URLs only: no Notion page IDs, workspace URLs, cover URLs, or signed file URLs. Image blocks become their captions.
+- **No authority.** There is no authentication because there is nothing to authorize: no tool writes, sends mail, calls a model, or fetches a caller-supplied URL. The endpoint reads no cookies and sets none. It answers any CORS origin for that reason, without `Access-Control-Allow-Credentials`.
+- **Bounded input.** Request bodies over 64 KiB receive `413` before parsing. Tool arguments are validated by Zod schemas with length limits and a slug pattern; a call with more than 32 argument elements is refused. Article bodies are cut at 80,000 characters.
+- **Stateless.** Each request gets a fresh server instance. There are no sessions, and `subscriptions/listen` is refused so a function is never held open.
+- **Rate limited, fail closed.** The proxy applies a separate `hultman:mcp` bucket of 60 requests per minute per address. Missing or failing Redis returns `503`, as for the other APIs.
+- **Outages stay visible.** A Notion failure is returned as a tool error. Fixtures are never substituted, and upstream error text is logged, not returned.
+- **Caching.** Published articles are cached in function memory for five minutes. An article unpublished in Notion can remain readable here for that long, which is shorter than the hourly ISR of its page.
+
+Article and guide text reaches the calling model as content. It is the owner's own published writing, but clients should treat it, like any tool result, as data.
+
+`tests/mcp.test.cjs` covers both protocol eras with the SDK's client: discovery, every tool, invalid input, unknown tools and methods, malformed and oversized bodies, the draft and foreign-page cases, outage behavior, the HTTP adapter, and the rate-limit bucket. The production endpoint was not exercised against live Notion or Redis before merge.

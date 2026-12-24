@@ -38,6 +38,7 @@ const STATIC_PATHS: Array<{ path: string; lastmod?: string }> = [
     },
     { path: '/about', lastmod: '2026-10-12' },
     { path: '/privacy', lastmod: '2026-10-12' },
+    { path: '/mcp', lastmod: '2026-12-24' },
     // CMS collections can change when entries are added, edited, or removed.
     // Without a reliable collection modification time, omit this optional field.
     { path: '/blog' },
