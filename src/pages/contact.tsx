@@ -15,8 +15,8 @@ export default function Contact() {
                 <div>
                     <PageIntro label="Contact" title="Write me a note.">
                         Tell me what’s on your mind. It can be about a role, a
-                        project, or something you read here. It goes straight to
-                        my inbox, and I read every message myself.
+                        project, or something you read here. I read every
+                        message myself. No pitch deck required.
                     </PageIntro>
                     <div className="personal-signoff">
                         <p>Thanks for thinking of me.</p>

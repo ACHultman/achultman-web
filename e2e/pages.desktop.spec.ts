@@ -30,7 +30,23 @@ test('homepage presents the new identity and selected writing', async ({
             .allTextContents()
     ).map((value) => JSON.parse(value));
     expect(schemas.some((schema) => schema['@type'] === 'Person')).toBe(true);
+    expect(schemas.find((schema) => schema['@type'] === 'Person')?.image).toBe(
+        'https://hultman.dev/images/adam-real.webp'
+    );
     expect(schemas.some((schema) => schema['@type'] === 'Service')).toBe(false);
+});
+
+test('About displays Adam’s photograph', async ({ page }) => {
+    await page.goto('/about');
+    const portrait = page.getByRole('img', {
+        name: 'Portrait of Adam Hultman',
+    });
+    await expect(portrait).toHaveAttribute('src', /adam-real\.webp/);
+    await expect
+        .poll(() =>
+            portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)
+        )
+        .toBeGreaterThan(0);
 });
 
 test('writing preserves the collection and reports a missing content service honestly', async ({

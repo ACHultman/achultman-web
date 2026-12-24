@@ -19,7 +19,7 @@ const principles = [
     ],
     [
         'Leave the reasoning where someone can find it.',
-        'I want the next person to be able to change the software without having to ask me what I meant.',
+        'I want the next person to know why I did it this way. Sometimes the next person is me, and I won’t remember either.',
     ],
     [
         'Check back after it ships.',
@@ -41,14 +41,14 @@ export default function About({ activity }: { activity: Activity | null }) {
                     <figure className="paper-mat portrait-print">
                         <Image
                             className="about-portrait"
-                            src="/images/adam-waterfront.webp"
+                            src="/images/adam-real.webp"
                             alt="Portrait of Adam Hultman"
                             width={900}
                             height={900}
                             sizes="(max-width: 767px) 160px, 240px"
                         />
                         <figcaption className="folio-note">
-                            By the water in Vancouver
+                            A moment outdoors
                         </figcaption>
                     </figure>
                     <div className="prose">

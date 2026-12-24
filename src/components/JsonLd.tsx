@@ -9,7 +9,7 @@ const personSchema = {
     '@id': `${SITE_URL}/#person`,
     name: 'Adam Hultman',
     url: SITE_URL,
-    image: `${SITE_URL}/images/adam-waterfront.webp`,
+    image: `${SITE_URL}/images/adam-real.webp`,
     jobTitle: 'Software Engineer',
     worksFor: {
         '@type': 'Organization',
