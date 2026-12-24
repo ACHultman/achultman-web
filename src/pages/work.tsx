@@ -8,6 +8,7 @@ import { professionalWork } from '../data/work';
 import ProjectList from '@components/ProjectList';
 import {
     PerformanceFigure,
+    ProjectPreview,
     PublishingFlow,
 } from '@components/PortfolioVisuals';
 
@@ -87,7 +88,9 @@ export default function Work() {
                             property research to creative tools.
                         </p>
                     </div>
-                    <ProjectList />
+                    <ProjectList
+                        renderPreview={(slug) => <ProjectPreview slug={slug} />}
+                    />
                 </section>
                 <section id="this-site" className="work-section">
                     <div className="work-section-title">

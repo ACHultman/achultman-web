@@ -8,6 +8,7 @@ import { ContactClose, TextLink } from '@components/Editorial';
 import { editorialFont } from '../styles/editorialFont';
 import ProjectList from '@components/ProjectList';
 import SortingDemo from '@components/Home/SortingDemo';
+import ProductDemo from '@components/Home/ProductDemo';
 
 export default function Index() {
     return (
@@ -84,10 +85,15 @@ export default function Index() {
                             </h2>
                         </div>
                         <div>
-                            <p>Independent products, taking shape.</p>
+                            <p>
+                                Try three independent products with sample data,
+                                right here.
+                            </p>
                         </div>
                     </div>
-                    <ProjectList />
+                    <ProjectList
+                        renderPreview={(slug) => <ProductDemo slug={slug} />}
+                    />
                 </div>
             </section>
             <section className="page-container">

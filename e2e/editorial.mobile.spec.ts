@@ -1,4 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { tryProductPreviews } from './product-preview-journey';
+
+test('visitors can try all three home product previews on a phone', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await tryProductPreviews(page, true);
+});
 
 test('navigation stays reachable without moving the page and closes on outside tap', async ({
     page,
