@@ -24,7 +24,7 @@ export const projects: Project[] = [
         name: 'Tenurel',
         discipline: 'Property intelligence',
         homeNote:
-            'I’m building a way to make sense of the documents behind a home listing.',
+            'Listing and strata-PDF analysis that pairs deterministic risk scoring and cost calculations with AI summaries and source evidence.',
         status: 'In development',
         description:
             'Making property listings and strata documents easier to investigate, with structured reports, calculations, and evidence behind the findings.',
@@ -69,7 +69,7 @@ export const projects: Project[] = [
         name: 'Parallax Studio',
         discipline: 'AI video & media workflows',
         homeNote:
-            'I’m making it easier to get from a video idea to a clip you can use.',
+            'GPU video generation on Inngest and RunPod, with persisted progress, completion timeouts, failure handling, and usage accounting.',
         status: 'In development',
         description:
             'An AI video studio built around long-running media jobs, with progress tracking, generated assets, and usage accounting.',
@@ -112,7 +112,7 @@ export const projects: Project[] = [
         name: 'Earbud',
         discipline: 'Native audio & DSP',
         homeNote:
-            'I’m exploring what a music session can tell us about listening levels.',
+            'A C++/JUCE audio plugin with A-weighted metering, calibration profiles, and listening-exposure estimates.',
         status: 'Prototype',
         description:
             'A C++ audio plugin exploring calibrated level metering and listening-exposure estimates inside a music-production workflow.',
