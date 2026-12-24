@@ -228,6 +228,7 @@ test('article ISR keeps failures distinct from genuine 404s and legacy redirects
         '../../components/ArticleList': {},
         '../../components/ArticleReadingProgress': {},
         '../../components/ArticleToc': {},
+        '../../components/Editorial': {},
         '../../components/WritingCopyButton': {},
         '../../components/WritingTags': {},
         '../../components/Writing.module.css': {},

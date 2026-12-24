@@ -82,7 +82,81 @@ test('tool controls and bookmark filters work from the keyboard', async ({
     ).toContainText('1 custom points');
 });
 
+test('active product previews remain accessible with reduced motion', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const scan = async () => {
+        const results = await new AxeBuilder({ page })
+            .include('.project-demo')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+        expect(results.violations).toEqual([]);
+    };
+    await page.goto('/work/property-intelligence');
+    const tenurel = page.getByRole('group', { name: 'Tenurel preview' });
+    await tenurel
+        .getByText('Read source evidence', { exact: true })
+        .press('Enter');
+    await expect(
+        tenurel.getByText('Strata council minutes, item 4')
+    ).toBeVisible();
+    await scan();
+    await page.goto('/work/parallax-studio');
+    const parallax = page.getByRole('group', {
+        name: 'Parallax Studio preview',
+    });
+    await parallax
+        .getByRole('button', { name: 'Render sample' })
+        .press('Space');
+    const clip = parallax.getByRole('img', {
+        name: 'Illustrated coast at dusk',
+    });
+    await expect(clip).toBeVisible();
+    await expect(clip.locator('g')).toHaveCSS('animation-name', 'none');
+    await expect(
+        parallax.getByRole('button', { name: 'Play motion' })
+    ).toBeHidden();
+    await scan();
+    await page.goto('/work/earbud');
+    const slider = page.getByRole('slider', { name: 'Sample gain' });
+    await slider.press('ArrowRight');
+    await expect(slider).toHaveAttribute('aria-valuetext', '-9 dB');
+    await scan();
+});
+
 for (const mode of ['light', 'dark']) {
+    for (const route of ['books', 'bookmarks']) {
+        test(`${mode}: ${route} search and reset remain accessible`, async ({
+            page,
+        }) => {
+            await page.addInitScript(
+                (value) => localStorage.setItem('chakra-ui-color-mode', value),
+                mode
+            );
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(`/${route}`);
+            const search = page.getByRole('searchbox', {
+                name: `Search ${route}`,
+            });
+            await search.focus();
+            await page.keyboard.type('n0-matching-shelf-title');
+            await expect(page.getByRole('status')).toHaveText(
+                `0 ${route} found`
+            );
+            const results = await new AxeBuilder({ page })
+                .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+                .analyze();
+            expect(results.violations).toEqual([]);
+            await page
+                .getByRole('button', { name: 'Clear filters' })
+                .press('Enter');
+            await expect(search).toHaveValue('');
+        });
+    }
+
     for (const route of ['compression', 'regex-tester', 'step-sequencer']) {
         test(`${mode}: interactive ${route} states remain accessible`, async ({
             page,

@@ -1,4 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { tryProductPreviews } from './product-preview-journey';
+
+test('visitors can try all three product previews with the keyboard', async ({
+    page,
+}) => {
+    await tryProductPreviews(page);
+});
 
 test('primary navigation and work anchors lead to complete pages', async ({
     page,
@@ -160,4 +167,152 @@ test('printing a dark-mode resume uses legible paper colors', async ({
         'rgb(255, 255, 255)'
     );
     await expect(page.locator('.resume-toolbar')).toBeHidden();
+    await expect(page.locator('.horizon-motif')).toBeHidden();
+});
+
+test('inner masthead artwork stays clear of the copy as it reflows', async ({
+    page,
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'light')
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/work');
+
+    const masthead = page.locator('.editorial-masthead');
+    const title = masthead.getByRole('heading', { level: 1 });
+    const art = masthead.locator('.horizon-motif');
+    const copy = masthead.locator('.masthead-copy');
+    await expect(title).toHaveText('Selected work.');
+    await expect(title).toHaveCSS('font-family', /Source[ _]Serif[ _]4/);
+    await expect(art).toHaveAttribute('aria-hidden', 'true');
+    await expect(art.locator('circle')).toHaveCSS('fill', 'rgb(217, 85, 59)');
+
+    for (const [width, fontSize] of [
+        [1280, '100%'],
+        [640, '200%'],
+        [390, '100%'],
+    ] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate((size) => {
+            document.documentElement.style.fontSize = size;
+        }, fontSize);
+        const artwork = (await art.boundingBox())!;
+        const text = (await copy.boundingBox())!;
+        if (width === 1280) {
+            expect(artwork.x).toBeGreaterThanOrEqual(text.x + text.width);
+        } else {
+            expect(artwork.y).toBeGreaterThanOrEqual(text.y + text.height);
+        }
+    }
+});
+
+test('the missing-page fallback uses the dark masthead palette', async ({
+    page,
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'dark')
+    );
+    const response = await page.goto('/editorial-test-missing-page');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'This page isn’t here.'
+    );
+    await expect(page.locator('.horizon-motif circle')).toHaveCSS(
+        'fill',
+        'rgb(233, 220, 180)'
+    );
+    await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute(
+        'href',
+        '/'
+    );
+});
+
+test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
+    page,
+}) => {
+    const policyViolations: string[] = [];
+    page.on('console', (message) => {
+        if (
+            message.type() === 'error' &&
+            message.text().includes('Content Security Policy')
+        ) {
+            policyViolations.push(message.text());
+        }
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const response = await page.goto('/');
+    expect(response?.headers()['content-security-policy']).toContain(
+        "frame-src 'none'"
+    );
+    const canvas = page.locator('main canvas');
+    await expect(page.locator('.horizon-motif')).toHaveCount(0);
+    await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    const paint = () =>
+        canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+    const blank = await canvas.evaluate((element: HTMLCanvasElement) => {
+        const empty = document.createElement('canvas');
+        empty.width = element.width;
+        empty.height = element.height;
+        return empty.toDataURL();
+    });
+    await expect.poll(paint).not.toBe(blank);
+    const light = await paint();
+    await page.waitForTimeout(300);
+    expect(await paint()).toBe(light);
+    await page
+        .getByRole('button', { name: 'Switch to dark appearance' })
+        .click();
+    await expect.poll(paint).not.toBe(light);
+    await page.emulateMedia({ media: 'print' });
+    await expect(canvas).toBeHidden();
+    expect(policyViolations).toEqual([]);
+});
+
+test('the dark-mode moon never sits behind the home introduction', async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'dark')
+    );
+    const moonPixelsBehindWords = () =>
+        page.locator('main canvas').evaluate((canvas: HTMLCanvasElement) => {
+            const origin = canvas.getBoundingClientRect();
+            const scale = canvas.width / origin.width;
+            const context = canvas.getContext('2d')!;
+            let count = 0;
+            for (const element of document.querySelectorAll(
+                'main header :is(h1, p, a)'
+            )) {
+                const box = element.getBoundingClientRect();
+                const { data } = context.getImageData(
+                    (box.left - origin.left) * scale,
+                    (box.top - origin.top) * scale,
+                    box.width * scale,
+                    box.height * scale
+                );
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data.slice(i, i + 3).join() === '233,220,180') count++;
+                }
+            }
+            return count;
+        });
+    for (const [width, height] of [
+        [1440, 900],
+        [1440, 500],
+        [390, 600],
+        [320, 568],
+    ] as const) {
+        for (const fontSize of ['100%', '200%']) {
+            await page.setViewportSize({ width, height });
+            await page.goto('/');
+            await page.evaluate((size) => {
+                document.documentElement.style.fontSize = size;
+            }, fontSize);
+            await expect
+                .poll(moonPixelsBehindWords, `${width}x${height} ${fontSize}`)
+                .toBe(0);
+        }
+    }
 });

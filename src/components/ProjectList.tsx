@@ -1,6 +1,6 @@
+import type { ReactNode } from 'react';
 import { TextLink } from './Editorial';
 import { projects } from '../data/projects';
-import { ProjectPreview } from './PortfolioVisuals';
 
 const summaries: Record<string, string> = {
     'property-intelligence':
@@ -10,12 +10,16 @@ const summaries: Record<string, string> = {
     earbud: 'A native audio plugin for calibrated metering and listening-exposure estimates.',
 };
 
-export default function ProjectList() {
+export default function ProjectList({
+    renderPreview,
+}: {
+    renderPreview: (slug: string) => ReactNode;
+}) {
     return (
         <div className="project-list">
             {projects.map((project, index) => (
                 <article className="project-row" key={project.slug}>
-                    <ProjectPreview slug={project.slug} />
+                    {renderPreview(project.slug)}
                     <div className="project-row-copy">
                         <p className="eyebrow">
                             <span className="project-index" aria-hidden="true">

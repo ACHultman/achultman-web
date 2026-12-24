@@ -10,6 +10,7 @@ import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import ArticleList from '../../components/ArticleList';
 import ArticleReadingProgress from '../../components/ArticleReadingProgress';
 import ArticleToc from '../../components/ArticleToc';
+import { EditorialMasthead } from '../../components/Editorial';
 import WritingCopyButton from '../../components/WritingCopyButton';
 import WritingTags from '../../components/WritingTags';
 import styles from '../../components/Writing.module.css';
@@ -72,7 +73,9 @@ function BlogPost({
             <article
                 className={`reading-article page-container ${styles.reader}${headings.length >= 2 ? ` ${styles.readerWithToc}` : ''}`}
             >
-                <header className={`article-intro ${styles.readingColumn}`}>
+                <EditorialMasthead
+                    className={`article-intro ${styles.readingColumn}`}
+                >
                     <Link href="/blog" className="article-back">
                         <FiArrowLeft aria-hidden="true" /> All writing
                     </Link>
@@ -100,7 +103,7 @@ function BlogPost({
                         />
                     </div>
                     <WritingTags tags={page.tags} />
-                </header>
+                </EditorialMasthead>
                 <div className={styles.readingLayout}>
                     <ArticleToc headings={headings} body={body} />
                     <div className="article-body" ref={body}>

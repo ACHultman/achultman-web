@@ -1,0 +1,136 @@
+.hero {
+    --art-sky: var(--site-bg);
+    position: relative;
+    display: flex;
+    min-height: max(600px, calc(100svh - 80px));
+}
+
+.landscape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(#000 82%, transparent);
+}
+
+.intro {
+    position: relative;
+    padding-top: clamp(24px, 6vh, 72px);
+    /* Keeps the words in open sky when text is enlarged. */
+    padding-bottom: max(280px, 48svh);
+}
+
+.name {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: min(max(3.5rem, 10.5vw), 17vw, 9.5rem);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+}
+
+.statement {
+    max-width: 30ch;
+    margin-top: 24px;
+    color: var(--site-muted);
+    font-size: 1.25rem;
+    line-height: 1.55;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    margin-top: 20px;
+}
+
+.actions a {
+    min-height: 48px;
+}
+
+.section {
+    padding-top: clamp(80px, 12vw, 160px);
+}
+
+.section h2:where(:not(.chakra-heading)):global(.eyebrow) {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.index li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-block: 24px;
+    border-top: 1px solid var(--site-rule);
+}
+
+.index a {
+    justify-self: start;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: 1.15;
+}
+
+.index a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.index li:hover a {
+    color: var(--site-accent);
+}
+
+.index p {
+    color: var(--site-muted);
+}
+
+.writingHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 32px;
+    margin-bottom: 8px;
+}
+
+.topics {
+    color: var(--site-muted);
+    font-size: 0.875rem;
+}
+
+.writing {
+    padding-bottom: clamp(40px, 8vw, 112px);
+}
+
+@media (max-width: 767px) {
+    .hero {
+        min-height: max(560px, calc(100svh - 72px));
+    }
+
+    .statement {
+        font-size: 1.125rem;
+    }
+
+    .index li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media print {
+    .hero {
+        min-height: 0;
+    }
+
+    .landscape {
+        display: none;
+    }
+
+    .intro {
+        padding-bottom: 0;
+    }
+}

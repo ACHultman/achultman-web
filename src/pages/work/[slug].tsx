@@ -3,10 +3,15 @@ import type {
     GetStaticProps,
     InferGetStaticPropsType,
 } from 'next';
-import { ContactClose, PageSeo, TextLink } from '@components/Editorial';
+import {
+    ContactClose,
+    EditorialMasthead,
+    PageSeo,
+    TextLink,
+} from '@components/Editorial';
+import ProductDemo from '@components/Home/ProductDemo';
 import ProjectFlow from '@components/ProjectFlow';
 import { projects, type Project } from '../../data/projects';
-import { editorialFont } from '../../styles/editorialFont';
 
 export const getStaticPaths: GetStaticPaths = async () => ({
     paths: projects.map(({ slug }) => ({ params: { slug } })),
@@ -32,20 +37,21 @@ export default function ProjectPage({
                 description={project.description}
                 path={`/work/${project.slug}`}
             />
-            <article
-                className={`page-container project-page ${editorialFont.variable}`}
-            >
-                <header className="page-intro">
+            <article className="page-container project-page">
+                <EditorialMasthead>
                     <TextLink href="/work#perspective-labs">
                         All independent work
                     </TextLink>
                     <p className="eyebrow">
                         Perspective Labs Inc. · {project.discipline}
                     </p>
-                    <h1 className="editorial-title">{project.name}</h1>
+                    <h1>{project.name}</h1>
                     <p className="intro-copy">{project.description}</p>
                     <p className="project-status">{project.status}</p>
-                </header>
+                </EditorialMasthead>
+                <div className="project-demo">
+                    <ProductDemo slug={project.slug} />
+                </div>
                 <ProjectFlow project={project} />
                 <div className="project-story">
                     <aside

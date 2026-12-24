@@ -1,4 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { tryProductPreviews } from './product-preview-journey';
+
+test('visitors can try all three product previews on a phone', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await tryProductPreviews(page, true);
+});
 
 test('navigation stays reachable without moving the page and closes on outside tap', async ({
     page,
@@ -76,7 +84,7 @@ test('phone layouts and enlarged text reflow across core pages', async ({
     }
 });
 
-test('portrait belongs to the introduction and the primary action has a full touch surface', async ({
+test('the home introduction keeps its primary action above the fold', async ({
     page,
 }) => {
     await page.setViewportSize({ width: 320, height: 740 });
@@ -84,18 +92,9 @@ test('portrait belongs to the introduction and the primary action has a full tou
     const action = await page
         .getByRole('link', { name: 'Selected work' })
         .boundingBox();
-    const portrait = await page
-        .getByAltText('Portrait of Adam Hultman')
-        .boundingBox();
-    expect(action!.width).toBeGreaterThanOrEqual(280);
     expect(action!.height).toBeGreaterThanOrEqual(48);
     expect(action!.y + action!.height).toBeLessThan(640);
-    const identity = await page.locator('.hero-identity').boundingBox();
-    expect(portrait!.y).toBeGreaterThanOrEqual(identity!.y);
-    expect(portrait!.y).toBeLessThan(identity!.y + 10);
-    expect(portrait!.x).toBeGreaterThan(identity!.x + identity!.width);
-    expect(portrait!.height).toBeLessThanOrEqual(80);
-    await expect(page.locator('.hero')).not.toContainText('Occasional pianist');
+    await expect(page.locator('main canvas')).toBeVisible();
 });
 
 test('article descriptions and arrows share the article tap target', async ({

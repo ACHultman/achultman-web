@@ -5,9 +5,11 @@ import {
     TextLink,
 } from '@components/Editorial';
 import { professionalWork } from '../data/work';
+import AgentTraceDemo from '@components/Home/AgentTraceDemo';
 import ProjectList from '@components/ProjectList';
 import {
     PerformanceFigure,
+    ProjectPreview,
     PublishingFlow,
 } from '@components/PortfolioVisuals';
 
@@ -87,7 +89,9 @@ export default function Work() {
                             property research to creative tools.
                         </p>
                     </div>
-                    <ProjectList />
+                    <ProjectList
+                        renderPreview={(slug) => <ProjectPreview slug={slug} />}
+                    />
                 </section>
                 <section id="this-site" className="work-section">
                     <div className="work-section-title">
@@ -130,6 +134,7 @@ export default function Work() {
                     </div>
                 </section>
             </div>
+            <AgentTraceDemo />
             <ContactClose />
         </>
     );
