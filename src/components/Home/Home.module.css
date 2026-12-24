@@ -25,7 +25,7 @@
     position: relative;
     padding-top: clamp(24px, 6vh, 72px);
     /* Keeps the words in open sky when text is enlarged. */
-    padding-bottom: 34svh;
+    padding-bottom: max(280px, 48svh);
 }
 
 .name {

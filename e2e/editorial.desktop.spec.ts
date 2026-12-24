@@ -208,3 +208,51 @@ test('the home painting is decorative, still for reduced motion, and follows app
     await expect(canvas).toBeHidden();
     expect(policyViolations).toEqual([]);
 });
+
+test('the dark-mode moon never sits behind the home introduction', async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() =>
+        localStorage.setItem('chakra-ui-color-mode', 'dark')
+    );
+    const moonPixelsBehindWords = () =>
+        page.locator('main canvas').evaluate((canvas: HTMLCanvasElement) => {
+            const origin = canvas.getBoundingClientRect();
+            const scale = canvas.width / origin.width;
+            const context = canvas.getContext('2d')!;
+            let count = 0;
+            for (const element of document.querySelectorAll(
+                'main header :is(h1, p, a)'
+            )) {
+                const box = element.getBoundingClientRect();
+                const { data } = context.getImageData(
+                    (box.left - origin.left) * scale,
+                    (box.top - origin.top) * scale,
+                    box.width * scale,
+                    box.height * scale
+                );
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data.slice(i, i + 3).join() === '233,220,180') count++;
+                }
+            }
+            return count;
+        });
+    for (const [width, height] of [
+        [1440, 900],
+        [1440, 500],
+        [390, 600],
+        [320, 568],
+    ] as const) {
+        for (const fontSize of ['100%', '200%']) {
+            await page.setViewportSize({ width, height });
+            await page.goto('/');
+            await page.evaluate((size) => {
+                document.documentElement.style.fontSize = size;
+            }, fontSize);
+            await expect
+                .poll(moonPixelsBehindWords, `${width}x${height} ${fontSize}`)
+                .toBe(0);
+        }
+    }
+});

@@ -11,6 +11,7 @@ export default function Landscape() {
         const canvas = ref.current;
         const context = canvas?.getContext('2d');
         if (!canvas || !context) return;
+        const intro = canvas.nextElementSibling!;
         const still = window.matchMedia('(prefers-reduced-motion: reduce)');
         let frame = 0;
         let painted = '';
@@ -24,7 +25,23 @@ export default function Landscape() {
                 ink: style.getPropertyValue('--art-ink').trim(),
                 sun: style.getPropertyValue('--art-sun').trim(),
             };
-            const key = [width, height, ...Object.values(palette)].join();
+            const origin = canvas.getBoundingClientRect();
+            const words = Array.from(
+                intro.querySelectorAll('h1, p, a'),
+                (element) => {
+                    const box = element.getBoundingClientRect();
+                    return {
+                        right: box.right - origin.left,
+                        bottom: box.bottom - origin.top,
+                    };
+                }
+            );
+            const key = [
+                width,
+                height,
+                ...Object.values(palette),
+                ...words.flatMap(Object.values),
+            ].join();
             if (!width || !height || key === painted) return;
             const animate = !painted && !still.matches;
             painted = key;
@@ -34,7 +51,7 @@ export default function Landscape() {
             canvas.width = width * scale;
             canvas.height = height * scale;
             context.scale(scale, scale);
-            const strokes = landscapeStrokes(width, height, palette);
+            const strokes = landscapeStrokes(width, height, palette, words);
             let next = 0;
             const drawUntil = (end: number) => {
                 while (next < end) strokes[next++]!(context);
@@ -50,9 +67,10 @@ export default function Landscape() {
             frame = requestAnimationFrame(step);
         };
 
-        // Fires once on observe, which paints the first picture.
+        // Fires on observe, which paints the first picture.
         const resize = new ResizeObserver(paint);
         resize.observe(canvas);
+        resize.observe(intro);
         const theme = new MutationObserver(paint);
         theme.observe(document.body, { attributeFilter: ['class'] });
         return () => {

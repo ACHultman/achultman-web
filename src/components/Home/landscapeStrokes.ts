@@ -25,25 +25,31 @@ const layers = 6;
 const contours = 30;
 
 // A sun behind engraved ridgelines, ordered far to near so it can be painted
-// stroke by stroke. The same size always yields the same picture.
+// stroke by stroke. The same size always yields the same picture, which slides
+// down when words reach into the sun.
 export function landscapeStrokes(
     width: number,
     height: number,
-    { sky, ink, sun }: Palette
+    { sky, ink, sun }: Palette,
+    words: { right: number; bottom: number }[]
 ): Stroke[] {
+    const sunX = width * 0.72;
+    const sunY = height * 0.58;
+    const radius = Math.min(width * 0.2, height * 0.17);
+    const drop = Math.max(
+        0,
+        ...words
+            .filter(({ right }) => right > sunX - radius)
+            .map(({ bottom }) => bottom + 16 - (sunY - radius))
+    );
     const strokes: Stroke[] = [
         (context) => {
             context.fillStyle = sky;
             context.fillRect(0, 0, width, height);
+            context.translate(0, drop);
             context.fillStyle = sun;
             context.beginPath();
-            context.arc(
-                width * 0.72,
-                height * 0.58,
-                Math.min(width * 0.2, height * 0.17),
-                0,
-                Math.PI * 2
-            );
+            context.arc(sunX, sunY, radius, 0, Math.PI * 2);
             context.fill();
         },
     ];
