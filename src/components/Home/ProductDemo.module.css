@@ -5,6 +5,7 @@
     --demo-text: #f5f4ef;
     --demo-muted: #c0cdc6;
     --demo-accent: #d8e7ba;
+    --site-accent: var(--demo-accent);
     color-scheme: dark;
     color: var(--demo-text);
     background: var(--demo-base);

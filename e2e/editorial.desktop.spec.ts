@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { tryProductPreviews } from './product-preview-journey';
 
-test('visitors can try all three home product previews with the keyboard', async ({
+test('visitors can try all three product previews with the keyboard', async ({
     page,
 }) => {
     await tryProductPreviews(page);
@@ -167,4 +167,29 @@ test('printing a dark-mode resume uses legible paper colors', async ({
         'rgb(255, 255, 255)'
     );
     await expect(page.locator('.resume-toolbar')).toBeHidden();
+});
+
+test('the home painting is decorative, still for reduced motion, and follows appearance', async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const canvas = page.locator('main canvas');
+    await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    const paint = () =>
+        canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+    const blank = await canvas.evaluate((element: HTMLCanvasElement) => {
+        const empty = document.createElement('canvas');
+        empty.width = element.width;
+        empty.height = element.height;
+        return empty.toDataURL();
+    });
+    await expect.poll(paint).not.toBe(blank);
+    const light = await paint();
+    await page.waitForTimeout(300);
+    expect(await paint()).toBe(light);
+    await page
+        .getByRole('button', { name: 'Switch to dark appearance' })
+        .click();
+    await expect.poll(paint).not.toBe(light);
 });

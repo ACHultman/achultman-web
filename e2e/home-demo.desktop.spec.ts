@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('the coding agent trace plays on screen and supports pause, step, reset, and resume', async ({
     page,
 }) => {
-    await page.goto('/');
+    await page.goto('/work');
     const demo = page.getByRole('region', {
         name: 'How an AI patch earns trust.',
     });
@@ -55,7 +55,7 @@ test('reduced motion keeps the trace manual from failing test to human review', 
 }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.clock.install();
-    await page.goto('/');
+    await page.goto('/work');
     const demo = page.getByRole('region', {
         name: 'How an AI patch earns trust.',
     });
@@ -94,7 +94,7 @@ for (const width of [320, 390]) {
     }) => {
         await page.setViewportSize({ width, height: 720 });
         await page.clock.install();
-        await page.goto('/');
+        await page.goto('/work');
         const demo = page.getByRole('region', {
             name: 'How an AI patch earns trust.',
         });
@@ -142,7 +142,7 @@ test('all three trace controls stay on one row throughout playback at 320px', as
     page,
 }) => {
     await page.setViewportSize({ width: 320, height: 720 });
-    await page.goto('/');
+    await page.goto('/work');
     const demo = page.getByRole('region', {
         name: 'How an AI patch earns trust.',
     });
@@ -183,7 +183,7 @@ test.describe('320px mobile with reduced motion', () => {
                 (value) => localStorage.setItem('chakra-ui-color-mode', value),
                 mode
             );
-            await page.goto('/');
+            await page.goto('/work');
             await expect(page.locator('body')).toHaveClass(
                 new RegExp(`chakra-ui-${mode}`)
             );
@@ -208,7 +208,7 @@ test.describe('320px mobile with reduced motion', () => {
     test('merge status stays inside the trace panel at 200% text size', async ({
         page,
     }) => {
-        await page.goto('/');
+        await page.goto('/work');
         await page.addStyleTag({ content: 'html { font-size: 200%; }' });
         await expect(page.locator('html')).toHaveCSS('font-size', '32px');
         const demo = page.getByRole('region', {
