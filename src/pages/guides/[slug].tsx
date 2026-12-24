@@ -8,6 +8,8 @@ import { FiArrowLeft } from 'react-icons/fi';
 
 import { EditorialMasthead, PageSeo, TextLink } from '@components/Editorial';
 import GuideContent from '@components/GuideContent';
+import InkRule from '@components/InkRule';
+import SignatureMark from '@components/SignatureMark';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import { guides, type Guide } from '../../data/guides';
 import { getBaseUrl } from '../../utils/baseUrl';
@@ -78,7 +80,10 @@ export default function GuidePage({
                         </span>
                     </div>
                 </EditorialMasthead>
-                <nav className="guide-contents" aria-label="On this page">
+                <nav
+                    className="guide-contents paper-mat"
+                    aria-label="On this page"
+                >
                     <p className="eyebrow">On this page</p>
                     <ol>
                         {guide.sections.map((section) => (
@@ -102,6 +107,17 @@ export default function GuidePage({
                             ))}
                         </ul>
                     </section>
+                </div>
+                <div className="personal-signoff">
+                    <InkRule />
+                    <p>
+                        If you tried this and it didn’t hold up,{' '}
+                        <Link href="/contact">
+                            I’d like to hear what happened
+                        </Link>
+                        .
+                    </p>
+                    <SignatureMark />
                 </div>
                 <nav className="guide-next" aria-label="Continue reading">
                     <p className="eyebrow">Next guide</p>

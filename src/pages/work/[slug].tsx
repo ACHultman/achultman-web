@@ -6,6 +6,7 @@ import type {
 import {
     ContactClose,
     EditorialMasthead,
+    LedgerIndex,
     PageSeo,
     TextLink,
 } from '@components/Editorial';
@@ -49,7 +50,7 @@ export default function ProjectPage({
                     <p className="intro-copy">{project.description}</p>
                     <p className="project-status">{project.status}</p>
                 </EditorialMasthead>
-                <div className="project-demo">
+                <div className="project-demo paper-mat">
                     <ProductDemo slug={project.slug} />
                 </div>
                 <ProjectFlow project={project} />
@@ -69,22 +70,32 @@ export default function ProjectPage({
                             </div>
                         </dl>
                         <TextLink href="/contact">
-                            Discuss this project
+                            Ask me about this project
                         </TextLink>
                     </aside>
                     <div className="project-narrative">
                         <section>
+                            <LedgerIndex>01</LedgerIndex>
                             <h2>{project.question}</h2>
                             <p>{project.introduction}</p>
                         </section>
-                        {project.sections.map((section) => (
+                        {project.sections.map((section, index) => (
                             <section key={section.title}>
+                                <LedgerIndex>
+                                    {String(index + 2).padStart(2, '0')}
+                                </LedgerIndex>
                                 <h2>{section.title}</h2>
                                 <p>{section.body}</p>
                             </section>
                         ))}
                         <section className="project-stage">
-                            <h2>Current stage</h2>
+                            <LedgerIndex>
+                                {String(project.sections.length + 2).padStart(
+                                    2,
+                                    '0'
+                                )}
+                            </LedgerIndex>
+                            <h2>Where I am with it</h2>
                             <p>{project.currentState}</p>
                             <h3>What I’m working toward</h3>
                             <p>{project.nextStep}</p>

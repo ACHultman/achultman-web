@@ -1,4 +1,11 @@
-import { ContactClose, PageIntro, PageSeo } from '@components/Editorial';
+import {
+    ContactClose,
+    LedgerIndex,
+    PageIntro,
+    PageSeo,
+} from '@components/Editorial';
+import InkRule from '@components/InkRule';
+import SignatureMark from '@components/SignatureMark';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 import { guides } from '../../data/guides';
@@ -13,17 +20,18 @@ export default function Guides() {
             />
             <div className="page-container">
                 <PageIntro label="Guides" title="Building with AI agents.">
-                    How to get software you can trust from coding agents. The
-                    examples use Claude Code; the engineering habits carry over
-                    to other tools. Start with the method, or jump to the part
-                    that is slowing you down.
+                    These are the notes I’d hand someone before their first week
+                    of building with a coding agent. I use Claude Code in the
+                    examples, but the point is learning what to check before you
+                    trust the result.
                 </PageIntro>
+                <InkRule />
                 <div className="article-list guide-list">
                     {guides.map((guide, index) => (
                         <article className="article-row" key={guide.slug}>
-                            <span aria-hidden="true">
+                            <LedgerIndex>
                                 {String(index + 1).padStart(2, '0')}
-                            </span>
+                            </LedgerIndex>
                             <div>
                                 <h2>
                                     <Link
@@ -40,6 +48,10 @@ export default function Guides() {
                             </span>
                         </article>
                     ))}
+                </div>
+                <div className="personal-signoff guide-signoff">
+                    <p>Take what helps. Change what doesn’t.</p>
+                    <SignatureMark />
                 </div>
             </div>
             <ContactClose />

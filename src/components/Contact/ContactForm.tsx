@@ -23,15 +23,16 @@ function readValues(form: HTMLFormElement): ContactValues {
 
 function validate(values: ContactValues): FieldErrors {
     const errors: FieldErrors = {};
-    if (!values.name.trim()) errors.name = 'Enter your name.';
+    if (!values.name.trim()) errors.name = 'Tell me what to call you.';
     else if (values.name.length > 100)
         errors.name = 'Keep your name under 100 characters.';
     if (
         values.email.length > 254 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)
     )
-        errors.email = 'Enter a valid email address.';
-    if (!values.message.trim()) errors.message = 'Add a short message.';
+        errors.email = 'Add a valid email so I can write back.';
+    if (!values.message.trim())
+        errors.message = 'Write a line or two so I know what’s on your mind.';
     else if (values.message.length > 4500)
         errors.message = 'Keep your message under 4,500 characters.';
     return errors;
@@ -96,7 +97,7 @@ export default function ContactForm() {
             <div ref={feedback} tabIndex={-1} role="status" aria-live="polite">
                 {status === 'success' && (
                     <p className="form-feedback">
-                        Thanks. Your message has been sent.
+                        Thanks for writing. Your note is on its way to my inbox.
                     </p>
                 )}
             </div>
@@ -199,8 +200,8 @@ export default function ContactForm() {
                                 className="form-feedback form-error"
                                 role="alert"
                             >
-                                Your message wasn’t sent. Your text is still
-                                here. Please try again later.
+                                I didn’t get your note this time. Your text is
+                                still here. Please try again in a bit.
                             </p>
                         )}
                         <button
