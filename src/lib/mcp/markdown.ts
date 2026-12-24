@@ -64,7 +64,8 @@ const indent = (text: string, prefix: string) =>
         .map((line) => (line ? prefix + line : line))
         .join('\n');
 
-const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (text: string) =>
+    text.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function tableRows(rows: string[][], header: boolean) {
     const [first, ...rest] = rows;

@@ -970,7 +970,8 @@ test('the résumé the endpoint serves is the résumé the page renders', () => 
     const { default: Resume } = loadGraph('src/pages/resume.tsx', mocks);
     const { resume } = loadGraph('src/data/resume.ts');
     const html = renderToStaticMarkup(React.createElement(Resume))
-        .replaceAll('&amp;', '&')
+        .replaceAll('&#x27;', "'")
+        .replaceAll('&amp;', '&');', '&')
         .replaceAll('&#x27;', "'");
     for (const role of resume.experience)
         for (const line of [
