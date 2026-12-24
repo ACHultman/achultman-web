@@ -19,20 +19,23 @@ test('writing topics preserve every published article and link from the personal
     await expect(page.locator('.consulting-preview')).toHaveCount(0);
     await expect(
         page.getByRole('link', {
-            name: 'React: compound components vs render props vs custom hooks',
+            name: 'Building a multi-agent AI team: from solo agent to coordinated crew',
             exact: true,
         })
     ).toHaveAttribute(
         'href',
-        '/blog/react-compound-components-vs-render-props-vs-custom-hooks'
+        '/blog/building-a-multi-agent-ai-team-from-solo-agent-to-coordinated-crew'
     );
     await page
         .locator('.writing-preview')
-        .getByRole('link', { name: 'React and Next.js', exact: true })
+        .getByRole('link', { name: 'Systems', exact: true })
         .click();
-    await expect(page).toHaveURL('/blog#react-nextjs');
+    await expect(page).toHaveURL('/blog#performance-and-systems');
     await expect(
-        page.getByRole('heading', { name: 'React and Next.js', exact: true })
+        page.getByRole('heading', {
+            name: 'Performance, architecture, and security',
+            exact: true,
+        })
     ).toBeVisible();
     const response = await request.get('/blog');
     expect(response.status()).toBe(200);
@@ -71,12 +74,8 @@ test('writing topics preserve every published article and link from the personal
     for (const [id, article] of [
         ['ai-development', 'ai-assisted-development-at-kopperfield'],
         [
-            'react-nextjs',
-            'react-compound-components-vs-render-props-vs-custom-hooks',
-        ],
-        [
             'performance-and-systems',
-            'optimizing-frontend-performance-beyond-lighthouse-scores',
+            'scaling-full-stack-applications-patterns-i-actually-use',
         ],
     ]) {
         await expect(
@@ -144,7 +143,7 @@ test('technical articles retain highlighted code and exact copyable source', asy
 }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(
-        '/blog/react-compound-components-vs-render-props-vs-custom-hooks'
+        '/blog/building-a-multi-agent-ai-team-from-solo-agent-to-coordinated-crew'
     );
     const original = await page.evaluate(() => {
         const post = JSON.parse(
@@ -176,7 +175,7 @@ test('every archive article appears in the sitemap and RSS feed', async ({
         .evaluateAll((links) =>
             links.map((link) => link.getAttribute('href')!)
         );
-    expect(paths.length).toBeGreaterThan(3);
+    expect(paths.length).toBeGreaterThan(2);
     for (const path of ['/sitemap.xml', '/feed.xml']) {
         const response = await request.get(path);
         expect(response.status()).toBe(200);

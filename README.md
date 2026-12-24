@@ -60,6 +60,7 @@ Notion is the source of truth for writing. Share the intended database with the 
 - Keep the `Slug` rich-text property unique, path-safe, and stable. Without it, the slug derives from the title. Old Notion-ID links redirect to the canonical slug.
 - `Description` supplies the search/social summary; `AI custom autofill` remains a fallback. `Tags` drives article topics and related posts.
 - Rich text, code, lists, tables, nested blocks, and HTTPS images render explicitly. Add descriptive image captions. Embeds become links; plain text is never interpreted as HTML or Markdown.
+- `src/data/hiddenWriting.ts` lists slugs withheld from the site while Notion still marks them published. They are left out of the archive, RSS, sitemap, and API, and their URLs return 404. Delete a line to restore that article; clearing its `Published` date in Notion is the lasting fix.
 - Pages, sitemap, and RSS revalidate hourly. New articles can render on their first request. Failed regeneration retains the last successful page; urgent unpublishing needs a cache purge or deployment.
 
 AI agent development guides are repo-authored in `src/data/guides/`, one file per guide, and render at `/guides/[slug]`. To add one, create the file and list it in `src/data/guides/index.ts`; the listing and sitemap follow. Re-check tool behaviour against the linked sources before bumping `updated`.
