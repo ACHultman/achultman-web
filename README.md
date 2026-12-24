@@ -62,6 +62,8 @@ Notion is the source of truth for writing. Share the intended database with the 
 - Rich text, code, lists, tables, nested blocks, and HTTPS images render explicitly. Add descriptive image captions. Embeds become links; plain text is never interpreted as HTML or Markdown.
 - Pages, sitemap, and RSS revalidate hourly. New articles can render on their first request. Failed regeneration retains the last successful page; urgent unpublishing needs a cache purge or deployment.
 
+AI agent development guides are repo-authored in `src/data/guides/`, one file per guide, and render at `/guides/[slug]`. To add one, create the file and list it in `src/data/guides/index.ts`; the listing and sitemap follow. Re-check tool behaviour against the linked sources before bumping `updated`.
+
 The six maintained tools live at `/tools`, with metadata in `src/data/toolPages.ts`. Old `/labs` links redirect only for retained tools; removed demonstrations return 404 and are absent from the sitemap.
 
 Professional content lives in `src/data/work.ts`; homepage article selections live in `src/data/writing.ts`. The résumé reuses `src/constants/timeline.ts`. Run `node scripts/export-resume.cjs` against a running local site to regenerate its tagged PDF.

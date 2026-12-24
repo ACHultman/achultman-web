@@ -66,6 +66,13 @@ test('phone layouts and enlarged text reflow across core pages', async ({
             '/resume',
             '/privacy',
             '/tools',
+            '/guides',
+            '/guides/agentic-agile',
+            '/guides/model-selection',
+            '/guides/skills-and-hooks',
+            '/guides/mcp-servers',
+            '/guides/quality-gates',
+            '/guides/proof-of-work',
         ]) {
             await page.goto(path, { waitUntil: 'networkidle' });
             await page.addStyleTag({

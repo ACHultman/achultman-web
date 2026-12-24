@@ -8,7 +8,11 @@ const toolPaths = readdirSync(path.join(process.cwd(), 'src/pages/tools'))
     .filter((file) => file.endsWith('.tsx') && file !== 'index.tsx')
     .map((file) => `/tools/${file.replace(/\.tsx$/, '')}`);
 
-test('projects, consulting, and every tool have page-specific server HTML and correct indexing', async ({
+const guidePaths = readdirSync(path.join(process.cwd(), 'src/data/guides'))
+    .filter((file) => file !== 'index.ts' && file !== 'types.ts')
+    .map((file) => `/guides/${file.replace(/\.ts$/, '')}`);
+
+test('projects, consulting, guides, and every tool have page-specific server HTML and correct indexing', async ({
     page,
     request,
 }) => {
@@ -24,6 +28,8 @@ test('projects, consulting, and every tool have page-specific server HTML and co
         '/work/earbud',
         '/consulting',
         '/workflow-automation-roi-calculator',
+        '/guides',
+        ...guidePaths,
         ...toolPaths,
     ]) {
         const response = await request.get(route);
