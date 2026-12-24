@@ -1,21 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-test('only pages that use the editorial typeface preload it', async ({
+test('the shared editorial and body typefaces preload once per page', async ({
     page,
 }) => {
-    for (const [path, count] of [
-        ['/', 2],
-        ['/about', 2],
-        ['/blog', 1],
-        ['/books', 1],
-    ] as const) {
+    for (const path of ['/', '/about', '/blog', '/books', '/tools/sorting']) {
         await page.goto(path);
         await expect(
             page.locator('link[rel="preload"][as="font"]')
-        ).toHaveCount(count);
+        ).toHaveCount(2);
     }
 
-    // The page-specific face must also load on a client-side navigation.
+    // The shared face stays loaded through client-side navigation.
     await page
         .getByRole('navigation', { name: 'Main navigation' })
         .getByRole('link', { name: 'About' })

@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { PropsWithChildren } from 'react';
 import { NextSeo } from 'next-seo';
+import HorizonMotif from './HorizonMotif';
 import { getBaseUrl } from '../utils/baseUrl';
 
 export function PageSeo({
@@ -63,17 +64,48 @@ export function TextLink({
     );
 }
 
+export function EditorialMasthead({
+    className = 'page-intro',
+    children,
+}: PropsWithChildren<{ className?: string }>) {
+    return (
+        <header className={`editorial-masthead ${className}`}>
+            <div className="masthead-copy">{children}</div>
+            <HorizonMotif />
+        </header>
+    );
+}
+
 export function PageIntro({
     label,
     title,
     children,
 }: PropsWithChildren<{ label: string; title: string }>) {
     return (
-        <header className="page-intro">
+        <EditorialMasthead>
             <p className="eyebrow">{label}</p>
             <h1>{title}</h1>
             {children && <p className="intro-copy">{children}</p>}
-        </header>
+        </EditorialMasthead>
+    );
+}
+
+export function ToolIntro({
+    label,
+    title,
+    children,
+}: PropsWithChildren<{ label: string; title: string }>) {
+    return (
+        <EditorialMasthead className="page-intro tool-intro">
+            <div className="tool-intro-meta">
+                <Link href="/tools" className="article-back" prefetch={false}>
+                    <FiArrowLeft aria-hidden="true" /> Back to tools
+                </Link>
+                <p className="eyebrow">{label}</p>
+            </div>
+            <h1>{title}</h1>
+            {children && <p className="intro-copy">{children}</p>}
+        </EditorialMasthead>
     );
 }
 

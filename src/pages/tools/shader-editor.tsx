@@ -1,4 +1,4 @@
-import { ArrowBackIcon, LockIcon } from '@chakra-ui/icons';
+import { LockIcon } from '@chakra-ui/icons';
 import {
     Badge,
     Box,
@@ -8,7 +8,6 @@ import {
     Flex,
     HStack,
     Heading,
-    IconButton,
     Input,
     InputGroup,
     InputLeftElement,
@@ -22,8 +21,7 @@ import {
     useColorModeValue,
     useToast,
 } from '@chakra-ui/react';
-import { PageSeo } from '@components/Editorial';
-import Paragraph from '@components/Paragraph';
+import { PageSeo, ToolIntro } from '@components/Editorial';
 import type { GeneratedShader } from '@data/shaderData';
 import {
     QUICK_PROMPT_CHIPS,
@@ -32,7 +30,6 @@ import {
     generateShader,
 } from '@data/shaderData';
 import { motion, useReducedMotion } from 'framer-motion';
-import NextLink from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { toolPages } from '../../data/toolPages';
 import { useShaderCanvas } from '../../hooks/useShaderCanvas';
@@ -192,39 +189,10 @@ export default function ShaderPlayground() {
             <PageSeo {...toolPages['shader-editor']} />
             <SlideFade in offsetY={20}>
                 <VStack spacing={8} align="stretch">
-                    {/* Header */}
-                    <Box>
-                        <HStack spacing={3} mb={4}>
-                            <IconButton
-                                as={NextLink}
-                                href="/tools"
-                                minH="44px"
-                                minW="44px"
-                                aria-label="Go back"
-                                icon={<ArrowBackIcon />}
-                                variant="ghost"
-                                size="sm"
-                            />
-                            <Badge
-                                colorScheme="pink"
-                                fontSize="sm"
-                                px={2}
-                                py={1}
-                            >
-                                Graphics
-                            </Badge>
-                        </HStack>
-
-                        <Heading as="h1" size="xl" mb={3}>
-                            Shader editor
-                        </Heading>
-
-                        <Paragraph>
-                            Write GLSL fragment shaders and see them render in
-                            real time. GPU-powered procedural art in your
-                            browser.
-                        </Paragraph>
-                    </Box>
+                    <ToolIntro label="Graphics" title="Shader editor">
+                        Write GLSL fragment shaders and see them render in real
+                        time. GPU-powered procedural art in your browser.
+                    </ToolIntro>
 
                     {/* Natural Language Prompt */}
                     <Box>

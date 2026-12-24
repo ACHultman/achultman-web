@@ -5,13 +5,12 @@ import ArticleList from '@components/ArticleList';
 import { featuredWriting } from '../data/writing';
 import { projects } from '../data/projects';
 import { TextLink } from '@components/Editorial';
-import { editorialFont } from '../styles/editorialFont';
 import Landscape from '@components/Home/Landscape';
 import styles from '@components/Home/Home.module.css';
 
 export default function Index() {
     return (
-        <div className={editorialFont.variable}>
+        <>
             <NextSeo
                 title="Adam Hultman | Software Engineer in Vancouver"
                 titleTemplate="%s"
@@ -88,6 +87,6 @@ export default function Index() {
                 </div>
                 <ArticleList posts={featuredWriting} />
             </section>
-        </div>
+        </>
     );
 }

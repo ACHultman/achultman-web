@@ -1,4 +1,3 @@
-import { ArrowBackIcon } from '@chakra-ui/icons';
 import {
     Badge,
     Box,
@@ -9,8 +8,6 @@ import {
     Grid,
     GridItem,
     HStack,
-    Heading,
-    IconButton,
     Input,
     Link,
     SlideFade,
@@ -25,7 +22,7 @@ import {
     useColorModeValue,
 } from '@chakra-ui/react';
 import { toolPages } from '../../data/toolPages';
-import { PageSeo } from '@components/Editorial';
+import { PageSeo, ToolIntro } from '@components/Editorial';
 import { AnimatePresence, motion } from 'framer-motion';
 import NextLink from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -346,33 +343,7 @@ export default function BeatMaker() {
             <PageSeo {...toolPages['step-sequencer']} />
             <Container maxW="container.lg" pb={10}>
                 <SlideFade in={true} offsetY={80}>
-                    {/* Header — compact */}
-                    <Flex align="center" mb={3} mt={2}>
-                        <IconButton
-                            as={NextLink}
-                            href="/tools"
-                            aria-label="Back to tools"
-                            icon={<ArrowBackIcon />}
-                            variant="ghost"
-                            mr={2}
-                            size="sm"
-                        />
-                        <HStack spacing={2}>
-                            <Heading
-                                as="h1"
-                                fontSize={{ base: '20px', md: '28px' }}
-                            >
-                                Step sequencer
-                            </Heading>
-                            <Badge
-                                colorScheme="purple"
-                                variant="subtle"
-                                fontSize="xs"
-                            >
-                                Live
-                            </Badge>
-                        </HStack>
-                    </Flex>
+                    <ToolIntro label="Live" title="Step sequencer" />
 
                     {/* Prompt Input — chat-style compact bar */}
                     <Box

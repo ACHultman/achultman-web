@@ -1,4 +1,3 @@
-import { ArrowBackIcon } from '@chakra-ui/icons';
 import {
     Badge,
     Box,
@@ -8,18 +7,16 @@ import {
     Flex,
     Heading,
     HStack,
-    IconButton,
     SlideFade,
     Text,
     VStack,
 } from '@chakra-ui/react';
-import { PageSeo } from '@components/Editorial';
+import { PageSeo, ToolIntro } from '@components/Editorial';
 import NeuralVisualization from '@components/tools/neural-network/NeuralVisualization';
 import TrainingControls from '@components/tools/neural-network/TrainingControls';
 import TrainingMetrics from '@components/tools/neural-network/TrainingMetrics';
 import Paragraph from '@components/Paragraph';
 import { PRESET_NETWORKS, type ActivationFn } from '@data/neuralNetData';
-import NextLink from 'next/link';
 import { toolPages } from '../../data/toolPages';
 
 import { useNeuralNetwork } from '../../hooks/useNeuralNetwork';
@@ -94,31 +91,9 @@ export default function NeuralNetPlayground() {
             <PageSeo {...toolPages['neural-network']} />
             <SlideFade in offsetY={20}>
                 <VStack spacing={8} align="stretch">
-                    {/* Header */}
-                    <HStack spacing={4}>
-                        <IconButton
-                            as={NextLink}
-                            href="/tools"
-                            minH="44px"
-                            minW="44px"
-                            aria-label="Back to tools"
-                            icon={<ArrowBackIcon />}
-                            variant="ghost"
-                            size="sm"
-                        />
-                        <Badge colorScheme="cyan" fontSize="xs">
-                            Machine learning
-                        </Badge>
-                    </HStack>
-
-                    <Box>
-                        <Heading as="h1" size="xl" mb={2}>
-                            {'Neural network'}
-                        </Heading>
-                        <Text fontSize="lg" color={dimText}>
-                            Watch a neural network learn in real time
-                        </Text>
-                    </Box>
+                    <ToolIntro label="Machine learning" title="Neural network">
+                        Watch a neural network learn in real time.
+                    </ToolIntro>
 
                     <Paragraph>
                         Explore how neural networks classify data. Select a

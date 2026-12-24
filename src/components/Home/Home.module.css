@@ -1,16 +1,8 @@
 .hero {
-    --art-sky: #f5f4ef;
-    --art-ink: #173a35;
-    --art-sun: #d9553b;
+    --art-sky: var(--site-bg);
     position: relative;
     display: flex;
     min-height: max(600px, calc(100svh - 80px));
-}
-
-:global(.chakra-ui-dark) .hero {
-    --art-sky: #13211d;
-    --art-ink: #cfe0cf;
-    --art-sun: #e9dcb4;
 }
 
 .landscape {

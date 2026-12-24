@@ -1,8 +1,4 @@
-import {
-    ArrowBackIcon,
-    ChevronLeftIcon,
-    ChevronRightIcon,
-} from '@chakra-ui/icons';
+import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
 import {
     Badge,
     Box,
@@ -18,12 +14,11 @@ import {
     useColorModeValue,
     VStack,
 } from '@chakra-ui/react';
-import { PageSeo } from '@components/Editorial';
+import { PageSeo, ToolIntro } from '@components/Editorial';
 import StatsPanel from '@components/tools/compression/CompressionStats';
 import EncodedBitsDisplay from '@components/tools/compression/EncodedBits';
 import HuffmanTreeSVG from '@components/tools/compression/HuffmanTree';
 import RLEVisualization from '@components/tools/compression/RunLength';
-import Paragraph from '@components/Paragraph';
 import {
     EXAMPLES,
     generateHuffmanSteps,
@@ -32,7 +27,6 @@ import {
     type RLEStep,
 } from '@data/compressionData';
 import { AnimatePresence, motion } from 'framer-motion';
-import NextLink from 'next/link';
 import { useCallback, useMemo, useState } from 'react';
 import { toolPages } from '../../data/toolPages';
 
@@ -90,32 +84,11 @@ export default function CompressionPage() {
         <Container maxW="container.xl" py={8}>
             <PageSeo {...toolPages['compression']} />
             <VStack spacing={8} align="stretch">
-                {/* Header */}
-                <Box>
-                    <HStack mb={3}>
-                        <IconButton
-                            as={NextLink}
-                            href="/tools"
-                            minH="44px"
-                            minW="44px"
-                            aria-label="Go back"
-                            icon={<ArrowBackIcon />}
-                            variant="ghost"
-                            size="sm"
-                        />
-                        <Badge colorScheme="orange" fontSize="sm">
-                            Algorithms
-                        </Badge>
-                    </HStack>
-                    <Heading as="h1" size="xl" mb={2}>
-                        {'\uD83D\uDDDC\uFE0F Compression Visualizer'}
-                    </Heading>
-                    <Paragraph>
-                        Step through Huffman coding and Run-Length Encoding to
-                        see how text compression actually works. Watch trees
-                        build, codes assign, and bits encode in real time.
-                    </Paragraph>
-                </Box>
+                <ToolIntro label="Algorithms" title="Compression Visualizer">
+                    Step through Huffman coding and Run-Length Encoding to see
+                    how text compression actually works. Watch trees build,
+                    codes assign, and bits encode in real time.
+                </ToolIntro>
 
                 {/* Tab selector */}
                 <HStack spacing={3}>
