@@ -8,13 +8,13 @@ test('the server colophon has no clock; the browser shows and updates Vancouver 
 }) => {
     const response = await request.get('/');
     expect(await response.text()).toContain(
-        '<p class="footer-colophon">Hand-built in Vancouver</p>'
+        '<p class="footer-colophon">Built by hand in Vancouver. Mostly.</p>'
     );
 
     await page.clock.install({ time: new Date('2025-07-01T22:19:00Z') });
     await page.clock.pauseAt(new Date('2025-07-01T22:19:55Z'));
     await page.goto('/');
-    const colophon = page.getByText('Hand-built in Vancouver');
+    const colophon = page.getByText('Built by hand in Vancouver. Mostly.');
     await expect(colophon.locator('..').locator('.ink-rule')).toHaveAttribute(
         'aria-hidden',
         'true'
@@ -25,7 +25,7 @@ test('the server colophon has no clock; the browser shows and updates Vancouver 
     await expect(clock).toHaveText('3:20 PM PT');
 });
 
-test('the notebook sign-offs are decorative and do not print', async ({
+test('the signature marks are decorative and do not print', async ({
     page,
 }) => {
     for (const path of [
@@ -41,9 +41,12 @@ test('the notebook sign-offs are decorative and do not print', async ({
         await expect(mark).toBeVisible();
         await expect(mark).toHaveAttribute('aria-hidden', 'true');
         if (path.startsWith('/blog/')) {
+            await expect(page.locator('.article-signoff p')).toHaveText(
+                'Disagree? Good. Tell me.'
+            );
             await expect(
                 page.locator('.article-signoff').getByRole('link', {
-                    name: 'write me a note',
+                    name: 'Tell me.',
                 })
             ).toHaveAttribute('href', '/contact');
         }

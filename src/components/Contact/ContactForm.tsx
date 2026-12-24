@@ -31,8 +31,7 @@ function validate(values: ContactValues): FieldErrors {
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)
     )
         errors.email = 'Add a valid email so I can write back.';
-    if (!values.message.trim())
-        errors.message = 'Write a line or two so I know what’s on your mind.';
+    if (!values.message.trim()) errors.message = 'Enter a message.';
     else if (values.message.length > 4500)
         errors.message = 'Keep your message under 4,500 characters.';
     return errors;
@@ -97,7 +96,7 @@ export default function ContactForm() {
             <div ref={feedback} tabIndex={-1} role="status" aria-live="polite">
                 {status === 'success' && (
                     <p className="form-feedback">
-                        Thanks for writing. Your note is on its way to my inbox.
+                        Got it. I&apos;ll write back.
                     </p>
                 )}
             </div>
@@ -200,7 +199,7 @@ export default function ContactForm() {
                                 className="form-feedback form-error"
                                 role="alert"
                             >
-                                I didn’t get your note this time. Your text is
+                                Your message didn&apos;t send. Your text is
                                 still here. Please try again in a bit.
                             </p>
                         )}
