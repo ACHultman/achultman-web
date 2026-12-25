@@ -43,7 +43,7 @@ test('open-source entries link to distinct ACHultman repositories with real desc
                 'Things for Vancouver',
                 ['make-the-ferry', 'permits-nearby', 'noise-log'],
             ],
-            ['Audio', ['too-loud', 'earbud']],
+            ['Audio', ['too-loud', 'noise-kind', 'earbud']],
             [
                 'The rest',
                 [
@@ -108,6 +108,7 @@ test('every project with a web app links to it', () => {
         'permits-nearby',
         'noise-log',
         'too-loud',
+        'noise-kind',
         'Blame',
     ])
         assert.equal(tryIt[name], `https://achultman.github.io/${name}/`);
@@ -139,6 +140,11 @@ test('open-source copy states limits instead of rounding them up', () => {
         openSourceProjects.find(({ name }) => name === wanted).description;
     assert.match(find('make-the-ferry'), /Not affiliated with BC Ferries/);
     assert.match(find('make-the-ferry'), /cannot see delays/);
+    assert.match(find('make-the-ferry'), /which is sometimes wrong/);
+    assert.match(find('make-the-ferry'), /check the sailing with BC Ferries/);
+    assert.match(find('noise-kind'), /weak on construction/);
+    assert.match(find('noise-kind'), /never tested it on a real phone/);
+    assert.match(find('noise-kind'), /not connected to noise-log/);
     assert.match(find('earbud'), /prototype/);
     assert.match(find('too-loud'), /synthetic conformance cases/);
     assert.match(find('Blame'), /began as a shell script/);
