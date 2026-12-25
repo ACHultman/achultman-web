@@ -118,7 +118,7 @@ export const openSourceProjects: OpenSourceProject[] = [
         href: 'https://github.com/ACHultman/make-the-ferry',
         meta: '2026 · TypeScript · MCP server, web app',
         description:
-            'BC ferry schedules, and the time you have to leave the house to make a sailing. It reads the published schedule feed and says in every answer that it cannot see delays, cancellations, or how full a sailing is. Not affiliated with BC Ferries.',
+            'BC ferry schedules, and the time you have to leave the house to make a sailing. It works from the published schedule feed, which is sometimes wrong, so check the sailing with BC Ferries before you leave. It cannot see delays, cancellations, or how full a sailing is. Not affiliated with BC Ferries.',
         visible: true,
         evidence: {
             label: 'Try make-the-ferry in your browser',
@@ -167,12 +167,25 @@ export const openSourceProjects: OpenSourceProject[] = [
         },
     },
     {
+        name: 'noise-kind',
+        group: 'Audio',
+        href: 'https://github.com/ACHultman/noise-kind',
+        meta: '2026 · Python, TypeScript · Model, web page',
+        description:
+            'A 246 kB sound classifier that runs in the browser. It labels two seconds of audio as construction, music, traffic, dog, voices, alarm, aircraft, or other, and no audio leaves the page. It is weak on construction and mostly stops working through a simulated wall. I have never tested it on a real phone. It is not connected to noise-log.',
+        visible: true,
+        evidence: {
+            label: 'Try noise-kind in your browser',
+            href: 'https://achultman.github.io/noise-kind/',
+        },
+    },
+    {
         name: 'earbud',
         group: 'Audio',
         href: 'https://github.com/ACHultman/earbud',
         meta: '2026 · C++, JUCE · VST3, AU',
         description:
-            'A hearing-safety plugin for DAWs: an SPL meter with headphone calibration and cumulative noise-dose tracking against the NIOSH standard. It is a prototype, licensed AGPL-3.0.',
+            'A hearing-safety plugin for DAWs: an SPL meter with headphone calibration and cumulative noise-dose tracking against the NIOSH standard. It is a prototype, licensed AGPL-3.0. The release has a macOS installer, which is not signed or notarized.',
         visible: true,
     },
     {

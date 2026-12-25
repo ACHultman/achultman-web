@@ -101,7 +101,7 @@ test('the work page lists public repositories with links to their source', async
             'permits-nearby',
             'noise-log',
         ],
-        Audio: ['too-loud', 'earbud'],
+        Audio: ['too-loud', 'noise-kind', 'earbud'],
         'The rest': [
             'receipts-mcp',
             'Blame',
@@ -138,6 +138,8 @@ test('the work page lists public repositories with links to their source', async
         'Try noise-log in your browser':
             'https://achultman.github.io/noise-log/',
         'Try too-loud in your browser': 'https://achultman.github.io/too-loud/',
+        'Try noise-kind in your browser':
+            'https://achultman.github.io/noise-kind/',
         'Try Blame in your browser': 'https://achultman.github.io/Blame/',
         'Open wanderlust.hultman.dev': 'https://wanderlust.hultman.dev',
         'Visit pr-qa-copilot.vercel.app': 'https://pr-qa-copilot.vercel.app',
@@ -157,7 +159,7 @@ test('the work page lists public repositories with links to their source', async
             exact: true,
         })
     ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
-    await expect(section.locator('li')).toHaveCount(17);
+    await expect(section.locator('li')).toHaveCount(18);
     // The MCP tooling leads the list.
     await expect(section.locator('li h4').first()).toHaveText('mcp-pedant');
 });
