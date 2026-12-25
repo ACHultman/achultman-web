@@ -287,7 +287,7 @@ for (const modern of [true, false]) {
             list.structuredContent.openSource.map(({ name }) => name),
             api.visibleOpenSourceProjects.map(({ name }) => name)
         );
-        assert.equal(list.structuredContent.openSource.length, 18);
+        assert.equal(list.structuredContent.openSource.length, 19);
         for (const [
             index,
             entry,
