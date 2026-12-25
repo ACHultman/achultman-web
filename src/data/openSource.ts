@@ -113,6 +113,19 @@ export const openSourceProjects: OpenSourceProject[] = [
         },
     },
     {
+        name: 'before-consent',
+        group: 'Privacy and data',
+        href: 'https://github.com/ACHultman/before-consent',
+        meta: '2026 · TypeScript, Playwright · CLI, GitHub Action, MCP server',
+        description:
+            'Loads one page in a clean headless browser and records what it sends, stores, and loads before you touch the consent banner, then what changes after you reject. It reads the consent state back to check the rejection was recorded. On real sites it is mostly blocked: of 16 home pages I tried, 8 could be audited at all and 1 gave a verified rejection. Its adapters for six consent platforms are proven only on my own imitations of them. The bundled tracker list is DuckDuckGo’s, under CC BY-NC-SA.',
+        visible: true,
+        evidence: {
+            label: 'See a before-consent report',
+            href: 'https://achultman.github.io/before-consent/',
+        },
+    },
+    {
         name: 'make-the-ferry',
         group: 'Things for Vancouver',
         href: 'https://github.com/ACHultman/make-the-ferry',

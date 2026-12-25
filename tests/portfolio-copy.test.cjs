@@ -37,7 +37,12 @@ test('open-source entries link to distinct ACHultman repositories with real desc
             ],
             [
                 'Privacy and data',
-                ['howunique', 'right-of-access', 'noise-baseline'],
+                [
+                    'howunique',
+                    'right-of-access',
+                    'noise-baseline',
+                    'before-consent',
+                ],
             ],
             [
                 'Things for Vancouver',
@@ -104,6 +109,7 @@ test('every project with a web app links to it', () => {
         'howunique',
         'right-of-access',
         'noise-baseline',
+        'before-consent',
         'make-the-ferry',
         'permits-nearby',
         'noise-log',
@@ -159,6 +165,13 @@ test('open-source copy states limits instead of rounding them up', () => {
     assert.match(find('right-of-access'), /no lawyer has reviewed it/);
     assert.match(find('noise-baseline'), /Nobody measured a sound/);
     assert.match(find('noise-baseline'), /Not a City of Vancouver service/);
+    assert.match(find('before-consent'), /mostly blocked/);
+    assert.match(
+        find('before-consent'),
+        /of 16 home pages I tried, 8 could be audited at all and 1 gave a verified rejection/
+    );
+    assert.match(find('before-consent'), /only on my own imitations/);
+    assert.match(find('before-consent'), /CC BY-NC-SA/);
     // The city publishes neither, so the copy must not suggest the app has them.
     assert.match(
         find('permits-nearby'),

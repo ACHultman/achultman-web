@@ -95,7 +95,12 @@ test('the work page lists public repositories with links to their source', async
             'mcp-stickler',
             'careful-mcp-server',
         ],
-        'Privacy and data': ['howunique', 'right-of-access', 'noise-baseline'],
+        'Privacy and data': [
+            'howunique',
+            'right-of-access',
+            'noise-baseline',
+            'before-consent',
+        ],
         'Things for Vancouver': [
             'make-the-ferry',
             'permits-nearby',
@@ -131,6 +136,8 @@ test('the work page lists public repositories with links to their source', async
             'https://achultman.github.io/right-of-access/',
         'Open the noise-baseline explorer':
             'https://achultman.github.io/noise-baseline/',
+        'See a before-consent report':
+            'https://achultman.github.io/before-consent/',
         'Try make-the-ferry in your browser':
             'https://achultman.github.io/make-the-ferry/',
         'Try permits-nearby in your browser':
@@ -159,7 +166,7 @@ test('the work page lists public repositories with links to their source', async
             exact: true,
         })
     ).toHaveAttribute('href', 'https://achultman.github.io/mcp-pedant/');
-    await expect(section.locator('li')).toHaveCount(18);
+    await expect(section.locator('li')).toHaveCount(19);
     // The MCP tooling leads the list.
     await expect(section.locator('li h4').first()).toHaveText('mcp-pedant');
 });
